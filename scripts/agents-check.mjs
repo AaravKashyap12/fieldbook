@@ -102,12 +102,25 @@ for (const [pattern, limit] of [[/data-sheet-list[^>]*>([\s\S]*?)<\/div>\s*<div 
     assert.equal(decode(body.match(/data-copy-text="([^"]+)"/)[1]), skill.install, `${id}: exact install command`);
   }
 }
+const stageNav = home.match(/<nav class="stage-index"[\s\S]*?<\/nav>/)[0];
+const desktopStages = home.match(/<ul class="mp-stages"[\s\S]*?<\/ul>/)[0];
+const mobileStages = home.match(/<ul class="drawer-stages"[\s\S]*?<\/ul>/)[0];
 for (const stage of catalog.stages) {
   const count = available.filter(e => e.category === stage.slug).length;
   assert.equal(stage.count, count);
-  assert.ok(home.includes(`href="/skills/?stage=${stage.slug}" class="stage-tab"`), `${stage.slug}: stage link works without JavaScript`);
+  for (const links of [stageNav, desktopStages, mobileStages]) {
+    assert.ok(links.includes(`href="/c/${stage.slug}/"`), `${stage.slug}: navigation links straight to the stage page`);
+    assert.ok(!links.includes(`href="/skills/?stage=${stage.slug}"`), `${stage.slug}: navigation avoids the filtered duplicate`);
+  }
+  const stagePage = await read(`c/${stage.slug}/index.html`);
+  assert.ok(stagePage.includes(`href="/skills/?stage=${stage.slug}"`), `${stage.slug}: visitors can still refine in the finder`);
   assert.ok(home.includes(`data-book-stage="${stage.slug}"`), `${stage.slug}: notebook has a stage tab`);
 }
+const desktopTasks = home.match(/<ul class="mp-tasks"[\s\S]*?<\/ul>/)[0];
+for (const task of ['fix-bug', 'write-tests', 'review-code', 'secure-app']) {
+  assert.ok(desktopTasks.includes(`href="/tasks/${task}/"`), `${task}: menu links to the guide`);
+}
+assert.ok(desktopTasks.includes('href="/skills/?task=ui-design"'), 'Tasks without guides open the filtered finder');
 assert.ok(home.includes('not a security audit or a guarantee') && home.includes('Copying a command does not run it'), 'Preview keeps the install disclaimers');
 
 const routes = [

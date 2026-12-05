@@ -4,6 +4,7 @@ import { MCP_SETUP } from './agents.mjs';
 import { SUPPORTED_VERSIONS } from './mcp-core.mjs';
 import { listNote } from './parts.mjs';
 import { kitAvailability } from './kits.mjs';
+import { taskUrl } from './tasks.mjs';
 
 // Fieldbook's own icon set (scripts/lib/icons.mjs), 1.5px stroke, plus a few Tabler outlines (MIT) for what it lacks.
 const shapes = {
@@ -96,12 +97,12 @@ export function buildDesign({ data, entries, categories, taxonomy, kitDefinition
   const megaSkills = () => `<div class="mega-panel mp-skills" id="mega-skills" data-mega-panel="skills" hidden>
   <div class="mp-col">
     <p class="mp-label">Stages of the work</p>
-    <ul class="mp-stages" role="list">${stages.map(c => `<li><a href="/skills/?stage=${c.slug}" ${dot(c.slug)}><span class="glyph sm" ${dot(c.slug)} aria-hidden="true">${icon(stageIcon[c.slug])}</span><span>${esc(c.short)}</span><span class="n">${c.count}</span></a></li>`).join('')}</ul>
+    <ul class="mp-stages" role="list">${stages.map(c => `<li><a href="/c/${c.slug}/" ${dot(c.slug)}><span class="glyph sm" ${dot(c.slug)} aria-hidden="true">${icon(stageIcon[c.slug])}</span><span>${esc(c.short)}</span><span class="n">${c.count}</span></a></li>`).join('')}</ul>
     <div class="mp-new"><p class="mp-label">Newest in the book</p>${[...available].filter(s => s.reviewedAt).sort((a, b) => String(b.reviewedAt).localeCompare(String(a.reviewedAt)) || a.name.localeCompare(b.name)).slice(0, 2).map(s => `<a href="${esc(s.path)}"><span class="glyph sm" ${dot(s.stage)} aria-hidden="true">${icon(stageIcon[s.stage])}</span><b translate="no">${esc(s.name)}</b><time datetime="${esc(String(s.reviewedAt).slice(0, 10))}">Reviewed ${fmtDate(s.reviewedAt)}</time></a>`).join('')}</div>
   </div>
   <div class="mp-col mp-side">
     <p class="mp-label">Start with a task</p>
-    <ul class="mp-tasks" role="list">${['ui-design', 'motion-design', 'game-development', 'work-with-files', 'fix-bug', 'write-tests', 'review-code', 'secure-app', 'speed-up', 'ship-release'].map(t => tasks.find(x => x.slug === t)).map(t => `<li><a href="/skills/?task=${t.slug}">${esc(t.name)}<span class="n">${t.count}</span></a></li>`).join('')}</ul>
+    <ul class="mp-tasks" role="list">${['ui-design', 'motion-design', 'game-development', 'work-with-files', 'fix-bug', 'write-tests', 'review-code', 'secure-app', 'speed-up', 'ship-release'].map(t => tasks.find(x => x.slug === t)).map(t => `<li><a href="${taskUrl(t.slug)}">${esc(t.name)}<span class="n">${t.count}</span></a></li>`).join('')}</ul>
     <a class="mp-feature" href="/skills/"><span class="mp-f-title">Open the directory${icon('chevron')}</span><span class="mp-f-sub">Filter ${available.length} skills by stage, task and what they may touch.</span></a>
   </div>
 </div>`;
@@ -200,7 +201,7 @@ export function buildDesign({ data, entries, categories, taxonomy, kitDefinition
     <div class="drawer-handle" aria-hidden="true"></div>
     <div class="drawer-scroll">
       <p class="mp-label">Stages</p>
-      <ul class="drawer-stages" role="list">${stages.map(c => `<li><a href="/skills/?stage=${c.slug}" ${dot(c.slug)}><span class="glyph sm" ${dot(c.slug)} aria-hidden="true">${icon(stageIcon[c.slug])}</span>${esc(c.short)}</a></li>`).join('')}</ul>
+      <ul class="drawer-stages" role="list">${stages.map(c => `<li><a href="/c/${c.slug}/" ${dot(c.slug)}><span class="glyph sm" ${dot(c.slug)} aria-hidden="true">${icon(stageIcon[c.slug])}</span>${esc(c.short)}</a></li>`).join('')}</ul>
       <nav class="drawer-nav" aria-label="Main"><a href="/skills/">Skills directory${icon('chevron')}</a><a href="/kits/">Kits and checklists${icon('chevron')}</a><a href="/agents/">For agents${icon('chevron')}</a><a href="/review/">How review works${icon('chevron')}</a><a href="/updates/">Updates${icon('chevron')}</a></nav>
     </div>
     <div class="drawer-row">
@@ -273,7 +274,7 @@ export function buildDesign({ data, entries, categories, taxonomy, kitDefinition
   <div class="catalog-grid">
     <nav class="stage-index" aria-label="Stages" data-stage-index>
       <a href="/skills/" class="stage-tab" aria-current="true" data-stage="">${icon('book')}<span>All stages</span><span class="n">${available.length}</span></a>
-      ${stages.map(c => `<a href="/skills/?stage=${c.slug}" class="stage-tab" data-stage="${c.slug}" ${dot(c.slug)}>${icon(stageIcon[c.slug])}<span>${esc(c.short)}</span><span class="n">${c.count}</span></a>`).join('')}
+      ${stages.map(c => `<a href="/c/${c.slug}/" class="stage-tab" data-stage="${c.slug}" ${dot(c.slug)}>${icon(stageIcon[c.slug])}<span>${esc(c.short)}</span><span class="n">${c.count}</span></a>`).join('')}
     </nav>
     <div class="stage-panel">
       <p class="stage-blurb" data-stage-blurb>Every stage, ranked by recorded installs.</p>

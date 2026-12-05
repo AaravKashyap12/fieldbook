@@ -204,5 +204,29 @@
     "name": "Google Labs",
     "url": "https://github.com/google-labs-code",
     "official": true
+  },
+  "greensock": {
+    "name": "GreenSock",
+    "url": "https://github.com/greensock",
+    "official": true
+  },
+  "gamedev-skills": {
+    "name": "GameDev Skills",
+    "url": "https://github.com/gamedev-skills"
+  },
+  "openmontageinc": {
+    "name": "OpenMontage",
+    "url": "https://github.com/openmontageinc",
+    "official": true
+  },
+  "duckdb": {
+    "name": "DuckDB",
+    "url": "https://github.com/duckdb",
+    "official": true
+  },
+  "vercel-labs": {
+    "name": "Vercel Labs",
+    "url": "https://github.com/vercel-labs",
+    "official": true
   }
 }

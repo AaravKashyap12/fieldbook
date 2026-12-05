@@ -163,7 +163,34 @@
   "jakubkrehel/skills/better-ui": 55724,
   "jakubkrehel/skills/better-typography": 50912,
   "jakubkrehel/skills/better-accessibility": 43756,
-  "google-labs-code/stitch-skills/design-md": 70346
+  "google-labs-code/stitch-skills/design-md": 70346,
+  "greensock/gsap-skills/gsap-core": 106713,
+  "greensock/gsap-skills/gsap-scrolltrigger": 101981,
+  "greensock/gsap-skills/gsap-react": 93160,
+  "emilkowalski/skills/choreograph": 71617,
+  "emilkowalski/skills/animate-expo": 225575,
+  "emilkowalski/skills/animation-performance": 133285,
+  "google-labs-code/stitch-skills/remotion": 45748,
+  "openmontageinc/openmontage/lottie-bodymovin": 1993,
+  "openmontageinc/openmontage/svg-character-animation": 3409,
+  "anthropics/skills/algorithmic-art": 103358,
+  "gamedev-skills/awesome-gamedev-agent-skills/game-docs": 8825,
+  "gamedev-skills/awesome-gamedev-agent-skills/level-design": 22498,
+  "gamedev-skills/awesome-gamedev-agent-skills/game-feel": 26858,
+  "gamedev-skills/awesome-gamedev-agent-skills/godot-2d-movement": 18430,
+  "gamedev-skills/awesome-gamedev-agent-skills/godot-animation": 19710,
+  "gamedev-skills/awesome-gamedev-agent-skills/godot-gdscript-headless-testing": 16066,
+  "gamedev-skills/awesome-gamedev-agent-skills/phaser-core": 17655,
+  "gamedev-skills/awesome-gamedev-agent-skills/unity-scriptableobjects": 17507,
+  "gamedev-skills/awesome-gamedev-agent-skills/unreal-blueprints": 16515,
+  "gamedev-skills/awesome-gamedev-agent-skills/create-game-assets": 21649,
+  "openmontageinc/openmontage/threejs-fundamentals": 1962,
+  "anthropics/skills/pptx": 271424,
+  "anthropics/skills/xlsx": 212414,
+  "anthropics/skills/pdf": 244773,
+  "anthropics/skills/docx": 232519,
+  "duckdb/duckdb-skills/read-file": 1480,
+  "vercel-labs/agent-browser/agent-browser": 1797318
  },
  "stars": {
   "AaravKashyap12/advise-project-approach": 331,
@@ -172,7 +199,7 @@
   "mattpocock/skills": 340003,
   "obra/superpowers": 333065,
   "addyosmani/agent-skills": 122780,
-  "anthropics/skills": 204565,
+  "anthropics/skills": 204572,
   "getsentry/skills": 1228,
   "openai/skills": 29325,
   "trailofbits/skills": 8656,
@@ -210,9 +237,14 @@
   "microsoft/playwright-cli": 15659,
   "github/awesome-copilot": 41845,
   "shadcn-ui/ui": 130005,
-  "emilkowalski/skills": 62879,
+  "emilkowalski/skills": 62882,
   "jakubkrehel/skills": 13587,
-  "google-labs-code/stitch-skills": 16609
+  "google-labs-code/stitch-skills": 16615,
+  "greensock/gsap-skills": 19562,
+  "openmontageinc/openmontage": 85648,
+  "gamedev-skills/awesome-gamedev-agent-skills": 13436,
+  "duckdb/duckdb-skills": 627,
+  "vercel-labs/agent-browser": 55592
  },
  "pushed": {
   "AaravKashyap12/advise-project-approach": "2026-12-01",
@@ -261,7 +293,12 @@
   "shadcn-ui/ui": "2026-12-05",
   "emilkowalski/skills": "2026-12-02",
   "jakubkrehel/skills": "2026-11-19",
-  "google-labs-code/stitch-skills": "2026-12-05"
+  "google-labs-code/stitch-skills": "2026-12-05",
+  "greensock/gsap-skills": "2026-07-29",
+  "openmontageinc/openmontage": "2026-12-01",
+  "gamedev-skills/awesome-gamedev-agent-skills": "2026-12-04",
+  "duckdb/duckdb-skills": "2026-11-17",
+  "vercel-labs/agent-browser": "2026-12-05"
  },
  "missing": [
   "AaravKashyap12/lean-engineering/lean-engineering",
@@ -276,5 +313,6 @@
   "microsoft/skills/azure-kubernetes",
   "microsoft/skills/azure-reliability",
   "microsoft/skills/azure-cloud-migrate"
- ]
+ ],
+ "supplementedAt": "2026-12-05T12:47:51.801Z"
 }

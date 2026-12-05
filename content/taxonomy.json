@@ -13,6 +13,18 @@
       "name": "Design an interface"
     },
     {
+      "slug": "motion-design",
+      "name": "Motion and video"
+    },
+    {
+      "slug": "game-development",
+      "name": "Build a game"
+    },
+    {
+      "slug": "work-with-files",
+      "name": "Work with files and data"
+    },
+    {
       "slug": "implement",
       "name": "Implement a feature"
     },
@@ -313,6 +325,46 @@
       "slug": "browser",
       "name": "Browser and DevTools",
       "group": "cloud"
+    },
+    {
+      "slug": "gsap",
+      "name": "GSAP",
+      "group": "frameworks"
+    },
+    {
+      "slug": "remotion",
+      "name": "Remotion",
+      "group": "frameworks"
+    },
+    {
+      "slug": "godot",
+      "name": "Godot",
+      "group": "frameworks"
+    },
+    {
+      "slug": "phaser",
+      "name": "Phaser",
+      "group": "frameworks"
+    },
+    {
+      "slug": "unity",
+      "name": "Unity",
+      "group": "frameworks"
+    },
+    {
+      "slug": "unreal",
+      "name": "Unreal Engine",
+      "group": "frameworks"
+    },
+    {
+      "slug": "three-js",
+      "name": "Three.js",
+      "group": "frameworks"
+    },
+    {
+      "slug": "duckdb",
+      "name": "DuckDB",
+      "group": "data"
     }
   ]
 }

@@ -3341,7 +3341,8 @@
     ],
     "tasks": [
       "ui-design",
-      "frontend"
+      "frontend",
+      "motion-design"
     ],
     "stack": [],
     "summary": "Refine the way controls look and feel, from button presses to interruptible transitions.",
@@ -3359,7 +3360,8 @@
     ],
     "tasks": [
       "ui-design",
-      "frontend"
+      "frontend",
+      "motion-design"
     ],
     "stack": [],
     "summary": "Build a transition that responds to interruption and respects reduced motion.",
@@ -3375,7 +3377,8 @@
     "access": [],
     "tasks": [
       "ui-design",
-      "review-code"
+      "review-code",
+      "motion-design"
     ],
     "stack": [],
     "summary": "Review motion changes for timing, interruption, performance and reduced motion.",
@@ -3396,7 +3399,8 @@
     ],
     "tasks": [
       "ui-design",
-      "speed-up"
+      "speed-up",
+      "motion-design"
     ],
     "stack": [],
     "summary": "Find the biggest motion problems in an existing app and write a fix plan for each.",
@@ -3482,6 +3486,545 @@
     "stack": [],
     "summary": "Turn an existing Google Stitch screen into a reusable DESIGN.md with type, colour and component rules.",
     "note": "Needs access to the Stitch project and Stitch MCP. It reads the screen assets and writes a design document in your project.",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "greensock/gsap-skills/gsap-core",
+    "path": "skills/gsap-core/SKILL.md",
+    "name": "GSAP Core",
+    "category": "build",
+    "license": "MIT",
+    "access": [
+      "edits",
+      "commands"
+    ],
+    "tasks": [
+      "motion-design",
+      "ui-design"
+    ],
+    "stack": [
+      "gsap"
+    ],
+    "summary": "Build and sequence web animations with GSAP tweens, timelines and easing.",
+    "note": "Covers timeline cleanup and performance. Use the project’s GSAP version and check how the animation behaves when interrupted.",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "greensock/gsap-skills/gsap-scrolltrigger",
+    "path": "skills/gsap-scrolltrigger/SKILL.md",
+    "name": "GSAP ScrollTrigger",
+    "category": "build",
+    "license": "MIT",
+    "access": [
+      "edits",
+      "commands"
+    ],
+    "tasks": [
+      "motion-design",
+      "frontend"
+    ],
+    "stack": [
+      "gsap"
+    ],
+    "summary": "Tie animations to scroll position with pinning, scrub and responsive triggers.",
+    "note": "Needs GSAP’s ScrollTrigger plugin. Check refreshed positions after layout changes and test the pinned section on touch devices.",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "greensock/gsap-skills/gsap-react",
+    "path": "skills/gsap-react/SKILL.md",
+    "name": "GSAP for React",
+    "category": "build",
+    "license": "MIT",
+    "access": [
+      "edits",
+      "commands"
+    ],
+    "tasks": [
+      "motion-design",
+      "frontend"
+    ],
+    "stack": [
+      "gsap",
+      "react"
+    ],
+    "summary": "Make React animations that clean up when components unmount or rerender.",
+    "note": "Uses GSAP and its React hook package. Covers scoped selectors, callbacks and cleanup under React Strict Mode.",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "emilkowalski/skills/choreograph",
+    "path": "skills/choreograph/SKILL.md",
+    "name": "Choreograph UI Motion",
+    "category": "build",
+    "license": "MIT",
+    "access": [
+      "edits"
+    ],
+    "tasks": [
+      "motion-design",
+      "ui-design"
+    ],
+    "stack": [],
+    "summary": "Decide what moves together, in what order and what should stay still.",
+    "note": "Use it for a transition involving several elements. Covers overlaps, entrances, exits and how the sequence handles a second click.",
+    "addedAt": "2026-12-05",
+    "cleared": {
+      "hidden-instruction": "Quotes a prompt injection as an example to flag while treating repository content as data."
+    },
+    "clearedSha256": "0a6802bb2fd5a3993842d48332b8ab56ae5bab369ffa8700f85f6fcff56b8478"
+  },
+  {
+    "id": "emilkowalski/skills/animate-expo",
+    "path": "skills/animate-expo/SKILL.md",
+    "name": "Animate in Expo",
+    "category": "build",
+    "license": "MIT",
+    "access": [
+      "edits",
+      "commands"
+    ],
+    "tasks": [
+      "motion-design",
+      "frontend"
+    ],
+    "stack": [
+      "react-native"
+    ],
+    "summary": "Build interruptible Expo animations and hand off cleanly between touch and motion.",
+    "note": "Uses Reanimated and Expo-compatible packages. Check reduced motion and test gestures on a real device.",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "emilkowalski/skills/animation-performance",
+    "path": "skills/animation-performance/SKILL.md",
+    "name": "Animation Performance",
+    "category": "performance",
+    "license": "MIT",
+    "access": [
+      "edits",
+      "browser"
+    ],
+    "tasks": [
+      "motion-design",
+      "speed-up"
+    ],
+    "stack": [],
+    "summary": "Find dropped frames and keep browser animations inside their frame budget.",
+    "note": "Uses browser performance tools when available. Start by measuring a transition that already feels slow.",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "google-labs-code/stitch-skills/remotion",
+    "path": "plugins/stitch-build/skills/remotion/SKILL.md",
+    "name": "Stitch Walkthrough Video",
+    "category": "build",
+    "license": "Apache-2.0",
+    "access": [
+      "edits",
+      "commands",
+      "mcp",
+      "network"
+    ],
+    "tasks": [
+      "motion-design",
+      "ship-release"
+    ],
+    "stack": [
+      "remotion"
+    ],
+    "summary": "Turn Stitch screens into an editable Remotion walkthrough with zooms, labels and scene changes.",
+    "note": "Needs Stitch MCP and an existing Stitch project. Use the Remotion CLI or optional Remotion MCP to preview and render.",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "openmontageinc/openmontage/lottie-bodymovin",
+    "path": ".agents/skills/lottie-bodymovin/SKILL.md",
+    "name": "Lottie Animation Principles",
+    "category": "build",
+    "license": "AGPL-3.0-only",
+    "access": [
+      "edits"
+    ],
+    "tasks": [
+      "motion-design",
+      "ui-design"
+    ],
+    "stack": [],
+    "summary": "Apply anticipation, timing and follow-through to Lottie animations.",
+    "note": "For After Effects exports and Lottie playback. The guide explains what to bake into the asset and what to control at runtime.",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "openmontageinc/openmontage/svg-character-animation",
+    "path": ".agents/skills/svg-character-animation/SKILL.md",
+    "name": "SVG Character Animation",
+    "category": "build",
+    "license": "AGPL-3.0-only",
+    "access": [
+      "edits"
+    ],
+    "tasks": [
+      "motion-design"
+    ],
+    "stack": [],
+    "summary": "Animate an SVG rig with stable pivots, reusable poses and predictable frame timing.",
+    "note": "Covers GSAP and CSS in the browser, with frame-driven motion for video tools such as Remotion.",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "anthropics/skills/algorithmic-art",
+    "path": "skills/algorithmic-art/SKILL.md",
+    "name": "Generative Art with p5.js",
+    "category": "build",
+    "license": "Apache-2.0",
+    "access": [
+      "edits",
+      "docs"
+    ],
+    "tasks": [
+      "motion-design",
+      "ui-design"
+    ],
+    "stack": [],
+    "summary": "Build original procedural visuals with seeded randomness and an adjustable preview.",
+    "note": "Produces an interactive p5.js sketch. Keep a seed when you want to reproduce the artwork.",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/game-docs",
+    "path": "skills/workflows/game-docs/SKILL.md",
+    "name": "Game Design Documents",
+    "category": "plan",
+    "license": "Apache-2.0",
+    "access": [
+      "docs",
+      "commands"
+    ],
+    "tasks": [
+      "game-development",
+      "docs"
+    ],
+    "stack": [],
+    "summary": "Document a game’s core loop, features and playtest criteria without duplicating existing specs.",
+    "note": "Works with an existing design document or starts a new one. A bundled Python script checks the docs when you use the suggested structure.",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/level-design",
+    "path": "skills/disciplines/level-design/SKILL.md",
+    "name": "Level Design",
+    "category": "plan",
+    "license": "Apache-2.0",
+    "access": [
+      "docs",
+      "edits",
+      "commands"
+    ],
+    "tasks": [
+      "game-development"
+    ],
+    "stack": [],
+    "summary": "Lay out a playable level around the player’s movement, pacing and checkpoints.",
+    "note": "Starts with a blockout and measures what the player can actually do. Includes examples for checking jump distances in Godot.",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/game-feel",
+    "path": "skills/disciplines/game-feel/SKILL.md",
+    "name": "Game Feel and Feedback",
+    "category": "build",
+    "license": "Apache-2.0",
+    "access": [
+      "edits"
+    ],
+    "tasks": [
+      "game-development",
+      "motion-design"
+    ],
+    "stack": [],
+    "summary": "Make actions easier to read with input timing, feedback, easing and sound cues.",
+    "note": "Use it on one interaction at a time. The recipes cover camera shake, brief pauses and feedback that players can tune or turn off.",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/godot-2d-movement",
+    "path": "skills/godot/godot-2d-movement/SKILL.md",
+    "name": "Godot 2D Movement",
+    "category": "build",
+    "license": "Apache-2.0",
+    "access": [
+      "edits",
+      "commands"
+    ],
+    "tasks": [
+      "game-development",
+      "implement"
+    ],
+    "stack": [
+      "godot"
+    ],
+    "summary": "Build a Godot player controller with responsive jumps, movement and collision handling.",
+    "note": "Uses CharacterBody2D and includes headless checks for controller timing. Tune the values in your own scene.",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/godot-animation",
+    "path": "skills/godot/godot-animation/SKILL.md",
+    "name": "Godot Animation",
+    "category": "build",
+    "license": "Apache-2.0",
+    "access": [
+      "edits",
+      "commands"
+    ],
+    "tasks": [
+      "game-development",
+      "motion-design"
+    ],
+    "stack": [
+      "godot"
+    ],
+    "summary": "Connect character states to animations with AnimationPlayer, AnimationTree and tweens.",
+    "note": "Covers scene wiring and transitions. The verification steps import the project and check it with Godot headless.",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/godot-gdscript-headless-testing",
+    "path": "skills/godot/godot-gdscript-headless-testing/SKILL.md",
+    "name": "Godot Headless Testing",
+    "category": "debug",
+    "license": "Apache-2.0",
+    "access": [
+      "edits",
+      "commands"
+    ],
+    "tasks": [
+      "game-development",
+      "write-tests"
+    ],
+    "stack": [
+      "godot"
+    ],
+    "summary": "Run Godot scene and gameplay tests from the command line and fail CI on errors.",
+    "note": "Needs a Godot binary that matches the project. Includes a small GDScript test runner and a smoke-test pattern.",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/phaser-core",
+    "path": "skills/web-engines/phaser-core/SKILL.md",
+    "name": "Phaser Game Foundations",
+    "category": "build",
+    "license": "Apache-2.0",
+    "access": [
+      "edits",
+      "commands",
+      "browser"
+    ],
+    "tasks": [
+      "game-development",
+      "frontend"
+    ],
+    "stack": [
+      "phaser"
+    ],
+    "summary": "Build a browser game with Phaser scenes, asset loading, input and transitions.",
+    "note": "Examples target Phaser 4 and include browser smoke tests. The optional Playwright check needs Chromium.",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/unity-scriptableobjects",
+    "path": "skills/unity/unity-scriptableobjects/SKILL.md",
+    "name": "Unity ScriptableObjects",
+    "category": "build",
+    "license": "Apache-2.0",
+    "access": [
+      "edits"
+    ],
+    "tasks": [
+      "game-development",
+      "implement"
+    ],
+    "stack": [
+      "unity"
+    ],
+    "summary": "Use ScriptableObjects for shared game data and event channels with clear ownership.",
+    "note": "Keeps runtime state separate from authored assets. The references show how to wire event channels in Unity.",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/unreal-blueprints",
+    "path": "skills/unreal/unreal-blueprints/SKILL.md",
+    "name": "Unreal Blueprints",
+    "category": "build",
+    "license": "Apache-2.0",
+    "access": [
+      "edits"
+    ],
+    "tasks": [
+      "game-development",
+      "implement"
+    ],
+    "stack": [
+      "unreal"
+    ],
+    "summary": "Structure Unreal gameplay with Blueprint graphs, interfaces and event dispatchers.",
+    "note": "Covers when to use interfaces, events or C++. Some editor automation depends on the Unreal tools available in your setup.",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/create-game-assets",
+    "path": "skills/disciplines/create-game-assets/SKILL.md",
+    "name": "Game Asset Pipeline",
+    "category": "build",
+    "license": "Apache-2.0",
+    "access": [
+      "edits",
+      "docs",
+      "commands"
+    ],
+    "tasks": [
+      "game-development",
+      "ui-design"
+    ],
+    "stack": [],
+    "summary": "Plan, normalize and verify a consistent set of game assets in the target engine.",
+    "note": "Starts with a visual target and an asset list. Bundled Python tools handle file checks, and the workflow includes an in-engine review.",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "openmontageinc/openmontage/threejs-fundamentals",
+    "path": ".agents/skills/threejs-fundamentals/SKILL.md",
+    "name": "Three.js Scene Foundations",
+    "category": "build",
+    "license": "AGPL-3.0-only",
+    "access": [
+      "edits"
+    ],
+    "tasks": [
+      "game-development",
+      "frontend"
+    ],
+    "stack": [
+      "three-js"
+    ],
+    "summary": "Set up a Three.js scene, camera and renderer with the right scale and hierarchy.",
+    "note": "Useful for browser games and interactive 3D. Covers coordinate systems, object transforms and resizing.",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "anthropics/skills/pptx",
+    "path": "skills/pptx/SKILL.md",
+    "name": "PowerPoint Decks",
+    "category": "build",
+    "license": "Apache-2.0",
+    "access": [
+      "docs",
+      "commands"
+    ],
+    "tasks": [
+      "work-with-files",
+      "docs"
+    ],
+    "stack": [],
+    "summary": "Create or revise editable PowerPoint decks and render them to check layout.",
+    "note": "Uses PptxGenJS for authoring and bundled scripts for inspection. Some rendering steps need LibreOffice or supporting packages.",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "anthropics/skills/xlsx",
+    "path": "skills/xlsx/SKILL.md",
+    "name": "Spreadsheet Workbooks",
+    "category": "data",
+    "license": "Apache-2.0",
+    "access": [
+      "docs",
+      "commands"
+    ],
+    "tasks": [
+      "work-with-files"
+    ],
+    "stack": [],
+    "summary": "Build or clean an Excel workbook, recalculate formulas and check the result.",
+    "note": "Uses Python tools such as openpyxl and pandas. Recalculating formulas may require LibreOffice.",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "anthropics/skills/pdf",
+    "path": "skills/pdf/SKILL.md",
+    "name": "PDF Processing",
+    "category": "data",
+    "license": "Apache-2.0",
+    "access": [
+      "docs",
+      "commands"
+    ],
+    "tasks": [
+      "work-with-files"
+    ],
+    "stack": [],
+    "summary": "Extract tables and text, fill forms or assemble PDF pages with local tools.",
+    "note": "Covers both text PDFs and scanned pages. OCR and visual review may need extra tools installed locally.",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "anthropics/skills/docx",
+    "path": "skills/docx/SKILL.md",
+    "name": "Word Documents",
+    "category": "build",
+    "license": "Apache-2.0",
+    "access": [
+      "docs",
+      "commands"
+    ],
+    "tasks": [
+      "work-with-files",
+      "docs"
+    ],
+    "stack": [],
+    "summary": "Create or edit Word documents and inspect changes, comments and structure.",
+    "note": "Uses DOCX tooling and local validation scripts. The dependencies vary with the editing or conversion work.",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "duckdb/duckdb-skills/read-file",
+    "path": "skills/read-file/SKILL.md",
+    "name": "Query Data Files with DuckDB",
+    "category": "data",
+    "license": "MIT",
+    "access": [
+      "commands",
+      "network"
+    ],
+    "tasks": [
+      "work-with-files",
+      "database"
+    ],
+    "stack": [
+      "duckdb"
+    ],
+    "summary": "Inspect and query CSV, JSON and Parquet files with DuckDB SQL.",
+    "note": "Needs the DuckDB CLI. Remote files can require a DuckDB extension and network access.",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "vercel-labs/agent-browser/agent-browser",
+    "path": "skills/agent-browser/SKILL.md",
+    "name": "Agent Browser",
+    "category": "debug",
+    "license": "Apache-2.0",
+    "access": [
+      "commands",
+      "browser",
+      "network"
+    ],
+    "tasks": [
+      "frontend",
+      "fix-bug"
+    ],
+    "stack": [],
+    "summary": "Walk a real browser flow, inspect the page and capture what happened.",
+    "note": "Needs the Agent Browser CLI. Use it for browser QA and reproduction steps, including screenshots and accessible snapshots.",
     "addedAt": "2026-12-05"
   }
 ]

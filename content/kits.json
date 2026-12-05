@@ -241,6 +241,88 @@
     ]
   },
   {
+    "slug": "launch-video-checklist",
+    "name": "Launch video checklist",
+    "blurb": "Plan, animate and check one short product demo before you share it.",
+    "ids": [
+      "google-labs-code/stitch-skills/remotion",
+      "openmontageinc/openmontage/svg-character-animation",
+      "emilkowalski/skills/choreograph"
+    ],
+    "checklist": [
+      {
+        "id": "message",
+        "title": "Pick the action you want viewers to remember",
+        "evidence": "Write one sentence about what changed. Pick one real screen or result that shows it before adding any title cards."
+      },
+      {
+        "id": "sequence",
+        "title": "Storyboard the opening, demo and closing",
+        "evidence": "Label each shot with what it shows and how long it holds. Cut any scene that repeats the same point.",
+        "skill": "emilkowalski/skills/choreograph"
+      },
+      {
+        "id": "motion",
+        "title": "Give on-screen motion one job per shot",
+        "evidence": "Check that a pointer, highlight or motion cue leads the eye to the action. Keep important text still long enough to read.",
+        "skill": "openmontageinc/openmontage/svg-character-animation"
+      },
+      {
+        "id": "preview",
+        "title": "Render the first pass at the posting size",
+        "evidence": "Open the clip at phone size. Check cropping, contrast and tiny UI text. If the screens are in Stitch, use its Remotion walkthrough workflow.",
+        "skill": "google-labs-code/stitch-skills/remotion"
+      },
+      {
+        "id": "playback",
+        "title": "Review the final clip with sound off",
+        "evidence": "Watch the complete export without pausing. Confirm it makes sense when muted and record the final aspect ratio and file path."
+      }
+    ]
+  },
+  {
+    "slug": "first-playable-game",
+    "name": "First playable game checklist",
+    "blurb": "Turn one game idea into a small level someone else can play.",
+    "ids": [
+      "gamedev-skills/awesome-gamedev-agent-skills/game-docs",
+      "gamedev-skills/awesome-gamedev-agent-skills/level-design",
+      "gamedev-skills/awesome-gamedev-agent-skills/game-feel",
+      "gamedev-skills/awesome-gamedev-agent-skills/godot-gdscript-headless-testing"
+    ],
+    "checklist": [
+      {
+        "id": "loop",
+        "title": "Write down what the player does on repeat",
+        "evidence": "Name the action, what can go wrong and what counts as progress. Pick the smallest level that can teach and test the loop.",
+        "skill": "gamedev-skills/awesome-gamedev-agent-skills/game-docs"
+      },
+      {
+        "id": "blockout",
+        "title": "Block out one level with plain shapes",
+        "evidence": "Measure the distances the player can cover. Include one way to learn the controls and one obstacle that uses them.",
+        "skill": "gamedev-skills/awesome-gamedev-agent-skills/level-design"
+      },
+      {
+        "id": "feedback",
+        "title": "Tune the feedback for the main action",
+        "evidence": "Check that players can tell when the action starts, lands and fails. Try it at normal speed with motion and sound reduced.",
+        "skill": "gamedev-skills/awesome-gamedev-agent-skills/game-feel"
+      },
+      {
+        "id": "restart",
+        "title": "Test the first run and a restart",
+        "evidence": "Check a clean start, a failure and a retry. Save a smoke-test result. For Godot projects, the headless skill provides a runner.",
+        "skill": "gamedev-skills/awesome-gamedev-agent-skills/godot-gdscript-headless-testing"
+      },
+      {
+        "id": "playtest",
+        "title": "Watch someone play the level once",
+        "evidence": "Let them start without verbal instructions. Write down where they hesitate and pick one change to try next."
+      }
+    ]
+  },
+  {
     "slug": "accessible-ui-checklist",
     "name": "Accessible UI checklist",
     "blurb": "Check keyboard access, labels, contrast and feedback in a real user flow.",

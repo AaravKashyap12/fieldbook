@@ -12,7 +12,7 @@ const server=http.createServer(async(req,res)=>{
   try{
     const url=new URL(req.url,'http://localhost');
     const pathname=decodeURIComponent(url.pathname);
-    const redirect=redirects.get(pathname.endsWith('/')?pathname:pathname+'/');
+    const redirect=redirects.get(pathname) ?? redirects.get(pathname+'/');
     if(redirect){res.writeHead(redirect.permanent?308:307,{'Location':redirect.destination+url.search});return res.end();}
     let file=path.resolve(root,'.'+pathname);
     if(file!==root&&!file.startsWith(root+path.sep)){res.writeHead(403);return res.end('Forbidden');}
@@ -21,4 +21,8 @@ const server=http.createServer(async(req,res)=>{
     res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream'});res.end(body);
   }catch{res.writeHead(404,{'Content-Type':'text/html; charset=utf-8'});res.end(await readFile(path.join(root,'404.html')));}
 });
-server.listen(4173,'127.0.0.1',()=>console.log('Local: http://127.0.0.1:4173'));
+server.listen(Number(process.env.FIELDBOOK_PREVIEW_PORT ?? 4173), '127.0.0.1', () => {
+  const { port } = server.address();
+  console.log(`Local: http://127.0.0.1:${port}`);
+  process.send?.(port);
+});

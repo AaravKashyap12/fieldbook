@@ -9,6 +9,10 @@
       "name": "Design architecture or APIs"
     },
     {
+      "slug": "ui-design",
+      "name": "Design an interface"
+    },
+    {
       "slug": "implement",
       "name": "Implement a feature"
     },

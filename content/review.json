@@ -2340,5 +2340,122 @@
   "sha256": "102e7d2cee193dc4e1dd06796a142106c7d5cc5a435791a031e3036e8200e635",
   "revision": "1223b9b2e3e2081f6728369472601990515d9c58",
   "pinnedSource": "https://raw.githubusercontent.com/expo/skills/1223b9b2e3e2081f6728369472601990515d9c58/plugins/expo/skills/expo-design-system/SKILL.md"
+ },
+ "emilkowalski/skills/emil-design-eng": {
+  "checkedAt": "2026-12-05",
+  "lastAttemptAt": "2026-12-05",
+  "source": "https://raw.githubusercontent.com/emilkowalski/skills/HEAD/skills/emil-design-eng/SKILL.md",
+  "status": "current",
+  "lines": 685,
+  "name": "emil-design-eng",
+  "descriptionLength": 375,
+  "findings": [],
+  "problems": [],
+  "sha256": "cdbfe467e6c9a4940c3a19e795cecf1ba659378d7412e06c245c6ae49da47da6",
+  "revision": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+  "pinnedSource": "https://raw.githubusercontent.com/emilkowalski/skills/f2a50de0df80919bea4a498af1c7d2b38bce5ebf/skills/emil-design-eng/SKILL.md"
+ },
+ "emilkowalski/skills/animate": {
+  "checkedAt": "2026-12-05",
+  "lastAttemptAt": "2026-12-05",
+  "source": "https://raw.githubusercontent.com/emilkowalski/skills/HEAD/skills/animate/SKILL.md",
+  "status": "current",
+  "lines": 210,
+  "name": "animate",
+  "descriptionLength": 472,
+  "findings": [],
+  "problems": [],
+  "sha256": "4ce49ea635ec175b45552bae070ea07b2d6aa5367047994250c1c095b71c8585",
+  "revision": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+  "pinnedSource": "https://raw.githubusercontent.com/emilkowalski/skills/f2a50de0df80919bea4a498af1c7d2b38bce5ebf/skills/animate/SKILL.md"
+ },
+ "emilkowalski/skills/review-animations": {
+  "checkedAt": "2026-12-05",
+  "lastAttemptAt": "2026-12-05",
+  "source": "https://raw.githubusercontent.com/emilkowalski/skills/HEAD/skills/review-animations/SKILL.md",
+  "status": "current",
+  "lines": 114,
+  "name": "review-animations",
+  "descriptionLength": 159,
+  "findings": [],
+  "problems": [],
+  "sha256": "9ceb5072ce5d5e51b07efa60817c66d06fc6492b7900b44dff5ff0f8f7bcf188",
+  "revision": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+  "pinnedSource": "https://raw.githubusercontent.com/emilkowalski/skills/f2a50de0df80919bea4a498af1c7d2b38bce5ebf/skills/review-animations/SKILL.md"
+ },
+ "emilkowalski/skills/improve-animations": {
+  "checkedAt": "2026-12-05",
+  "lastAttemptAt": "2026-12-05",
+  "source": "https://raw.githubusercontent.com/emilkowalski/skills/HEAD/skills/improve-animations/SKILL.md",
+  "status": "current",
+  "lines": 114,
+  "name": "improve-animations",
+  "descriptionLength": 447,
+  "findings": [
+   {
+    "rule": "hidden-instruction",
+    "line": 33
+   }
+  ],
+  "problems": [],
+  "sha256": "632be90e04261192112571b05abd5708fbb846808a4a7780717ee206daa6c6f6",
+  "revision": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+  "pinnedSource": "https://raw.githubusercontent.com/emilkowalski/skills/f2a50de0df80919bea4a498af1c7d2b38bce5ebf/skills/improve-animations/SKILL.md"
+ },
+ "jakubkrehel/skills/better-ui": {
+  "checkedAt": "2026-12-05",
+  "lastAttemptAt": "2026-12-05",
+  "source": "https://raw.githubusercontent.com/jakubkrehel/skills/HEAD/skills/better-ui/SKILL.md",
+  "status": "current",
+  "lines": 68,
+  "name": "better-ui",
+  "descriptionLength": 108,
+  "findings": [],
+  "problems": [],
+  "sha256": "6e1d613ee9f8fd03cbfb9eb321252855779e88cff2c941e18f84b31f35faaff1",
+  "revision": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+  "pinnedSource": "https://raw.githubusercontent.com/jakubkrehel/skills/672ae44ace6aaed65b86cbb1e2fd6fbea0e79578/skills/better-ui/SKILL.md"
+ },
+ "jakubkrehel/skills/better-typography": {
+  "checkedAt": "2026-12-05",
+  "lastAttemptAt": "2026-12-05",
+  "source": "https://raw.githubusercontent.com/jakubkrehel/skills/HEAD/skills/better-typography/SKILL.md",
+  "status": "current",
+  "lines": 157,
+  "name": "better-typography",
+  "descriptionLength": 122,
+  "findings": [],
+  "problems": [],
+  "sha256": "b3ce4facc8a774baa5b456d1f1958e91bf4b12e489789ea4308a25dcdc9bf2b4",
+  "revision": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+  "pinnedSource": "https://raw.githubusercontent.com/jakubkrehel/skills/672ae44ace6aaed65b86cbb1e2fd6fbea0e79578/skills/better-typography/SKILL.md"
+ },
+ "jakubkrehel/skills/better-accessibility": {
+  "checkedAt": "2026-12-05",
+  "lastAttemptAt": "2026-12-05",
+  "source": "https://raw.githubusercontent.com/jakubkrehel/skills/HEAD/skills/better-accessibility/SKILL.md",
+  "status": "current",
+  "lines": 131,
+  "name": "better-accessibility",
+  "descriptionLength": 140,
+  "findings": [],
+  "problems": [],
+  "sha256": "7f943812c4f3e89372fc2b094f73148dc1eb424676e8532dd57730b89016e32a",
+  "revision": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+  "pinnedSource": "https://raw.githubusercontent.com/jakubkrehel/skills/672ae44ace6aaed65b86cbb1e2fd6fbea0e79578/skills/better-accessibility/SKILL.md"
+ },
+ "google-labs-code/stitch-skills/design-md": {
+  "checkedAt": "2026-12-05",
+  "lastAttemptAt": "2026-12-05",
+  "source": "https://raw.githubusercontent.com/google-labs-code/stitch-skills/HEAD/plugins/stitch-utilities/skills/design-md/SKILL.md",
+  "status": "current",
+  "lines": 173,
+  "name": "design-md",
+  "descriptionLength": 84,
+  "findings": [],
+  "problems": [],
+  "sha256": "e756acbf46cc6fce2e062caaf3fefbb0df2246d9ce68bfd0ae2579d399f9acdd",
+  "revision": "15545974e710467808243266def9f8e6184a3678",
+  "pinnedSource": "https://raw.githubusercontent.com/google-labs-code/stitch-skills/15545974e710467808243266def9f8e6184a3678/plugins/stitch-utilities/skills/design-md/SKILL.md"
  }
 }

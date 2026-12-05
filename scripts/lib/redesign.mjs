@@ -101,7 +101,7 @@ export function buildDesign({ data, entries, categories, taxonomy, kitDefinition
   </div>
   <div class="mp-col mp-side">
     <p class="mp-label">Start with a task</p>
-    <ul class="mp-tasks" role="list">${['fix-bug', 'write-tests', 'review-code', 'secure-app', 'speed-up', 'ship-release'].map(t => tasks.find(x => x.slug === t)).map(t => `<li><a href="/skills/?task=${t.slug}">${esc(t.name)}<span class="n">${t.count}</span></a></li>`).join('')}</ul>
+    <ul class="mp-tasks" role="list">${['ui-design', 'fix-bug', 'write-tests', 'review-code', 'secure-app', 'speed-up', 'ship-release'].map(t => tasks.find(x => x.slug === t)).map(t => `<li><a href="/skills/?task=${t.slug}">${esc(t.name)}<span class="n">${t.count}</span></a></li>`).join('')}</ul>
     <a class="mp-feature" href="/skills/"><span class="mp-f-title">Open the directory${icon('chevron')}</span><span class="mp-f-sub">Filter ${available.length} skills by stage, task and what they may touch.</span></a>
   </div>
 </div>`;
@@ -216,8 +216,8 @@ export function buildDesign({ data, entries, categories, taxonomy, kitDefinition
   // ---------------------------------------------------------------- home
   const topInstalled = (list, n) => [...list].sort((a, b) => (b.installs ?? -1) - (a.installs ?? -1) || a.name.localeCompare(b.name)).slice(0, n);
   const frontInstall = topInstalled(available, 1)[0]?.install || '';
-  const heroTasks = ['fix-bug', 'write-tests', 'review-code', 'secure-app'].map(slug => tasks.find(t => t.slug === slug));
-  const taskIcon = { 'fix-bug': 'bug', 'write-tests': 'flask', 'review-code': 'review', 'secure-app': 'shield' };
+  const heroTasks = ['ui-design', 'fix-bug', 'write-tests', 'review-code', 'secure-app'].map(slug => tasks.find(t => t.slug === slug));
+  const taskIcon = { 'ui-design': 'compass', 'fix-bug': 'bug', 'write-tests': 'flask', 'review-code': 'review', 'secure-app': 'shield' };
   const featuredKit = kits.find(k => k.slug === 'launch-week') || kits.find(k => k.steps.length);
   const checklistKits = kits.filter(k => k.steps.length);
 

@@ -3219,7 +3219,7 @@
     ],
     "tasks": [
       "frontend",
-      "design-system"
+      "ui-design"
     ],
     "stack": [],
     "summary": "Turn a design brief into a working interface with a clear visual direction.",
@@ -3238,7 +3238,7 @@
     ],
     "tasks": [
       "frontend",
-      "design-system"
+      "ui-design"
     ],
     "stack": [],
     "summary": "Design or refine a screen using the product’s own components and visual rules.",
@@ -3258,7 +3258,8 @@
     ],
     "tasks": [
       "review-code",
-      "frontend"
+      "frontend",
+      "ui-design"
     ],
     "stack": [],
     "summary": "Review a running site at several widths, fix layout issues and check the result.",
@@ -3277,7 +3278,7 @@
     ],
     "tasks": [
       "frontend",
-      "design-system",
+      "ui-design",
       "implement"
     ],
     "stack": [],
@@ -3297,7 +3298,7 @@
       "network"
     ],
     "tasks": [
-      "design-system",
+      "ui-design",
       "frontend",
       "implement"
     ],
@@ -3319,7 +3320,7 @@
       "commands"
     ],
     "tasks": [
-      "design-system",
+      "ui-design",
       "frontend"
     ],
     "stack": [
@@ -3327,6 +3328,160 @@
     ],
     "summary": "Set up or audit theme tokens and shared components in an Expo app.",
     "note": "Starts with the app’s existing theme. Covers light and dark values, typography, spacing and reusable controls, with an audit for styles that bypass the theme.",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "emilkowalski/skills/emil-design-eng",
+    "path": "skills/emil-design-eng/SKILL.md",
+    "name": "Emil’s Design Engineering",
+    "category": "build",
+    "license": "MIT",
+    "access": [
+      "edits"
+    ],
+    "tasks": [
+      "ui-design",
+      "frontend"
+    ],
+    "stack": [],
+    "summary": "Refine the way controls look and feel, from button presses to interruptible transitions.",
+    "note": "A broad guide to interaction design. The examples explain when to skip motion and how to handle gestures and reduced motion.",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "emilkowalski/skills/animate",
+    "path": "skills/animate/SKILL.md",
+    "name": "Build UI Animations",
+    "category": "build",
+    "license": "MIT",
+    "access": [
+      "edits"
+    ],
+    "tasks": [
+      "ui-design",
+      "frontend"
+    ],
+    "stack": [],
+    "summary": "Build a transition that responds to interruption and respects reduced motion.",
+    "note": "Use it when you already know what should move. Its recipes cover buttons, drawers, dialogs and other common controls. Some component work refers to the companion library guide.",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "emilkowalski/skills/review-animations",
+    "path": "skills/review-animations/SKILL.md",
+    "name": "Review UI Animations",
+    "category": "review",
+    "license": "MIT",
+    "access": [],
+    "tasks": [
+      "ui-design",
+      "review-code"
+    ],
+    "stack": [],
+    "summary": "Review motion changes for timing, interruption, performance and reduced motion.",
+    "note": "Use this for a particular change. The bundled standards give reviewers concrete checks for easing, springs and gestures.",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "emilkowalski/skills/improve-animations",
+    "path": "skills/improve-animations/SKILL.md",
+    "name": "Audit UI Motion",
+    "category": "review",
+    "license": "MIT",
+    "access": [
+      "docs",
+      "edits",
+      "git",
+      "subagents"
+    ],
+    "tasks": [
+      "ui-design",
+      "speed-up"
+    ],
+    "stack": [],
+    "summary": "Find the biggest motion problems in an existing app and write a fix plan for each.",
+    "note": "The audit writes plans instead of editing the app. The optional execute mode delegates changes in a separate worktree.",
+    "addedAt": "2026-12-05",
+    "cleared": {
+      "hidden-instruction": "Quotes an instruction-injection example so the agent can flag it and treat repository text as data."
+    },
+    "clearedSha256": "632be90e04261192112571b05abd5708fbb846808a4a7780717ee206daa6c6f6"
+  },
+  {
+    "id": "jakubkrehel/skills/better-ui",
+    "path": "skills/better-ui/SKILL.md",
+    "name": "Better UI",
+    "category": "build",
+    "license": "MIT",
+    "access": [
+      "edits",
+      "browser"
+    ],
+    "tasks": [
+      "ui-design",
+      "frontend"
+    ],
+    "stack": [],
+    "summary": "Polish icons and surfaces by adjusting their alignment, radii, borders and shadows.",
+    "note": "Works with the project’s existing components and tokens. Check the rendered controls in each state and theme if browser access is available.",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "jakubkrehel/skills/better-typography",
+    "path": "skills/better-typography/SKILL.md",
+    "name": "Better Typography",
+    "category": "build",
+    "license": "MIT",
+    "access": [
+      "edits",
+      "browser"
+    ],
+    "tasks": [
+      "ui-design",
+      "frontend"
+    ],
+    "stack": [],
+    "summary": "Make interface text easier to read with a consistent type scale, wrapping and spacing.",
+    "note": "Covers loaded font weights, variable fonts, mobile inputs and long text. The examples apply to CSS in any web stack.",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "jakubkrehel/skills/better-accessibility",
+    "path": "skills/better-accessibility/SKILL.md",
+    "name": "Better Accessibility",
+    "category": "review",
+    "license": "MIT",
+    "access": [
+      "edits",
+      "browser"
+    ],
+    "tasks": [
+      "ui-design",
+      "review-code"
+    ],
+    "stack": [],
+    "summary": "Review keyboard access, focus, form errors and screen-reader behavior against WCAG 2.2.",
+    "note": "Pairs each finding with the user task it affects and a targeted fix. Browser checks are optional when the agent can only read code.",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "google-labs-code/stitch-skills/design-md",
+    "path": "plugins/stitch-utilities/skills/design-md/SKILL.md",
+    "name": "Stitch Design System Notes",
+    "category": "build",
+    "license": "Apache-2.0",
+    "access": [
+      "docs",
+      "mcp",
+      "network"
+    ],
+    "tasks": [
+      "ui-design",
+      "docs"
+    ],
+    "stack": [],
+    "summary": "Turn an existing Google Stitch screen into a reusable DESIGN.md with type, colour and component rules.",
+    "note": "Needs access to the Stitch project and Stitch MCP. It reads the screen assets and writes a design document in your project.",
     "addedAt": "2026-12-05"
   }
 ]

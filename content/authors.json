@@ -191,5 +191,18 @@
     "name": "shadcn/ui",
     "url": "https://github.com/shadcn-ui",
     "official": true
+  },
+  "emilkowalski": {
+    "name": "Emil Kowalski",
+    "url": "https://emilkowal.ski/"
+  },
+  "jakubkrehel": {
+    "name": "Jakub Krehel",
+    "url": "https://github.com/jakubkrehel"
+  },
+  "google-labs-code": {
+    "name": "Google Labs",
+    "url": "https://github.com/google-labs-code",
+    "official": true
   }
 }

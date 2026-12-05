@@ -1,8 +1,448 @@
 [
   {
+    "slug": "launch-week",
+    "name": "Prelaunch checklist",
+    "blurb": "Test the main user flow, check where alerts go and try a rollback before launch.",
+    "ids": [
+      "AaravKashyap12/secure-launch/secure-launch",
+      "microsoft/playwright-cli/playwright-cli",
+      "cloudflare/skills/web-perf",
+      "addyosmani/agent-skills/shipping-and-launch"
+    ],
+    "checklist": [
+      {
+        "id": "critical-journey",
+        "title": "Run the critical journey on staging",
+        "evidence": "Record the tested revision, device, account type and result for both success and failure.",
+        "skill": "microsoft/playwright-cli/playwright-cli"
+      },
+      {
+        "id": "access",
+        "title": "Verify access and secrets",
+        "evidence": "Use two synthetic accounts to confirm private records stay private. Check that test credentials and private data stay out of client builds and logs.",
+        "skill": "AaravKashyap12/secure-launch/secure-launch"
+      },
+      {
+        "id": "performance",
+        "title": "Measure the main page",
+        "evidence": "Record a mobile baseline under a repeatable setup and compare it with your agreed budget.",
+        "skill": "cloudflare/skills/web-perf"
+      },
+      {
+        "id": "alerts",
+        "title": "Confirm an alert reaches its owner",
+        "evidence": "Trigger a harmless staging failure and save the receipt with the link to its runbook."
+      },
+      {
+        "id": "recovery",
+        "title": "Rehearse recovery",
+        "evidence": "Restore the previous build in staging. Write down how schema changes or queued jobs affect recovery.",
+        "skill": "addyosmani/agent-skills/shipping-and-launch"
+      },
+      {
+        "id": "decision",
+        "title": "Record the launch decision",
+        "evidence": "List any blockers, who owns them and what signal would trigger a rollback."
+      }
+    ]
+  },
+  {
+    "slug": "saas-checklist",
+    "name": "SaaS checklist",
+    "blurb": "Check signup, workspace permissions, billing and account recovery before accepting customers.",
+    "ids": [
+      "stripe/ai/stripe-best-practices",
+      "stripe/ai/stripe-docs",
+      "getsentry/skills/find-bugs",
+      "microsoft/playwright-cli/playwright-cli"
+    ],
+    "checklist": [
+      {
+        "id": "onboarding",
+        "title": "Complete onboarding with a new account",
+        "evidence": "Record signup, email verification, the first useful action and password recovery in staging.",
+        "skill": "microsoft/playwright-cli/playwright-cli"
+      },
+      {
+        "id": "workspaces",
+        "title": "Verify permissions between workspaces",
+        "evidence": "Use two synthetic workspaces with different roles. Record which reads, edits and invitations the server allows and denies.",
+        "skill": "getsentry/skills/find-bugs"
+      },
+      {
+        "id": "billing",
+        "title": "Walk through subscription changes",
+        "evidence": "Use your billing provider’s test mode for signup, plan changes, failed payment and cancellation. Compare the resulting access for each case.",
+        "skill": "stripe/ai/stripe-best-practices"
+      },
+      {
+        "id": "webhooks",
+        "title": "Verify webhook retries",
+        "evidence": "Replay a test event twice and confirm the final subscription state and recorded effects are correct. Check the provider’s current event reference.",
+        "skill": "stripe/ai/stripe-docs"
+      },
+      {
+        "id": "support",
+        "title": "Try the support and account exit paths",
+        "evidence": "Confirm that a support request arrives and that account export or deletion has a documented owner and a staging check."
+      }
+    ]
+  },
+  {
+    "slug": "browser-qa",
+    "name": "Browser QA checklist",
+    "blurb": "Test a web flow on different screen sizes, with a keyboard and when a request fails.",
+    "ids": [
+      "microsoft/playwright-cli/playwright-cli",
+      "anthropics/skills/webapp-testing",
+      "affaan-m/everything-claude-code/e2e-testing"
+    ],
+    "checklist": [
+      {
+        "id": "journey",
+        "title": "Choose one user journey",
+        "evidence": "Write the starting state, expected outcome and test account before opening the page."
+      },
+      {
+        "id": "screens",
+        "title": "Check desktop and mobile",
+        "evidence": "Run the same journey at both sizes. Capture the first screen where a control or message is clipped.",
+        "skill": "microsoft/playwright-cli/playwright-cli"
+      },
+      {
+        "id": "keyboard",
+        "title": "Complete it with the keyboard",
+        "evidence": "Check focus order, visible focus, and where focus returns after closing a dialog."
+      },
+      {
+        "id": "failure",
+        "title": "Try a failure and recovery",
+        "evidence": "Use test data or a stub to verify the error text, retry and resulting state.",
+        "skill": "anthropics/skills/webapp-testing"
+      },
+      {
+        "id": "regression",
+        "title": "Keep a repeatable check",
+        "evidence": "Save the failing steps or test, then verify the fix in a fresh session.",
+        "skill": "affaan-m/everything-claude-code/e2e-testing"
+      }
+    ]
+  },
+  {
+    "slug": "performance-pass",
+    "name": "Performance checklist",
+    "blurb": "Measure a slow route, find the bottleneck and verify the improvement.",
+    "ids": [
+      "addyosmani/agent-skills/performance-optimization",
+      "cloudflare/skills/web-perf",
+      "microsoft/playwright-cli/playwright-cli"
+    ],
+    "checklist": [
+      {
+        "id": "baseline",
+        "title": "Measure one slow journey",
+        "evidence": "Record the route, input, device and network. Save repeat runs with the same settings.",
+        "skill": "cloudflare/skills/web-perf"
+      },
+      {
+        "id": "trace",
+        "title": "Separate browser and server time",
+        "evidence": "Capture a trace or request timings and identify which interval accounts for the delay.",
+        "skill": "microsoft/playwright-cli/playwright-cli"
+      },
+      {
+        "id": "change",
+        "title": "Change the measured bottleneck",
+        "evidence": "Write down the expected change in the metric, then make one focused improvement.",
+        "skill": "addyosmani/agent-skills/performance-optimization"
+      },
+      {
+        "id": "verify",
+        "title": "Repeat the baseline and check behavior",
+        "evidence": "Compare runs under the same conditions and rerun the critical journey against the final code."
+      }
+    ]
+  },
+  {
+    "slug": "incident-triage",
+    "name": "Incident triage checklist",
+    "blurb": "Find the affected journey, compare recent releases and verify recovery.",
+    "ids": [
+      "mattpocock/skills/diagnosing-bugs",
+      "addyosmani/agent-skills/debugging-and-error-recovery",
+      "getsentry/skills/find-bugs",
+      "obra/superpowers/verification-before-completion"
+    ],
+    "checklist": [
+      {
+        "id": "impact",
+        "title": "Write down the impact",
+        "evidence": "Record the time window, affected journey and what changed in the error rate or latency."
+      },
+      {
+        "id": "history",
+        "title": "Compare the last good and first bad release",
+        "evidence": "Use redacted logs and release history to name the first known failure.",
+        "skill": "addyosmani/agent-skills/debugging-and-error-recovery"
+      },
+      {
+        "id": "reproduce",
+        "title": "Reproduce the failure in a safe environment",
+        "evidence": "Use synthetic inputs and preserve the shortest repeatable check.",
+        "skill": "mattpocock/skills/diagnosing-bugs"
+      },
+      {
+        "id": "mitigation",
+        "title": "Choose a mitigation with the incident owner",
+        "evidence": "Record the expected recovery signal and any persistent state affected by a rollback."
+      },
+      {
+        "id": "recovery",
+        "title": "Confirm recovery and assign follow-up",
+        "evidence": "Rerun the failing check. Confirm the affected metric recovered and give follow-up work an owner.",
+        "skill": "obra/superpowers/verification-before-completion"
+      }
+    ]
+  },
+  {
+    "slug": "postgres-changes",
+    "name": "Change Postgres carefully",
+    "blurb": "Rehearse a schema change on isolated data and verify the rollout and recovery.",
+    "ids": [
+      "supabase/agent-skills/supabase-postgres-best-practices",
+      "addyosmani/agent-skills/deprecation-and-migration",
+      "neondatabase/agent-skills/neon-postgres",
+      "neondatabase/agent-skills/neon-postgres-branches"
+    ],
+    "checklist": [
+      {
+        "id": "compatibility",
+        "title": "Check compatibility with both app versions",
+        "evidence": "List the queries and constraints each version needs during rollout.",
+        "skill": "addyosmani/agent-skills/deprecation-and-migration"
+      },
+      {
+        "id": "data",
+        "title": "Rehearse on isolated data",
+        "evidence": "Use representative synthetic data or an approved test copy. Record locks, duration and the effect on existing rows.",
+        "skill": "neondatabase/agent-skills/neon-postgres-branches"
+      },
+      {
+        "id": "validation",
+        "title": "Verify the new schema and access",
+        "evidence": "Save row counts, constraints, permission checks and one representative query plan.",
+        "skill": "supabase/agent-skills/supabase-postgres-best-practices"
+      },
+      {
+        "id": "recovery",
+        "title": "Prove the recovery path",
+        "evidence": "Record when it is safe to roll back application code and how you would recover stored data."
+      }
+    ]
+  },
+  {
+    "slug": "launch-video-checklist",
+    "name": "Launch video checklist",
+    "blurb": "Plan, animate and check one short product demo before you share it.",
+    "ids": [
+      "google-labs-code/stitch-skills/remotion",
+      "openmontageinc/openmontage/svg-character-animation",
+      "emilkowalski/skills/choreograph"
+    ],
+    "checklist": [
+      {
+        "id": "message",
+        "title": "Pick the action you want viewers to remember",
+        "evidence": "Write one sentence about what changed. Pick one real screen or result that shows it before adding any title cards."
+      },
+      {
+        "id": "sequence",
+        "title": "Storyboard the opening, demo and closing",
+        "evidence": "Label each shot with what it shows and how long it holds. Cut any scene that repeats the same point.",
+        "skill": "emilkowalski/skills/choreograph"
+      },
+      {
+        "id": "motion",
+        "title": "Give on-screen motion one job per shot",
+        "evidence": "Check that a pointer, highlight or motion cue leads the eye to the action. Keep important text still long enough to read.",
+        "skill": "openmontageinc/openmontage/svg-character-animation"
+      },
+      {
+        "id": "preview",
+        "title": "Render the first pass at the posting size",
+        "evidence": "Open the clip at phone size. Check cropping, contrast and tiny UI text. If the screens are in Stitch, use its Remotion walkthrough workflow.",
+        "skill": "google-labs-code/stitch-skills/remotion"
+      },
+      {
+        "id": "playback",
+        "title": "Review the final clip with sound off",
+        "evidence": "Watch the complete export without pausing. Confirm it makes sense when muted and record the final aspect ratio and file path."
+      }
+    ]
+  },
+  {
+    "slug": "first-playable-game",
+    "name": "First playable game checklist",
+    "blurb": "Turn one game idea into a small level someone else can play.",
+    "ids": [
+      "gamedev-skills/awesome-gamedev-agent-skills/game-docs",
+      "gamedev-skills/awesome-gamedev-agent-skills/level-design",
+      "gamedev-skills/awesome-gamedev-agent-skills/game-feel",
+      "gamedev-skills/awesome-gamedev-agent-skills/godot-gdscript-headless-testing"
+    ],
+    "checklist": [
+      {
+        "id": "loop",
+        "title": "Write down what the player does on repeat",
+        "evidence": "Name the action, what can go wrong and what counts as progress. Pick the smallest level that can teach and test the loop.",
+        "skill": "gamedev-skills/awesome-gamedev-agent-skills/game-docs"
+      },
+      {
+        "id": "blockout",
+        "title": "Block out one level with plain shapes",
+        "evidence": "Measure the distances the player can cover. Include one way to learn the controls and one obstacle that uses them.",
+        "skill": "gamedev-skills/awesome-gamedev-agent-skills/level-design"
+      },
+      {
+        "id": "feedback",
+        "title": "Tune the feedback for the main action",
+        "evidence": "Check that players can tell when the action starts, lands and fails. Try it at normal speed with motion and sound reduced.",
+        "skill": "gamedev-skills/awesome-gamedev-agent-skills/game-feel"
+      },
+      {
+        "id": "restart",
+        "title": "Test the first run and a restart",
+        "evidence": "Check a clean start, a failure and a retry. Save a smoke-test result. For Godot projects, the headless skill provides a runner.",
+        "skill": "gamedev-skills/awesome-gamedev-agent-skills/godot-gdscript-headless-testing"
+      },
+      {
+        "id": "playtest",
+        "title": "Watch someone play the level once",
+        "evidence": "Let them start without verbal instructions. Write down where they hesitate and pick one change to try next."
+      }
+    ]
+  },
+  {
+    "slug": "accessible-ui-checklist",
+    "name": "Accessible UI checklist",
+    "blurb": "Check keyboard access, labels, contrast and feedback in a real user flow.",
+    "ids": [
+      "addyosmani/agent-skills/frontend-ui-engineering",
+      "github/awesome-copilot/web-design-reviewer",
+      "microsoft/playwright-cli/playwright-cli"
+    ],
+    "checklist": [
+      {
+        "id": "keyboard",
+        "title": "Finish the task with a keyboard",
+        "evidence": "Start at the first focusable control. Use Tab, Enter and Escape to finish the flow. Check that focus returns to the opener when a dialog closes.",
+        "skill": "microsoft/playwright-cli/playwright-cli"
+      },
+      {
+        "id": "names",
+        "title": "Check names and reading order",
+        "evidence": "Use a screen reader or the accessibility tree. Confirm headings, landmarks and control names make sense in the order they are read.",
+        "skill": "addyosmani/agent-skills/frontend-ui-engineering"
+      },
+      {
+        "id": "contrast",
+        "title": "Measure contrast in each theme",
+        "evidence": "Check text, focus rings, and the border or fill that makes a control visible. Record the weakest colour pair.",
+        "skill": "github/awesome-copilot/web-design-reviewer"
+      },
+      {
+        "id": "motion",
+        "title": "Repeat the flow with reduced motion",
+        "evidence": "Turn on reduced motion and check that every action has a clear result. Pause any motion that keeps running on its own."
+      },
+      {
+        "id": "feedback",
+        "title": "Trigger an error and a success",
+        "evidence": "Check where focus goes and what gets announced when input fails and when the task completes."
+      }
+    ]
+  },
+  {
+    "slug": "component-library-checklist",
+    "name": "Component library checklist",
+    "blurb": "Add a component that fits the project’s theme and works in each state.",
+    "ids": [
+      "anthropics/skills/frontend-design",
+      "github/awesome-copilot/anti-ui-slop",
+      "shadcn-ui/ui/shadcn",
+      "addyosmani/agent-skills/frontend-ui-engineering"
+    ],
+    "checklist": [
+      {
+        "id": "reuse",
+        "title": "Find the closest existing component",
+        "evidence": "Check the project’s primitives and tokens. Write down where the component will be used and which existing pieces it can reuse.",
+        "skill": "github/awesome-copilot/anti-ui-slop"
+      },
+      {
+        "id": "job",
+        "title": "Name the job and required states",
+        "evidence": "Provide a real label, a long label, and any loading, empty, disabled or error states the component needs.",
+        "skill": "anthropics/skills/frontend-design"
+      },
+      {
+        "id": "diff",
+        "title": "Review generated code before applying it",
+        "evidence": "Preview file changes, registry source and dependencies. Inspect keyboard behavior before accepting a dialog, menu or popover.",
+        "skill": "shadcn-ui/ui/shadcn"
+      },
+      {
+        "id": "prove",
+        "title": "Render the component with realistic content",
+        "evidence": "Check narrow and wide layouts, light and dark themes, and keyboard focus. Capture the state most likely to break.",
+        "skill": "addyosmani/agent-skills/frontend-ui-engineering"
+      },
+      {
+        "id": "example",
+        "title": "Add an example in the project’s docs",
+        "evidence": "Show the intended use and one state a caller may otherwise miss. Record the checks you ran."
+      }
+    ]
+  },
+  {
+    "slug": "expo-ui-checklist",
+    "name": "Expo UI checklist",
+    "blurb": "Check the theme, navigation and layout of an Expo screen on both platforms.",
+    "ids": [
+      "expo/skills/expo-design-system",
+      "expo/skills/expo-ui",
+      "expo/skills/expo-router"
+    ],
+    "checklist": [
+      {
+        "id": "theme",
+        "title": "Use the app theme",
+        "evidence": "Find the existing colour, type and spacing values. Capture the screen in light and dark mode.",
+        "skill": "expo/skills/expo-design-system"
+      },
+      {
+        "id": "navigation",
+        "title": "Check navigation and back behavior",
+        "evidence": "Open the screen from its normal entry point and through a deep link if one exists. Verify back navigation, sheet dismissal and the safe area.",
+        "skill": "expo/skills/expo-router"
+      },
+      {
+        "id": "text-size",
+        "title": "Increase text size on a small device",
+        "evidence": "Check that labels and buttons remain readable. Open the keyboard and verify it leaves the active field and submit action reachable.",
+        "skill": "expo/skills/expo-ui"
+      },
+      {
+        "id": "platforms",
+        "title": "Render the main states on iOS and Android",
+        "evidence": "Record device and OS for each run. Include a state with slow loading or a failed request if the screen uses the network."
+      }
+    ]
+  },
+  {
     "slug": "plan-before-you-build",
     "name": "Plan before you build",
-    "blurb": "Pressure-test the idea, choose an approach with evidence, then turn it into a plan an agent can follow.",
+    "blurb": "Turn an idea into a spec, compare approaches and write a plan your agent can follow.",
     "ids": [
       "mattpocock/skills/grilling",
       "AaravKashyap12/advise-project-approach/advise-project-approach",
@@ -13,7 +453,7 @@
   {
     "slug": "bug-hunt",
     "name": "Bug hunt",
-    "blurb": "Reproduce first, find the real cause, and do not call it fixed until the checks say so.",
+    "blurb": "Reproduce a bug, trace the cause and rerun the failing check after the fix.",
     "ids": [
       "mattpocock/skills/diagnosing-bugs",
       "obra/superpowers/systematic-debugging",
@@ -24,7 +464,7 @@
   {
     "slug": "the-review-loop",
     "name": "The review loop",
-    "blurb": "Ask for review before merging, review against standards and intent, and take the feedback with rigour.",
+    "blurb": "Ask for a review before merging, check the patch against the spec and verify the feedback.",
     "ids": [
       "obra/superpowers/requesting-code-review",
       "mattpocock/skills/code-review",
@@ -44,23 +484,11 @@
     ]
   },
   {
-    "slug": "launch-week",
-    "name": "Launch week",
-    "blurb": "Security, performance and a rollback plan before real users arrive.",
-    "ids": [
-      "AaravKashyap12/secure-launch/secure-launch",
-      "addyosmani/agent-skills/shipping-and-launch",
-      "cloudflare/skills/web-perf",
-      "addyosmani/agent-skills/ci-cd-and-automation"
-    ]
-  },
-  {
     "slug": "run-agents-well",
     "name": "Run agents well",
-    "blurb": "Give agents the right context, spend effort where it counts, and split independent work safely.",
+    "blurb": "Set up project instructions and split work across agents when tasks can run independently.",
     "ids": [
       "addyosmani/agent-skills/context-engineering",
-      "AaravKashyap12/efficiency-skill/efficiency-skill",
       "obra/superpowers/dispatching-parallel-agents",
       "anthropics/skills/skill-creator"
     ]
@@ -68,23 +496,12 @@
   {
     "slug": "cloudflare-app",
     "name": "Build on Cloudflare",
-    "blurb": "Connect Worker deployment, durable state, production conventions and a typed D1 data layer.",
+    "blurb": "Build a Cloudflare Worker with Durable Objects, D1 and a typed schema.",
     "ids": [
       "cloudflare/skills/wrangler",
       "cloudflare/skills/durable-objects",
       "cloudflare/skills/workers-best-practices",
       "jezweb/claude-skills/d1-drizzle-schema"
-    ]
-  },
-  {
-    "slug": "postgres-changes",
-    "name": "Change Postgres carefully",
-    "blurb": "Start with database fundamentals, configure the connection, then use isolated Neon branches for changes.",
-    "ids": [
-      "supabase/agent-skills/supabase-postgres-best-practices",
-      "prisma/skills/prisma-database-setup",
-      "neondatabase/agent-skills/neon-postgres",
-      "neondatabase/agent-skills/neon-postgres-branches"
     ]
   }
 ]

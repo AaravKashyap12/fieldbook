@@ -50,7 +50,7 @@ assert.ok(!escaped.includes('<script>'));
 const built = await readFile(new URL('../dist/kits/bug-hunt/index.html', import.meta.url), 'utf8');
 assert.ok(built.includes(kitAvailability(actual)), 'Built kit reflects actual review state');
 for (const e of actual.entries) assert.equal(built.includes(e.install), !e.paused, `${e.id}: command availability`);
-for (const heading of ['Choose your starting skill', 'Install one and confirm it loaded', 'Give the agent a useful starting prompt', 'Ask for evidence, not just a fix', 'Verify before calling it done']) assert.ok(built.includes(heading));
+for (const heading of ['Choose your starting skill', 'Install one and confirm it loaded', 'Describe the bug', 'Ask what failed and why', 'Check the fix']) assert.ok(built.includes(heading));
 const index = await readFile(new URL('../dist/kits/index.html', import.meta.url), 'utf8');
 assert.ok(index.includes(kitAvailability(actual)));
 const detail = await readFile(new URL(`../dist${community.url}index.html`, import.meta.url), 'utf8');
@@ -74,14 +74,30 @@ for (const heading of ['A pre-launch checklist for an AI-built app', 'Choose the
 for (const route of ['/tasks/secure-app/', '/tasks/write-tests/', '/tasks/review-code/']) {
   assert.ok(launchBuilt.includes(`href="${route}"`), 'Launch guide links to task-specific preparation');
 }
-assert.ok(launchBuilt.includes('illustrative brief, not evidence of a completed audit'));
+assert.ok(launchBuilt.includes('Fill in the bracketed details before sharing this brief with your agent.'));
 assert.ok(launchBuilt.includes('Do not deploy, run migrations, change production settings, or contact third-party systems.'));
 assert.ok(!built.includes('id="launch-guide-title"'), 'Launch guidance stays on its own kit');
 for (const e of launch.entries) assert.equal(launchBuilt.includes(e.install), !e.paused, `${e.id}: launch command availability`);
 const launchPaused = kitPage({ ...launch, entries: launch.entries.map(e => ({ ...e, paused: true, reviewReason: 'Waiting for review' })) });
 assert.ok(launchPaused.includes('All skills in this kit are paused'));
 assert.ok(!launchPaused.includes('npx skills'));
-assert.ok(!launchPaused.includes('data-copy='), 'Generic editorial brief adds no activation control for paused skills');
+assert.deepEqual([...launchPaused.matchAll(/data-copy="([^"]+)"/g)].map(m => m[1]), ['kit-checklist-copy'], 'A paused kit can copy its checklist but offers no activation controls');
 const launchEscaped = kitPage({ ...launch, entries: launch.entries.map(e => ({ ...e, paused: true, name: '<script>probe</script>', reviewReason: '<script>probe</script>' })) });
 assert.ok(!launchEscaped.includes('<script>probe</script>'), 'Launch skill names and review reasons stay escaped');
 console.log('Passed: original launch decision guide, cross-links, bounded brief and paused-state safety.');
+
+for (const kit of kits.filter(kit => kit.checklist)) {
+  const html = await readFile(new URL(`../dist/kits/${kit.slug}/index.html`, import.meta.url), 'utf8');
+  assert.ok(index.includes(`href="/kits/${kit.slug}/"`), `${kit.slug}: discoverable from the kits index`);
+  const section = html.match(/<section[^>]+data-kit-checklist="[^"]+"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section, `${kit.slug}: checklist works without script`);
+  assert.equal([...section.matchAll(/type="checkbox"/g)].length, kit.checklist.length);
+  const copy = section.match(/<code id="kit-checklist-copy"[^>]*>([^<]+)<\/code>/)?.[1] || '';
+  assert.equal(copy.split('\n').filter(line => line.startsWith('- [ ] ')).length, kit.checklist.length);
+  assert.doesNotMatch(copy, /—/, `${kit.slug}: copied checklist has no em dashes`);
+  for (const step of kit.checklist.filter(step => step.skill)) {
+    const skill = entries.find(entry => entry.id === step.skill);
+    assert.ok(section.includes(`href="${skill.url}"`), `${kit.slug}: ${step.id} points to its reviewed skill`);
+  }
+  assert.ok(!section.includes('npx skills'), `${kit.slug}: checklist copy contains no install commands`);
+}

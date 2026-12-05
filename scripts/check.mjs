@@ -39,7 +39,7 @@ for (const file of htmlFiles) {
   const rel = path.relative(dist, file);
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1, `${rel}: one h1 required`);
   assert.ok(!/C:\\Users\\|TODO|undefined|NaN|\[object Object\]/.test(html), `${rel}: local or placeholder content`);
-  const idList = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
+  const idList = [...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
   assert.equal(new Set(idList).size, idList.length, `${rel}: duplicate IDs`);
   for (const match of html.matchAll(/\b(?:href|src|action)="(\/(?!\/)[^"]*)"/g)) {
     const [url, hash] = match[1].split('#');

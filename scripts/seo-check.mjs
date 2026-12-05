@@ -16,6 +16,8 @@ const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => decode(m[1]));
 assert.equal(new Set(urls).size, urls.length, 'Sitemap has no duplicates');
 assert.ok(!sitemap.includes('<lastmod>'), 'Do not invent freshness dates');
 const titles = new Set();
+const descriptions = new Set();
+const emDash = /—|&mdash;|&#(?:8212|x2014);/i;
 let pages = 0;
 for (const file of (await files(dist)).filter(f => f.endsWith('.html'))) {
   const html = await readFile(file, 'utf8');
@@ -27,11 +29,22 @@ for (const file of (await files(dist)).filter(f => f.endsWith('.html'))) {
   const title = decode(html.match(/<title>(.*?)<\/title>/)?.[1] || '');
   assert.ok(title && !titles.has(title), `${route}: distinct title`);
   titles.add(title);
+  const description = decode(html.match(/<meta name="description" content="([^"]+)"/)?.[1] || '');
+  assert.ok(description && !descriptions.has(description), `${route}: distinct description`);
+  descriptions.add(description);
+  assert.doesNotMatch(title, emDash, `${route}: title has no em dash`);
+  assert.doesNotMatch(description, emDash, `${route}: description has no em dash`);
   for (const name of ['description', 'twitter:title', 'twitter:description', 'twitter:image', 'twitter:image:alt']) {
     assert.match(html, new RegExp(`<meta name="${name}" content="[^"]+"`), `${route}: ${name}`);
   }
   for (const name of ['og:title', 'og:description', 'og:url', 'og:image', 'og:image:width', 'og:image:height']) {
     assert.match(html, new RegExp(`<meta property="${name}" content="[^"]+"`), `${route}: ${name}`);
+  }
+  for (const [attribute, prefix] of [['property', 'og'], ['name', 'twitter']]) {
+    for (const [field, expectedText] of [['title', title], ['description', description]]) {
+      const match = html.match(new RegExp(`<meta ${attribute}="${prefix}:${field}" content="([^"]+)"`));
+      assert.equal(decode(match[1]), expectedText, `${route}: ${prefix}:${field} matches the page`);
+    }
   }
   const noindex = html.includes('content="noindex, follow"');
   assert.equal(urls.includes(expected), !noindex, `${route}: sitemap includes indexable pages only`);
@@ -43,6 +56,7 @@ for (const file of (await files(dist)).filter(f => f.endsWith('.html'))) {
     const page = graph['@graph'].find(n => ['WebPage', 'CollectionPage'].includes(n['@type']));
     assert.equal(page.url, expected);
     assert.equal(page.name, title);
+    assert.equal(page.description, description);
     if (route === '/') assert.equal(graph['@graph'].find(n => n['@type'] === 'WebSite').name, 'Fieldbook');
     for (const crumb of graph['@graph'].find(n => n['@type'] === 'BreadcrumbList')?.itemListElement || []) {
       assert.ok(urls.includes(crumb.item), `${route}: breadcrumb has a real canonical destination`);

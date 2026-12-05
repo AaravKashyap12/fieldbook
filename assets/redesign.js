@@ -382,19 +382,20 @@ if (stageIndex) {
   const list = $('[data-stage-list]'), blurb = $('[data-stage-blurb]'), more = $('[data-stage-more]');
   stageIndex.addEventListener('click', async e => {
     const a = e.target.closest('[data-stage]');
-    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
     e.preventDefault();
     if (a.getAttribute('aria-current') === 'true') return;
     for (const t of $$('[data-stage]', stageIndex)) t.setAttribute('aria-current', String(t === a));
     a.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduced() ? 'auto' : 'smooth' });
-    const d = await catalog();
+    const d = await catalog().catch(() => null);
+    if (!d) { location.assign(a.href); return; }
     const slug = a.dataset.stage, st = d.stageBy[slug];
     const hits = search(d, { stage: slug }).sort(byInstalls);
     const paint = () => {
       list.innerHTML = hits.slice(0, 8).map(({ s }) => entryHTML(s, [], d)).join('');
       blurb.textContent = st ? st.blurb : 'Every stage, ranked by recorded installs.';
       more.innerHTML = `See all ${hits.length} ${st ? `in ${st.short}` : 'in the directory'}${icon('chevron')}`;
-      more.href = slug ? `/skills/?stage=${slug}` : '/skills/';
+      more.setAttribute('href', a.getAttribute('href'));
     };
     if (e.detail > 0 && !reduced()) { list.classList.add('is-swapping'); setTimeout(() => { paint(); list.classList.remove('is-swapping'); }, 180); } else paint();
   });

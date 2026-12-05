@@ -3107,5 +3107,105 @@
     "stack": [
       "dotnet"
     ]
+  },
+  {
+    "id": "stripe/ai/stripe-best-practices",
+    "path": "skills/stripe-best-practices/SKILL.md",
+    "name": "Stripe integration patterns",
+    "category": "build",
+    "license": "MIT",
+    "access": [
+      "edits",
+      "commands",
+      "network"
+    ],
+    "tasks": [
+      "backend",
+      "implement",
+      "secure-app"
+    ],
+    "stack": [],
+    "summary": "Choose Stripe APIs for checkout, subscriptions and webhook fulfillment.",
+    "note": "Use the billing and security references for the specific integration. The skill can suggest CLI setup, sandbox creation and application edits. Use test mode for verification and review live changes separately.",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "stripe/ai/stripe-docs",
+    "path": "skills/stripe-docs/SKILL.md",
+    "name": "Stripe documentation lookup",
+    "category": "build",
+    "license": "MIT",
+    "access": [
+      "commands",
+      "network"
+    ],
+    "tasks": [
+      "backend",
+      "docs"
+    ],
+    "stack": [],
+    "summary": "Search Stripe documentation and look up endpoints and event types from the terminal.",
+    "note": "Requires the Stripe CLI. Gated pages require a signed-in account. Its workflow looks up documentation rather than implementing billing.",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "microsoft/playwright-cli/playwright-cli",
+    "path": "skills/playwright-cli/SKILL.md",
+    "name": "Playwright CLI",
+    "category": "debug",
+    "license": "Apache-2.0",
+    "access": [
+      "browser",
+      "commands",
+      "network",
+      "edits"
+    ],
+    "tasks": [
+      "write-tests",
+      "fix-bug",
+      "frontend"
+    ],
+    "stack": [],
+    "summary": "Walk through browser flows, capture a trace, and turn a reproduction into a Playwright test.",
+    "note": "Uses Playwright CLI and its browser. The instructions cover screenshots, saved sessions and test generation. Use local or staging pages and synthetic accounts. Review traces and session files before sharing.",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "getsentry/skills/find-bugs",
+    "path": "skills/find-bugs/SKILL.md",
+    "name": "Branch bug review",
+    "category": "review",
+    "license": "Apache-2.0",
+    "access": [
+      "git",
+      "commands",
+      "network"
+    ],
+    "tasks": [
+      "review-code",
+      "secure-app"
+    ],
+    "stack": [],
+    "summary": "Review a branch against its base and trace potential defects to code and tests.",
+    "note": "A report-only review of a patch. It uses Git and the GitHub CLI to identify the base and asks for evidence and a suggested fix for each finding.",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "getsentry/skills/code-simplifier",
+    "path": "skills/code-simplifier/SKILL.md",
+    "name": "Code simplifier",
+    "category": "review",
+    "license": "Apache-2.0",
+    "access": [
+      "edits"
+    ],
+    "tasks": [
+      "refactor",
+      "review-code"
+    ],
+    "stack": [],
+    "summary": "Make recently changed code easier to read while keeping its behavior.",
+    "note": "Best after the behavior is covered by tests. Its examples use TypeScript and React, but the workflow starts with the project’s own conventions.",
+    "addedAt": "2026-12-05"
   }
 ]

@@ -176,5 +176,10 @@
   "wshobson": {
     "name": "Seth Hobson",
     "url": "https://github.com/wshobson"
+  },
+  "stripe": {
+    "name": "Stripe",
+    "url": "https://github.com/stripe",
+    "official": true
   }
 }

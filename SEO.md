@@ -8,6 +8,7 @@ The shared page shell renders unique titles, descriptions, clean canonical URLs,
 - `scripts/lib/shell.mjs`: page metadata, public Google verification tag and preview references.
 - `scripts/build.mjs`: page-specific titles, breadcrumbs and canonical sitemap.
 - `scripts/seo-check.mjs`: checks every generated page as part of `npm run check`.
+- `scripts/seo-http-check.mjs`: serves the build on loopback and checks HTTP status, crawl directives, canonical URLs, robots.txt and the sitemap. Runs locally and in CI through `npm run check`.
 - `assets/social-preview.png`: existing 1200 × 630 sharing image.
 - `assets/favicon.png`, `assets/apple-touch-icon.png`: raster companions to the existing notebook favicon.
 

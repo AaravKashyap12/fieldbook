@@ -222,8 +222,7 @@ const PAGES = [
   { label: 'Kits', href: '/kits/', hint: 'Page' },
   { label: 'Updates', href: '/updates/', hint: 'Page' },
   { label: 'For agents', href: '/agents/', hint: 'Page' },
-  { label: 'How review works', href: '/review/', hint: 'Page' },
-  { label: 'Submit a skill', href: '/submit/', hint: 'Page' }
+  { label: 'How review works', href: '/review/', hint: 'Page' }
 ];
 async function renderPalette() {
   const d = await catalog();
@@ -317,16 +316,18 @@ if (heroForm) {
   const dirHref = () => { const p = query(); return `/skills/${p.size ? '?' + p : ''}`; };
   // Middle truncation keeps the package and the skill name readable in a narrow strip.
   const middle = (t, max) => t.length <= max ? t : `${t.slice(0, Math.ceil(max * .55))}…${t.slice(-Math.floor(max * .45))}`;
-  let shown = [];
   function pick(id) {
-    const s = shown.find(x => x.id === id) || shown[0];
     if (!strip) return;
-    strip.hidden = !s?.install;
-    if (!s?.install) return;
+    const entries = $$('.entry', list);
+    const entry = entries.find(e => e.dataset.id === id) || entries[0];
+    const copy = entry?.querySelector('[data-copy-text]');
+    const install = copy?.dataset.copyText;
+    strip.hidden = !install;
+    if (!install) return;
     const max = Math.max(24, Math.floor(stripCode.clientWidth / 7.4));
-    stripCode.textContent = middle(s.install, max); stripCode.title = s.install;
-    stripCopy.dataset.copyText = s.install; stripCopy.setAttribute('aria-label', `Copy install command for ${s.name}`);
-    for (const e of $$('.entry', list)) e.classList.toggle('is-picked', e.dataset.id === s.id);
+    stripCode.textContent = middle(install, max); stripCode.title = install;
+    stripCopy.dataset.copyText = install; stripCopy.setAttribute('aria-label', copy.getAttribute('aria-label'));
+    for (const e of entries) e.classList.toggle('is-picked', e === entry);
   }
   async function render({ animate = false } = {}) {
     const d = await catalog();
@@ -341,8 +342,7 @@ if (heroForm) {
       const where = [stage && stage.short.toLowerCase(), task && task.name.toLowerCase()].filter(Boolean).join(', ');
       title.textContent = state.q ? `“${state.q}”${where ? ` in ${where}` : ''}` : stage && task ? `${stage.short}, ${task.name.toLowerCase()}` : stage ? stage.name : task ? task.name : 'Most installed';
       count.textContent = state.q || task || stage ? plural(hits.length, 'match', 'matches') : `${d.available.length} skills listed`;
-      shown = hits.slice(0, 4).map(h => h.s);
-      list.innerHTML = hits.length ? shown.map(s => entryHTML(s, ts, d)).join('')
+      list.innerHTML = hits.length ? hits.slice(0, 4).map(({ s }) => entryHTML(s, ts, d)).join('')
         : `<div class="sheet-empty"><span class="hand">Nothing on this page yet</span>Try fewer words, or turn to another stage.</div>`;
       more.innerHTML = `${hits.length > 4 ? `Open all ${hits.length} in the directory` : 'Open the directory'}${icon('chevron')}`;
       more.href = dirHref();
@@ -371,7 +371,7 @@ if (heroForm) {
   // The strip follows whichever entry the pointer or focus is on.
   list.addEventListener('pointerover', e => { const en = e.target.closest('.entry'); if (en) pick(en.dataset.id); });
   list.addEventListener('focusin', e => { const en = e.target.closest('.entry'); if (en) pick(en.dataset.id); });
-  catalog().then(d => { shown = shown.length ? shown : $$('.entry', list).map(e => d.skills.find(s => s.id === e.dataset.id)).filter(Boolean); pick(); });
+  pick();
   addEventListener('resize', () => pick($('.entry.is-picked', list)?.dataset.id), { passive: true });
   if (state.q || state.task || state.stage) render();
 }

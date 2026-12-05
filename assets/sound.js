@@ -105,7 +105,7 @@ const cues = {
     tone(ac, { type: 'square', from: 820, to: 640, dur: 0.035, gain: 0.16, lowpass: 2600 });
     tone(ac, { from: 1450, dur: 0.07, at: 0.035, gain: 0.3 });
   },
-  // Two rising notes for a confirmed copy or a sent submission.
+  // Two rising notes for a confirmed copy.
   success: ac => {
     tone(ac, { from: 880, dur: 0.14, gain: 0.38 });
     tone(ac, { from: 1318, dur: 0.2, at: 0.08, gain: 0.32 });

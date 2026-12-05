@@ -1,6 +1,6 @@
-# Reviewing a submission
+# Reviewing a skill
 
-Fieldbook lists fewer skills on purpose. A skill is listed only when every step below passes. Reply on the issue either way, with the reason.
+Fieldbook selects skills from public repositories. A skill is listed only when every step below passes.
 
 ## 1. Run the automated checks
 
@@ -62,10 +62,10 @@ Add an entry to `content/directory.json`:
 - `access` lists only what the instructions ask the agent to do. Leave it empty for guidance-only skills.
 - Write the summary and note yourself. Do not copy the skill's description.
 - Add the maintainer to `content/authors.json` if they are new.
-- Add `"readAt": "YYYY-MM-DD"` only when a person has read `SKILL.md` and every file it tells the agent to load, end to end. It shows the Read in full mark. Agents never set it. Submissions are read in full before they are listed, so they always carry it.
+- Add `"readAt": "YYYY-MM-DD"` only when a person has read `SKILL.md` and every file it tells the agent to load, end to end. It shows the Read in full mark. Agents never set it.
 
-Then run `npm run daily`, open the new page, and reply on the issue with the link.
+Then run `npm run daily`, open the new page and verify its listing.
 
 ## 4. Declining
 
-Say which step failed and what would change the answer (for example, "add a licence file and reply here"). Close the issue with the `not-yet` label.
+Record which check failed and what would make the skill eligible for another review.

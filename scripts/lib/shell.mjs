@@ -12,7 +12,6 @@ export const SITE = {
   x: 'https://x.com/byaarav',
   linkedin: 'https://www.linkedin.com/in/aaravkashyapsingh/',
   coffee: 'https://buymeacoffee.com/aaravkashyap',
-  // Public repository that receives submissions as GitHub issues.
   repo: 'AaravKashyap12/fieldbook',
   skillsCli: 'https://github.com/vercel-labs/skills',
   skillsSh: 'https://skills.sh'

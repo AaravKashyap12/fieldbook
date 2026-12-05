@@ -138,7 +138,6 @@ export function buildDesign({ data, entries, categories, taxonomy, kitDefinition
       <ul class="mega-list" role="list">
         ${nav.map(([l, h, k]) => `<li><a class="mega-trigger" href="${h}" data-mega-trigger="${k}" aria-expanded="false" aria-controls="mega-${k}"${active === k ? ' aria-current="page"' : ''}><span class="mega-label">${l}</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>`).join('')}
         <li><a class="mega-trigger plain" href="/review/"${active === 'review' ? ' aria-current="page"' : ''}><span class="mega-label">Review</span></a></li>
-        <li><a class="mega-trigger plain" href="/submit/"${active === 'submit' ? ' aria-current="page"' : ''}><span class="mega-label">Submit</span></a></li>
       </ul>
       <span class="mega-hover" aria-hidden="true" data-mega-hover></span>
       <div class="mega-viewport" data-mega-viewport>
@@ -165,7 +164,7 @@ export function buildDesign({ data, entries, categories, taxonomy, kitDefinition
         <p class="if-found">If found, please return to <a href="${REPO_URL}" rel="noopener" target="_blank" translate="no">github.com/AaravKashyap12/fieldbook</a></p>
       </div>
       <nav class="foot-col" aria-label="Explore"><h2>Explore</h2>
-        <a href="/skills/">Skills directory</a><a href="/kits/">Kits</a><a href="/agents/">For agents</a><a href="/review/">How review works</a><a href="/submit/">Submit a skill</a><a href="/updates/">Updates</a></nav>
+        <a href="/skills/">Skills directory</a><a href="/kits/">Kits</a><a href="/agents/">For agents</a><a href="/review/">How review works</a><a href="/updates/">Updates</a></nav>
       <nav class="foot-col" aria-label="Data"><h2>Data</h2>
         <a href="/llms.txt" translate="no">llms.txt</a><a href="/index.json" translate="no">index.json</a><a href="/feed.xml">RSS feed</a></nav>
       <div class="foot-col"><h2>Support</h2>
@@ -202,7 +201,7 @@ export function buildDesign({ data, entries, categories, taxonomy, kitDefinition
     <div class="drawer-scroll">
       <p class="mp-label">Stages</p>
       <ul class="drawer-stages" role="list">${stages.map(c => `<li><a href="/skills/?stage=${c.slug}" ${dot(c.slug)}><span class="glyph sm" ${dot(c.slug)} aria-hidden="true">${icon(stageIcon[c.slug])}</span>${esc(c.short)}</a></li>`).join('')}</ul>
-      <nav class="drawer-nav" aria-label="Main"><a href="/skills/">Skills directory${icon('chevron')}</a><a href="/kits/">Kits and checklists${icon('chevron')}</a><a href="/agents/">For agents${icon('chevron')}</a><a href="/review/">How review works${icon('chevron')}</a><a href="/submit/">Submit a skill${icon('chevron')}</a><a href="/updates/">Updates${icon('chevron')}</a></nav>
+      <nav class="drawer-nav" aria-label="Main"><a href="/skills/">Skills directory${icon('chevron')}</a><a href="/kits/">Kits and checklists${icon('chevron')}</a><a href="/agents/">For agents${icon('chevron')}</a><a href="/review/">How review works${icon('chevron')}</a><a href="/updates/">Updates${icon('chevron')}</a></nav>
     </div>
     <div class="drawer-row">
       <a class="btn btn-quiet" href="${COFFEE}" rel="noopener" target="_blank">${icon('coffee')}Buy me a coffee</a>
@@ -335,7 +334,7 @@ export function buildDesign({ data, entries, categories, taxonomy, kitDefinition
   <div class="section-head">
     <h2 id="promise-title" class="h2">Checked before it is listed</h2>
     <p class="section-sub">Each mark records what was actually checked. Missing or failed checks pause a listing and remove its install command.</p>
-    <div class="review-foot"><a class="link-strong" href="/review/">How review works${icon('chevron')}</a><a class="link-strong" href="/submit/">Suggest a skill${icon('chevron')}</a></div>
+    <div class="review-foot"><a class="link-strong" href="/review/">How review works${icon('chevron')}</a></div>
   </div>
   <ol class="stamps" role="list">
     <li><span class="stamp">${icon('book')}</span><h3>Source and licence</h3><p>The upstream repository, author and licence are on every listing.</p></li>

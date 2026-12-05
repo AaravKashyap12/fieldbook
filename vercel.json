@@ -50,6 +50,16 @@
   ],
   "redirects": [
     {
+      "source": "/index.html",
+      "destination": "https://fieldbook.tech/",
+      "permanent": true
+    },
+    {
+      "source": "/:path+/index.html",
+      "destination": "https://fieldbook.tech/:path+/",
+      "permanent": true
+    },
+    {
       "source": "/submit/",
       "destination": "/review/",
       "permanent": true
@@ -68,6 +78,19 @@
       "source": "/skills/secure-launch/",
       "destination": "/skills/aaravkashyap12/secure-launch/",
       "permanent": true
+    },
+    {
+      "source": "/:path(.*)",
+      "destination": "https://fieldbook.tech/:path*",
+      "permanent": true,
+      "has": [
+        {
+          "type": "host",
+          "value": {
+            "eq": "fieldbook-two.vercel.app"
+          }
+        }
+      ]
     }
   ]
 }

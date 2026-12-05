@@ -70,7 +70,7 @@ const block = id => decode(agents.match(new RegExp(`<pre id="${id}"[^>]*><code>(
 const config = JSON.parse(block('agent-json'));
 assert.equal(config.mcpServers.fieldbook.command, 'node');
 assert.ok(config.mcpServers.fieldbook.args[0].endsWith('/scripts/mcp.mjs'));
-assert.ok(block('agent-claude').startsWith('claude mcp add fieldbook -- node /'), 'Claude Code command uses an absolute path');
+assert.match(block('agent-claude'), /^claude mcp add fieldbook -- node "\/[^"]+\/scripts\/mcp\.mjs"$/, 'Claude Code command quotes the absolute path');
 assert.match(block('agent-codex'), /^\[mcp_servers\.fieldbook\]\ncommand = "node"\nargs = \["\/[^"]+\/scripts\/mcp\.mjs"\]$/);
 for (const t of TOOLS) assert.ok(agents.includes(`<code>${t.name}</code>`), `${t.name}: documented`);
 for (const v of SUPPORTED_VERSIONS) assert.ok(agents.includes(v), `${v}: documented`);

@@ -1,5 +1,246 @@
 [
   {
+    "slug": "launch-week",
+    "name": "Prelaunch checklist",
+    "blurb": "Prove the main user journey, confirm alerts, and rehearse recovery before launch.",
+    "ids": [
+      "AaravKashyap12/secure-launch/secure-launch",
+      "microsoft/playwright-cli/playwright-cli",
+      "cloudflare/skills/web-perf",
+      "addyosmani/agent-skills/shipping-and-launch"
+    ],
+    "checklist": [
+      {
+        "id": "critical-journey",
+        "title": "Run the critical journey on staging",
+        "evidence": "Record the tested revision, device, account type and result for both success and failure.",
+        "skill": "microsoft/playwright-cli/playwright-cli"
+      },
+      {
+        "id": "access",
+        "title": "Verify access and secrets",
+        "evidence": "Use two synthetic accounts to confirm private records stay private. Check that test credentials and private data stay out of client builds and logs.",
+        "skill": "AaravKashyap12/secure-launch/secure-launch"
+      },
+      {
+        "id": "performance",
+        "title": "Measure the main page",
+        "evidence": "Record a mobile baseline under a repeatable setup and compare it with your agreed budget.",
+        "skill": "cloudflare/skills/web-perf"
+      },
+      {
+        "id": "alerts",
+        "title": "Confirm an alert reaches its owner",
+        "evidence": "Trigger a harmless staging failure and save the receipt with the link to its runbook."
+      },
+      {
+        "id": "recovery",
+        "title": "Rehearse recovery",
+        "evidence": "Restore the previous build in staging. Write down how schema changes or queued jobs affect recovery.",
+        "skill": "addyosmani/agent-skills/shipping-and-launch"
+      },
+      {
+        "id": "decision",
+        "title": "Record the launch decision",
+        "evidence": "List any blockers, who owns them and what signal would trigger a rollback."
+      }
+    ]
+  },
+  {
+    "slug": "saas-checklist",
+    "name": "SaaS checklist",
+    "blurb": "Check signup, workspace permissions, billing and account recovery before accepting customers.",
+    "ids": [
+      "stripe/ai/stripe-best-practices",
+      "stripe/ai/stripe-docs",
+      "getsentry/skills/find-bugs",
+      "microsoft/playwright-cli/playwright-cli"
+    ],
+    "checklist": [
+      {
+        "id": "onboarding",
+        "title": "Complete onboarding with a new account",
+        "evidence": "Record signup, email verification, the first useful action and password recovery in staging.",
+        "skill": "microsoft/playwright-cli/playwright-cli"
+      },
+      {
+        "id": "workspaces",
+        "title": "Verify permissions between workspaces",
+        "evidence": "Use two synthetic workspaces with different roles. Record which reads, edits and invitations the server allows and denies.",
+        "skill": "getsentry/skills/find-bugs"
+      },
+      {
+        "id": "billing",
+        "title": "Walk through subscription changes",
+        "evidence": "Use your billing provider’s test mode for signup, plan changes, failed payment and cancellation. Compare the resulting access for each case.",
+        "skill": "stripe/ai/stripe-best-practices"
+      },
+      {
+        "id": "webhooks",
+        "title": "Verify webhook retries",
+        "evidence": "Replay a test event twice and confirm the final subscription state and recorded effects are correct. Check the provider’s current event reference.",
+        "skill": "stripe/ai/stripe-docs"
+      },
+      {
+        "id": "support",
+        "title": "Try the support and account exit paths",
+        "evidence": "Confirm that a support request arrives and that account export or deletion has a documented owner and a staging check."
+      }
+    ]
+  },
+  {
+    "slug": "browser-qa",
+    "name": "Browser QA checklist",
+    "blurb": "Check a web journey across screen sizes, with keyboard input and under failure.",
+    "ids": [
+      "microsoft/playwright-cli/playwright-cli",
+      "anthropics/skills/webapp-testing",
+      "affaan-m/everything-claude-code/e2e-testing"
+    ],
+    "checklist": [
+      {
+        "id": "journey",
+        "title": "Choose one user journey",
+        "evidence": "Write the starting state, expected outcome and test account before opening the page."
+      },
+      {
+        "id": "screens",
+        "title": "Check desktop and mobile",
+        "evidence": "Run the same journey at both sizes. Capture the first screen where a control or message is clipped.",
+        "skill": "microsoft/playwright-cli/playwright-cli"
+      },
+      {
+        "id": "keyboard",
+        "title": "Complete it with the keyboard",
+        "evidence": "Check focus order, visible focus, and where focus returns after closing a dialog."
+      },
+      {
+        "id": "failure",
+        "title": "Try a failure and recovery",
+        "evidence": "Use test data or a stub to verify the error text, retry and resulting state.",
+        "skill": "anthropics/skills/webapp-testing"
+      },
+      {
+        "id": "regression",
+        "title": "Keep a repeatable check",
+        "evidence": "Save the failing steps or test, then verify the fix in a fresh session.",
+        "skill": "affaan-m/everything-claude-code/e2e-testing"
+      }
+    ]
+  },
+  {
+    "slug": "performance-pass",
+    "name": "Performance checklist",
+    "blurb": "Measure a slow route, find the bottleneck and verify the improvement.",
+    "ids": [
+      "addyosmani/agent-skills/performance-optimization",
+      "cloudflare/skills/web-perf",
+      "microsoft/playwright-cli/playwright-cli"
+    ],
+    "checklist": [
+      {
+        "id": "baseline",
+        "title": "Measure one slow journey",
+        "evidence": "Record the route, input, device and network. Save repeat runs with the same settings.",
+        "skill": "cloudflare/skills/web-perf"
+      },
+      {
+        "id": "trace",
+        "title": "Separate browser and server time",
+        "evidence": "Capture a trace or request timings and identify which interval accounts for the delay.",
+        "skill": "microsoft/playwright-cli/playwright-cli"
+      },
+      {
+        "id": "change",
+        "title": "Change the measured bottleneck",
+        "evidence": "Write down the expected change in the metric, then make one focused improvement.",
+        "skill": "addyosmani/agent-skills/performance-optimization"
+      },
+      {
+        "id": "verify",
+        "title": "Repeat the baseline and check behavior",
+        "evidence": "Compare runs under the same conditions and rerun the critical journey against the final code."
+      }
+    ]
+  },
+  {
+    "slug": "incident-triage",
+    "name": "Incident triage checklist",
+    "blurb": "Find the affected journey, compare recent releases and verify recovery.",
+    "ids": [
+      "mattpocock/skills/diagnosing-bugs",
+      "addyosmani/agent-skills/debugging-and-error-recovery",
+      "getsentry/skills/find-bugs",
+      "obra/superpowers/verification-before-completion"
+    ],
+    "checklist": [
+      {
+        "id": "impact",
+        "title": "Write down the impact",
+        "evidence": "Record the time window, affected journey and what changed in the error rate or latency."
+      },
+      {
+        "id": "history",
+        "title": "Compare the last good and first bad release",
+        "evidence": "Use redacted logs and release history to name the first known failure.",
+        "skill": "addyosmani/agent-skills/debugging-and-error-recovery"
+      },
+      {
+        "id": "reproduce",
+        "title": "Reproduce the failure in a safe environment",
+        "evidence": "Use synthetic inputs and preserve the shortest repeatable check.",
+        "skill": "mattpocock/skills/diagnosing-bugs"
+      },
+      {
+        "id": "mitigation",
+        "title": "Choose a mitigation with the incident owner",
+        "evidence": "Record the expected recovery signal and any persistent state affected by a rollback."
+      },
+      {
+        "id": "recovery",
+        "title": "Confirm recovery and assign follow-up",
+        "evidence": "Rerun the failing check. Confirm the affected metric recovered and give follow-up work an owner.",
+        "skill": "obra/superpowers/verification-before-completion"
+      }
+    ]
+  },
+  {
+    "slug": "postgres-changes",
+    "name": "Change Postgres carefully",
+    "blurb": "Rehearse a schema change on isolated data and verify the rollout and recovery.",
+    "ids": [
+      "supabase/agent-skills/supabase-postgres-best-practices",
+      "addyosmani/agent-skills/deprecation-and-migration",
+      "neondatabase/agent-skills/neon-postgres",
+      "neondatabase/agent-skills/neon-postgres-branches"
+    ],
+    "checklist": [
+      {
+        "id": "compatibility",
+        "title": "Check compatibility with both app versions",
+        "evidence": "List the queries and constraints each version needs during rollout.",
+        "skill": "addyosmani/agent-skills/deprecation-and-migration"
+      },
+      {
+        "id": "data",
+        "title": "Rehearse on isolated data",
+        "evidence": "Use representative synthetic data or an approved test copy. Record locks, duration and the effect on existing rows.",
+        "skill": "neondatabase/agent-skills/neon-postgres-branches"
+      },
+      {
+        "id": "validation",
+        "title": "Verify the new schema and access",
+        "evidence": "Save row counts, constraints, permission checks and one representative query plan.",
+        "skill": "supabase/agent-skills/supabase-postgres-best-practices"
+      },
+      {
+        "id": "recovery",
+        "title": "Prove the recovery path",
+        "evidence": "Record when it is safe to roll back application code and how you would recover stored data."
+      }
+    ]
+  },
+  {
     "slug": "plan-before-you-build",
     "name": "Plan before you build",
     "blurb": "Pressure-test the idea, choose an approach with evidence, then turn it into a plan an agent can follow.",
@@ -44,17 +285,6 @@
     ]
   },
   {
-    "slug": "launch-week",
-    "name": "Launch week",
-    "blurb": "Security, performance and a rollback plan before real users arrive.",
-    "ids": [
-      "AaravKashyap12/secure-launch/secure-launch",
-      "addyosmani/agent-skills/shipping-and-launch",
-      "cloudflare/skills/web-perf",
-      "addyosmani/agent-skills/ci-cd-and-automation"
-    ]
-  },
-  {
     "slug": "run-agents-well",
     "name": "Run agents well",
     "blurb": "Give agents the right context, spend effort where it counts, and split independent work safely.",
@@ -74,17 +304,6 @@
       "cloudflare/skills/durable-objects",
       "cloudflare/skills/workers-best-practices",
       "jezweb/claude-skills/d1-drizzle-schema"
-    ]
-  },
-  {
-    "slug": "postgres-changes",
-    "name": "Change Postgres carefully",
-    "blurb": "Start with database fundamentals, configure the connection, then use isolated Neon branches for changes.",
-    "ids": [
-      "supabase/agent-skills/supabase-postgres-best-practices",
-      "prisma/skills/prisma-database-setup",
-      "neondatabase/agent-skills/neon-postgres",
-      "neondatabase/agent-skills/neon-postgres-branches"
     ]
   }
 ]

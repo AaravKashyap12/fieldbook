@@ -81,7 +81,20 @@ for (const e of launch.entries) assert.equal(launchBuilt.includes(e.install), !e
 const launchPaused = kitPage({ ...launch, entries: launch.entries.map(e => ({ ...e, paused: true, reviewReason: 'Waiting for review' })) });
 assert.ok(launchPaused.includes('All skills in this kit are paused'));
 assert.ok(!launchPaused.includes('npx skills'));
-assert.ok(!launchPaused.includes('data-copy='), 'Generic editorial brief adds no activation control for paused skills');
+assert.deepEqual([...launchPaused.matchAll(/data-copy="([^"]+)"/g)].map(m => m[1]), ['kit-checklist-copy'], 'A paused kit can copy its checklist but offers no activation controls');
 const launchEscaped = kitPage({ ...launch, entries: launch.entries.map(e => ({ ...e, paused: true, name: '<script>probe</script>', reviewReason: '<script>probe</script>' })) });
 assert.ok(!launchEscaped.includes('<script>probe</script>'), 'Launch skill names and review reasons stay escaped');
 console.log('Passed: original launch decision guide, cross-links, bounded brief and paused-state safety.');
+
+for (const kit of kits.filter(kit => kit.checklist)) {
+  const html = await readFile(new URL(`../dist/kits/${kit.slug}/index.html`, import.meta.url), 'utf8');
+  assert.ok(index.includes(`href="/kits/${kit.slug}/"`), `${kit.slug}: discoverable from the kits index`);
+  const section = html.match(/<section[^>]+data-kit-checklist="[^"]+"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section, `${kit.slug}: checklist works without script`);
+  assert.equal([...section.matchAll(/type="checkbox"/g)].length, kit.checklist.length);
+  for (const step of kit.checklist.filter(step => step.skill)) {
+    const skill = entries.find(entry => entry.id === step.skill);
+    assert.ok(section.includes(`href="${skill.url}"`), `${kit.slug}: ${step.id} points to its reviewed skill`);
+  }
+  assert.ok(!section.includes('npx skills'), `${kit.slug}: checklist copy contains no install commands`);
+}

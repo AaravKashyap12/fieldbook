@@ -1,10 +1,31 @@
 import { esc, rise, plural } from './util.mjs';
 import { icon } from './icons.mjs';
-import { codeBlock, dirList, installCaution, catIcon, listNote } from './parts.mjs';
+import { codeBlock, copyLabel, dirList, installCaution, catIcon, listNote } from './parts.mjs';
 
 export function kitAvailability(kit) {
   const available = kit.entries.filter(e => !e.paused).length;
   return `${available} of ${kit.entries.length} available · ${kit.entries.length - available} paused`;
+}
+
+function checklistSection(kit) {
+  if (!kit.checklist) return '';
+  const members = new Map(kit.entries.map(entry => [entry.id, entry]));
+  const ids = new Set();
+  const items = kit.checklist.map(step => {
+    if (!/^[a-z][a-z0-9-]*$/.test(step.id) || ids.has(step.id) || !step.title || !step.evidence) {
+      throw new Error(`Kit ${kit.slug}: invalid or duplicate checklist step ${step.id}`);
+    }
+    ids.add(step.id);
+    const skill = step.skill ? members.get(step.skill) : null;
+    if (step.skill && !skill) throw new Error(`Kit ${kit.slug}: checklist step ${step.id} references a non-member skill`);
+    return `<li><label class="kit-check-label"><input type="checkbox" value="${step.id}" aria-describedby="check-${step.id}"><strong>${esc(step.title)}</strong></label><p id="check-${step.id}">${esc(step.evidence)}</p>${skill ? `<a class="inline-link kit-check-skill" href="${skill.url}">${esc(skill.name)}${skill.paused ? ' (paused)' : ''}</a>` : ''}</li>`;
+  });
+  const markdown = [`# ${kit.name}`, '', ...kit.checklist.map(step => `- [ ] ${step.title} — ${step.evidence}`)].join('\n');
+  return `<section class="section kit-checklist" aria-labelledby="kit-checklist-title" data-kit-checklist="${esc(kit.slug)}">
+<div class="section-head"><h2 id="kit-checklist-title">Checklist</h2><button class="copy-button" type="button" data-copy="kit-checklist-copy" aria-label="Copy checklist">${copyLabel('Copy checklist')}</button><code id="kit-checklist-copy" class="sr-only" tabindex="-1">${esc(markdown)}</code></div>
+<p class="kit-check-progress" data-kit-progress role="status" hidden></p>
+<ol class="kit-check-items">${items.join('')}</ol>
+</section>`;
 }
 
 const startingOptions = [
@@ -64,5 +85,28 @@ ${part('launch-stop-title', 'When to stop the launch', `<p class="prose">Stop wh
 export function kitPage(kit) {
   const available = kit.entries.filter(e => !e.paused);
   const paused = kit.entries.filter(e => e.paused);
-  return `<main id="main" class="wrap kit-page" data-directory><nav class="crumbs" aria-label="Breadcrumb"><a href="/kits/">Kits</a>${icon('chevron')}<span aria-current="page">${esc(kit.name)}</span></nav><header class="page-head compact kit-head"><div><h1 ${rise(0)}>${esc(kit.name)}</h1><p class="lede" ${rise(1)}>${esc(kit.blurb)}</p><p class="kit-availability">${kitAvailability(kit)}</p></div><span class="kit-glyphs" aria-hidden="true" ${rise(2)}>${kit.entries.map(e => `<span class="entry-glyph${e.paused ? ' is-paused' : ''}">${catIcon(e.category)}</span>`).join('')}</span></header>${bugHuntJourney(kit)}${launchWeekGuide(kit)}<section class="section kit-install" aria-labelledby="kit-install-title"><h2 id="kit-install-title">${kit.slug === 'bug-hunt' ? 'Optional: install the available skills' : 'Install the available skills'}</h2><p class="prose">${kit.slug === 'bug-hunt' ? 'One skill is enough to start. This block collects every available member.' : 'Read each skill’s review and access labels below before installing.'}</p>${paused.length ? `<p class="notice">${plural(paused.length, 'skill')} paused and excluded from the commands: ${paused.map(e => `<a class="inline-link" href="${e.url}">${esc(e.name)}</a>`).join(', ')}.</p>` : ''}${available.length ? `${codeBlock(available.map(e => e.install).join('\n'), `${available.length} available install commands`, 'kit-commands')}${installCaution(available)}<p class="install-help">Each command asks which agents to install for; add <code>-g</code> to install globally. Confirm installation in your chosen agent.</p>` : '<p class="notice">All skills in this kit are paused; no installation commands are available.</p>'}</section><section class="section" aria-labelledby="kit-skills-title"><h2 id="kit-skills-title">In this kit</h2>${available.length ? listNote(available) : ''}${dirList(kit.entries, 'kit')}</section></main>`;
+  const members = `<section class="section" aria-labelledby="kit-skills-title">
+<h2 id="kit-skills-title">In this kit</h2>${available.length ? listNote(available) : ''}${dirList(kit.entries, 'kit')}
+</section>`;
+  const pausedNote = paused.length ? `<p class="notice">${plural(paused.length, 'skill')} paused and excluded from the commands: ${paused.map(e => `<a class="inline-link" href="${e.url}">${esc(e.name)}</a>`).join(', ')}.</p>` : '';
+  const commands = available.length
+    ? `<p class="prose">Choose the skills you need. Read their source and access labels before installing.</p>${pausedNote}
+${codeBlock(available.map(e => e.install).join('\n'), plural(available.length, 'install command'), 'kit-commands')}
+${installCaution(available)}<p class="install-help">Choose your agent in the installer. Add <code>-g</code> for a global installation.</p>`
+    : '<p class="notice">All skills in this kit are paused; no installation commands are available.</p>';
+  const installTitle = 'Install the available skills';
+  const install = `<section class="section kit-install" aria-labelledby="kit-install-title">
+${kit.checklist
+    ? `<details class="fold fold-lg"><summary><h2 id="kit-install-title">${installTitle}</h2>${icon('plus')}</summary><div class="fold-body">${commands}</div></details>`
+    : `<h2 id="kit-install-title">${kit.slug === 'bug-hunt' ? 'Optional: install the available skills' : installTitle}</h2>${commands}`}
+</section>`;
+  return `<main id="main" class="wrap kit-page" data-directory>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/kits/">Kits</a>${icon('chevron')}<span aria-current="page">${esc(kit.name)}</span></nav>
+<header class="page-head compact kit-head">
+<div><h1 ${rise(0)}>${esc(kit.name)}</h1><p class="lede" ${rise(1)}>${esc(kit.blurb)}</p><p class="kit-availability">${kitAvailability(kit)}</p></div>
+<span class="kit-glyphs" aria-hidden="true" ${rise(2)}>${kit.entries.map(e => `<span class="entry-glyph${e.paused ? ' is-paused' : ''}">${catIcon(e.category)}</span>`).join('')}</span>
+</header>
+${checklistSection(kit)}${bugHuntJourney(kit)}${launchWeekGuide(kit)}
+${kit.checklist ? members + install : install + members}
+</main>`;
 }

@@ -213,8 +213,9 @@ document.querySelectorAll('[data-tabs] input[type="radio"]').forEach(input => {
 });
 
 // ---------------------------------------------------------------------------
-// Installation tabs on skill pages. The agent choice is remembered.
+// Skill installation and MCP setup share keyboard and motion behavior.
 for (const list of document.querySelectorAll('.segmented')) {
+  const rememberChoice = !list.hasAttribute('data-mcp-clients');
   const tabs = [...list.querySelectorAll('[role="tab"]')];
   const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
   const thumb = list.querySelector('.segmented-thumb');
@@ -234,7 +235,7 @@ for (const list of document.querySelectorAll('.segmented')) {
     placeThumb();
     if (focus) tabs[index].focus();
     if (!silent) play('toggle');
-    if (tabs[index].dataset.agent !== 'prompt') store.set(KEYS.agent, tabs[index].dataset.agent);
+    if (rememberChoice && tabs[index].dataset.agent !== 'prompt') store.set(KEYS.agent, tabs[index].dataset.agent);
   };
   tabs.forEach((tab, i) => {
     tab.addEventListener('click', () => { if (tab.getAttribute('aria-selected') !== 'true') select(i); });
@@ -246,10 +247,38 @@ for (const list of document.querySelectorAll('.segmented')) {
       select((i + step + tabs.length) % tabs.length, { focus: true });
     });
   });
-  const saved = store.get(KEYS.agent, 'aarav-skills:agent');
-  select(Math.max(0, tabs.findIndex(tab => tab.dataset.agent === saved)), { silent: true });
+  const saved = rememberChoice ? store.get(KEYS.agent, 'aarav-skills:agent') : null;
+  select(saved ? Math.max(0, tabs.findIndex(tab => tab.dataset.agent === saved)) : 0, { silent: true });
   requestAnimationFrame(() => list.classList.add('ready'));
   new ResizeObserver(placeThumb).observe(list);
+}
+
+// A checklist belongs to one kit and uses stable step IDs across edits.
+for (const kit of document.querySelectorAll('[data-kit-checklist]')) {
+  const checks = [...kit.querySelectorAll('input[type="checkbox"]')];
+  const progress = kit.querySelector('[data-kit-progress]');
+  const copy = kit.querySelector('#kit-checklist-copy');
+  const lines = copy.textContent.split('\n');
+  const key = `fieldbook:checklist:${kit.dataset.kitChecklist}`;
+  let saved = [];
+  try {
+    const value = JSON.parse(store.get(key));
+    if (Array.isArray(value)) saved = value;
+  } catch {}
+  for (const check of checks) check.checked = saved.includes(check.value);
+  const render = () => {
+    const checked = checks.filter(check => check.checked).map(check => check.value);
+    progress.textContent = `${checked.length} of ${checks.length} complete`;
+    copy.textContent = lines.map((line, i) => checks[i - 2]?.checked ? line.replace('- [ ]', '- [x]') : line).join('\n');
+    return checked;
+  };
+  render();
+  progress.hidden = false;
+  kit.addEventListener('change', event => {
+    if (!checks.includes(event.target)) return;
+    store.set(key, JSON.stringify(render()));
+    play('toggle');
+  });
 }
 
 // ---------------------------------------------------------------------------

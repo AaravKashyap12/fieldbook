@@ -38,3 +38,10 @@ These were read as guidance, not installed or claimed as locally executed skill 
 ## Scope and rights
 
 References supplied principles, not permission to transplant identity. All new drawings and CSS are original. Source revision evidence, paused/retained states, installation commands, finder ranking, catalog data and hosting settings are unchanged. Research observations are not measured usability or conversion improvements. Browser verification and its limits are recorded in `EDITORIAL-VERIFICATION.md`.
+
+## Catalog and checklists, December 2026
+
+- Skill Issue puts a short description and a copy action next to each listing. Fieldbook keeps that scanning pattern and adds direct paths to the newest and official skills. [Skill Issue](https://skill-issue.in/)
+- Skills.sh makes a collection easy to install and share. Fieldbook gives each kit a public page with a copyable checklist, step-specific skill links and the option to install skills individually. [Skills.sh Packs](https://www.skills.sh/docs/packs)
+- Roadmap.sh breaks up broad engineering topics by task. Fieldbook uses short lists of observable checks for prelaunch, SaaS, browser QA, performance, incident triage and Postgres changes. Checklist progress belongs to the browser, so the first check works without an account. [Roadmap.sh Best Practices](https://roadmap.sh/roadmaps)
+- Tessl shows evaluation, security and version evidence separately. Fieldbook keeps its own source revision, scan status, human reading and runtime evidence separate on detail pages. [Tessl Registry](https://tessl.io/registry)

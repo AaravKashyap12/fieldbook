@@ -10,7 +10,7 @@ const PLACEHOLDER = '/absolute/path/to/fieldbook';
 const SCRIPT = `${PLACEHOLDER}/scripts/mcp.mjs`;
 export const MCP_SETUP = {
   clone: 'git clone https://github.com/AaravKashyap12/fieldbook.git\ncd fieldbook\nnpm run build',
-  claude: `claude mcp add fieldbook -- node ${SCRIPT}`,
+  claude: `claude mcp add fieldbook -- node "${SCRIPT}"`,
   codex: `[mcp_servers.fieldbook]\ncommand = "node"\nargs = ["${SCRIPT}"]`,
   json: JSON.stringify({ mcpServers: { fieldbook: { command: 'node', args: [SCRIPT] } } }, null, 2)
 };
@@ -25,24 +25,62 @@ const LIMITATIONS = [
 
 const param = (name, rule, required) => `<li><code>${esc(name)}</code>${required ? ' <span class="agent-req">required</span>' : ''}: ${esc(rule.description || (rule.type === 'boolean' ? `true or false, default ${rule.default}` : rule.type === 'integer' ? `${rule.minimum} to ${rule.maximum}, default ${rule.default}` : rule.type))}</li>`;
 
-export function agentsPage({ available, paused }) {
+export function agentsPage() {
+  const clients = [
+    ['codex', 'Codex', 'Add this block to ~/.codex/config.toml.'],
+    ['claude', 'Claude Code', 'Run this command in your terminal.'],
+    ['json', 'Other clients', 'Add this entry to your client’s mcpServers JSON file.']
+  ];
+  const tabs = clients.map(([id, name], i) => `<button type="button" role="tab" id="agent-tab-${id}" aria-selected="${i === 0}" aria-controls="agent-panel-${id}" tabindex="${i === 0 ? 0 : -1}">${name}</button>`).join('');
+  const panels = clients.map(([id, name, instruction]) => `<div class="agent-panel" id="agent-panel-${id}" role="tabpanel" aria-labelledby="agent-tab-${id}"><h3 class="agent-client-name">${name}</h3><p class="prose">${esc(instruction)}</p>${codeBlock(MCP_SETUP[id], name + ' configuration', 'agent-' + id)}</div>`).join('');
   const tools = TOOLS.map(t => `<li><h3><code>${esc(t.name)}</code></h3><p>${esc(t.description)}</p><ul class="agent-params">${Object.entries(t.inputSchema.properties).map(([k, r]) => param(k, r, t.inputSchema.required?.includes(k))).join('')}</ul></li>`).join('');
   const files = [
-    ['/llms.txt', 'llms.txt', 'A short Markdown index of this site for language models, with limitations stated up front.'],
-    ['/llms-full.txt', 'llms-full.txt', `Every available listing in Markdown, grouped by stage, with review status and install commands. Paused listings appear without commands.`],
-    ['/index.json', 'index.json', 'The full catalog as JSON. Its fields are unchanged; install is null for paused listings.'],
-    ['/agents.json', 'agents.json', 'A small JSON description of these files and the local MCP server.']
+    ['/index.json', 'Full catalog with source revisions and review status'],
+    ['/llms.txt', 'Short index for language models'],
+    ['/llms-full.txt', 'Catalog in Markdown'],
+    ['/agents.json', 'Catalog and MCP metadata']
   ];
-  return `<main id="main" class="wrap narrow agents-page"><header class="page-head"><h1 ${rise(0)}>Fieldbook for<br><em>agents.</em></h1><p class="lede" ${rise(1)}>Let your coding agent search the catalog and read review evidence. Everything here is read-only. Nothing on this page installs a skill for you.</p></header>
-<nav class="guide-contents" aria-label="On this page"><span>On this page</span><a href="#agent-files-title">Files</a><a href="#agent-mcp-title">MCP server</a><a href="#agent-tools-title">Tools</a><a href="#agent-protocol-title">Protocol</a><a href="#agent-limits-title">Limits</a></nav>
-<section class="section" aria-labelledby="agent-files-title"><h2 id="agent-files-title">Files agents can read</h2><p class="prose">Plain files served with the site. They list ${available} available skills and ${paused} paused ones as of the last build.</p><ul class="agent-files">${files.map(([href, label, text]) => `<li><a class="link" href="${href}"><code>${esc(label)}</code>${icon('chevron')}</a><p>${esc(text)}</p></li>`).join('')}</ul></section>
-<section class="section" aria-labelledby="agent-mcp-title"><h2 id="agent-mcp-title">Run the MCP server locally</h2><p class="prose">Fieldbook does not host an MCP endpoint. The server is a dependency-free Node.js script that runs on your machine over stdio and reads the catalog from your local build. You need Node.js 20 or later.</p>
-<ol class="steps agent-steps"><li><span>01</span><div><p>Clone the repository and build the catalog. Pull and build again when you want fresher data.</p>${codeBlock(MCP_SETUP.clone, 'Clone and build', 'agent-clone')}</div></li>
-<li><span>02</span><div><p>Add the server to your agent. Replace <code>${PLACEHOLDER}</code> with the absolute path of your clone. The server finds its catalog from its own location, so the working directory does not matter.</p><h3 class="agent-client">Claude Code</h3>${codeBlock(MCP_SETUP.claude, 'Claude Code command', 'agent-claude')}<h3 class="agent-client">Codex <span>in ~/.codex/config.toml</span></h3>${codeBlock(MCP_SETUP.codex, 'Codex configuration', 'agent-codex')}<h3 class="agent-client">Other clients <span>that read an mcpServers JSON file</span></h3>${codeBlock(MCP_SETUP.json, 'MCP server JSON configuration', 'agent-json')}</div></li>
-<li><span>03</span><div><p>Ask your agent something the catalog can answer, for example: “Find a Fieldbook skill for reviewing a pull request that does not run commands.” Read the listing and its source before installing anything it suggests.</p></div></li></ol></section>
-<section class="section" aria-labelledby="agent-tools-title"><h2 id="agent-tools-title">Tools and resources</h2><p class="prose">Both tools are marked read-only. Arguments are validated and bounded: queries up to ${LIMITS.query} characters and at most ${LIMITS.results} results per search.</p><ul class="agent-tools">${tools}<li><h3><code>${esc(RESOURCES[0].uri)}</code></h3><p>${esc(RESOURCES[0].description)}</p></li></ul></section>
-<section class="section" aria-labelledby="agent-protocol-title"><h2 id="agent-protocol-title">Protocol support</h2><ul class="bullets"><li><strong>${LEGACY_VERSIONS[0]}</strong>, and ${LEGACY_VERSIONS.slice(1).join(', ')}: the <code>initialize</code> handshake, <code>ping</code>, <code>tools/list</code>, <code>tools/call</code>, <code>resources/list</code> and <code>resources/read</code>. A client that asks for another version is offered ${LEGACY_VERSIONS[0]}.</li><li><strong>${MODERN_VERSIONS[0]}</strong>: stateless requests carrying their version and client capabilities in <code>_meta</code>, plus <code>server/discover</code>. Results include <code>resultType</code> and server identity; list and read results include cache hints.</li><li>Transport: stdio only, one JSON-RPC message per line. No HTTP transport, prompts, subscriptions, tasks or pagination.</li></ul><p class="prose">Server name <code>${esc(SERVER_INFO.name)}</code>, version ${esc(SERVER_INFO.version)}. The repository's checks start the server as a separate process and exercise these paths, including malformed input and paused listings.</p></section>
-<section class="section" aria-labelledby="agent-limits-title"><h2 id="agent-limits-title">Limits</h2><ul class="bullets">${LIMITATIONS.map(l => `<li>${esc(l)}</li>`).join('')}</ul><p class="prose">For what a review checks, read <a class="inline-link" href="/review/">how we review</a>. Source: <a class="inline-link" href="https://github.com/AaravKashyap12/fieldbook/blob/main/scripts/mcp.mjs" target="_blank" rel="noopener noreferrer">scripts/mcp.mjs<span class="sr-only"> (opens in a new tab)</span></a>.</p></section>
+
+  return `<main id="main" class="wrap narrow agents-page">
+<header class="page-head compact agent-intro">
+<h1 ${rise(0)}>Fieldbook for <em>agents.</em></h1>
+<p class="lede" ${rise(1)}>Give your coding agent a read-only way to find reviewed skills and inspect their sources.</p>
+<nav class="agent-jumps" aria-label="Ways to connect"><a class="button" href="#agent-mcp-title">Set up MCP ${icon('chevron')}</a><a class="link" href="#agent-files-title">Browse catalog files ${icon('chevron')}</a></nav>
+</header>
+<section class="section agent-setup" aria-labelledby="agent-mcp-title">
+<h2 id="agent-mcp-title">Connect with MCP</h2>
+<p class="prose">Run the server locally with Node.js 20 or later. Fieldbook does not host an MCP endpoint.</p>
+<div class="agent-step">
+<h3>Build the catalog</h3>
+${codeBlock(MCP_SETUP.clone, 'Clone and build', 'agent-clone')}
+</div>
+<div class="agent-step">
+<h3>Choose your client</h3>
+<p class="prose">Replace <code>${PLACEHOLDER}</code> with the path to your clone.</p>
+<div class="segmented" role="tablist" aria-label="MCP client" data-mcp-clients>${tabs}<span class="segmented-thumb" aria-hidden="true"></span></div>
+${panels}
+</div>
+<div class="agent-example"><strong>Try it</strong><p>“Find a Fieldbook skill for reviewing a pull request without running commands.”</p></div>
+</section>
+<section class="section agent-files-section" aria-labelledby="agent-files-title">
+<h2 id="agent-files-title">Catalog files</h2>
+<p class="prose">Point your agent at a file it can read directly.</p>
+<ul class="agent-files">${files.map(([href, description]) => `<li><a class="link" href="${href}"><code>${href.slice(1)}</code>${icon('chevron')}</a><p>${description}</p></li>`).join('')}</ul>
+</section>
+<section class="section agent-reference" aria-label="MCP reference">
+<details class="fold fold-lg">
+<summary><h2 id="agent-tools-title">Tools and resources</h2>${icon('plus')}</summary>
+<div class="fold-body"><p class="prose">Search accepts up to ${LIMITS.query} characters and returns at most ${LIMITS.results} results.</p><ul class="agent-tools">${tools}<li><h3><code>${esc(RESOURCES[0].uri)}</code></h3><p>${esc(RESOURCES[0].description)}</p></li></ul></div>
+</details>
+<details class="fold fold-lg">
+<summary><h2 id="agent-protocol-title">Protocol details</h2>${icon('plus')}</summary>
+<div class="fold-body"><ul class="bullets"><li><strong>${LEGACY_VERSIONS.join(', ')}</strong> support initialization, ping, tools and resources.</li><li><strong>${MODERN_VERSIONS.join(', ')}</strong> supports stateless requests with <code>_meta</code> and <code>server/discover</code>.</li><li>Transport is stdio, with one JSON-RPC message per line.</li></ul><p class="prose">Server <code>${esc(SERVER_INFO.name)}</code>, version ${esc(SERVER_INFO.version)}. <a class="inline-link" href="https://github.com/AaravKashyap12/fieldbook/blob/main/scripts/mcp.mjs">Read the source</a>.</p></div>
+</details>
+<details class="fold fold-lg">
+<summary><h2 id="agent-limits-title">Catalog freshness and review limits</h2>${icon('plus')}</summary>
+<div class="fold-body"><ul class="bullets">${LIMITATIONS.slice(1).map(l => `<li>${esc(l)}</li>`).join('')}</ul><p class="prose"><a class="inline-link" href="/review/">How Fieldbook reviews skills</a></p></div>
+</details>
+</section>
 </main>`;
 }
 

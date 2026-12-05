@@ -3,11 +3,9 @@ import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { runInNewContext } from 'node:vm';
 import { loadContent } from './lib/data.mjs';
 import { SITE } from './lib/shell.mjs';
 import { TOOLS, SUPPORTED_VERSIONS } from './lib/mcp-core.mjs';
-import { BROWSE } from './lib/browse.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const dist = path.join(root, 'dist');
@@ -72,74 +70,63 @@ assert.equal(config.mcpServers.fieldbook.command, 'node');
 assert.ok(config.mcpServers.fieldbook.args[0].endsWith('/scripts/mcp.mjs'));
 assert.match(block('agent-claude'), /^claude mcp add fieldbook -- node "\/[^"]+\/scripts\/mcp\.mjs"$/, 'Claude Code command quotes the absolute path');
 assert.match(block('agent-codex'), /^\[mcp_servers\.fieldbook\]\ncommand = "node"\nargs = \["\/[^"]+\/scripts\/mcp\.mjs"\]$/);
-for (const t of TOOLS) assert.ok(agents.includes(`<code>${t.name}</code>`), `${t.name}: documented`);
+for (const t of TOOLS) assert.ok(new RegExp(`<code(?: [^>]*)?>${t.name}</code>`).test(agents), `${t.name}: documented`);
 for (const v of SUPPORTED_VERSIONS) assert.ok(agents.includes(v), `${v}: documented`);
 
-// ---------------------------------------------------------------- home: browse, agents entry, head and footer
+// The initial notebook and stage list use the same catalog as client updates.
 const home = await read('index.html');
-assert.ok(home.indexOf('id="browse-title"') < home.indexOf('id="tasks-title"'), 'Directory preview comes before the guides');
-assert.ok(home.indexOf('data-deck') < home.indexOf('id="browse-title"'), 'Notebook stays in the cover');
-assert.ok(home.includes('href="/agents/"') && home.includes('id="agents-band-title"'), 'Visible For agents entry');
+assert.ok(home.indexOf('data-book-tabs') < home.indexOf('id="browse-title"'), 'Notebook stays in the cover');
+assert.ok(home.includes('id="agents-band-title"'), 'Visible For agents entry');
 assert.ok(home.includes('<link rel="alternate" type="application/json"') && home.includes('href="/llms.txt"'), 'Alternate discovery metadata');
-const section = home.match(/<section class="wrap browse"[\s\S]*?<\/section>/)[0];
-const rows = [...section.matchAll(/<li class="browse-row" data-stage="([^"]+)"( data-top="\d+"| hidden)>([\s\S]*?)<\/li>/g)];
-const visible = rows.filter(m => m[2].startsWith(' data-top'));
-assert.equal(visible.length, Math.min(BROWSE.all, available.length), 'No-script view shows the overall top rows');
+
+const catalog = JSON.parse(await read('data/catalog.json'));
+assert.equal(catalog.skills.length, index.skills.length);
+const skillsById = new Map(catalog.skills.map(skill => [skill.id, skill]));
+assert.equal(skillsById.size, index.skills.length);
+for (const entry of index.skills) {
+  const skill = skillsById.get(entry.id);
+  assert.equal(skill.path, new URL(entry.url).pathname);
+  assert.equal(skill.stage, entry.categorySlug);
+  assert.equal(skill.paused, entry.paused);
+  assert.equal(skill.install, entry.paused ? null : entry.install);
+}
+
 const ranked = [...available].sort((a, b) => (b.stats.installs ?? -1) - (a.stats.installs ?? -1) || a.name.localeCompare(b.name));
-assert.deepEqual(visible.map(m => m[3].match(/<h3><a href="([^"]+)"/)[1]), ranked.slice(0, BROWSE.all).map(e => e.url), 'Top rows follow install order');
-for (const [, , , body] of rows) {
-  const url = body.match(/<h3><a href="([^"]+)"/)[1];
-  const entry = entries.find(e => e.url === url);
-  assert.ok(entry && !entry.paused, `${url}: preview lists available skills only`);
-  assert.equal(decode(body.match(/<code id="[^"]+" tabindex="-1" class="sr-only">([^<]*)<\/code>/)[1]), entry.install, `${url}: copy target is the listing's command`);
+const rows = html => [...html.matchAll(/<article class="entry" data-id="([^"]+)">([\s\S]*?)<\/article>/g)];
+for (const [pattern, limit] of [[/data-sheet-list[^>]*>([\s\S]*?)<\/div>\s*<div class="install-strip"/, 4], [/data-stage-list>([\s\S]*?)<\/div>\s*<div class="stage-foot"/, 8]]) {
+  const initial = rows(home.match(pattern)[1]);
+  assert.deepEqual(initial.map(([, id]) => id), ranked.slice(0, limit).map(e => e.id), 'Initial rows follow install order');
+  for (const [, id, body] of initial) {
+    const skill = skillsById.get(id);
+    assert.ok(!skill.paused, `${id}: available only`);
+    assert.equal(decode(body.match(/data-copy-text="([^"]+)"/)[1]), skill.install, `${id}: exact install command`);
+  }
 }
-for (const c of categories) {
-  const n = available.filter(e => e.category === c.slug).length;
-  if (!n) continue;
-  assert.ok(section.includes(`href="/c/${c.slug}/" data-browse-tab="${c.slug}" data-count="${n}"`), `${c.slug}: tab links to the stage page with an accurate count`);
-  assert.equal(rows.filter(m => m[1] === c.slug).length >= Math.min(BROWSE.stage, n), true, `${c.slug}: enough rows for its tab`);
+for (const stage of catalog.stages) {
+  const count = available.filter(e => e.category === stage.slug).length;
+  assert.equal(stage.count, count);
+  assert.ok(home.includes(`href="/skills/?stage=${stage.slug}" class="stage-tab"`), `${stage.slug}: stage link works without JavaScript`);
+  assert.ok(home.includes(`data-book-stage="${stage.slug}"`), `${stage.slug}: notebook has a stage tab`);
 }
-assert.ok(section.includes('not a security audit or a guarantee') && section.includes('Copying a command does not run it'), 'Preview keeps the install disclaimers');
-assert.ok(section.includes(`data-browse-list data-per-stage="${BROWSE.stage}"`), 'Served per-stage limit matches the build');
-assert.ok(!section.includes('browse-rank'), 'Preview entries carry no rank column');
-for (const route of ['index.html', 'skills/index.html', `${available[0].url.slice(1)}index.html`]) assert.ok((await read(route)).includes('<a href="/agents/">For agents</a>'), `${route}: footer link`);
+assert.ok(home.includes('not a security audit or a guarantee') && home.includes('Copying a command does not run it'), 'Preview keeps the install disclaimers');
+
+const routes = [
+  ['index.html', null], ['skills/index.html', '/skills/'], ['kits/index.html', '/kits/'],
+  ['agents/index.html', '/agents/'], ['submit/index.html', '/submit/'],
+  ['review/index.html', '/review/'], ['updates/index.html', null],
+  [`${available[0].url.slice(1)}index.html`, '/skills/']
+];
+for (const [route, current] of routes) {
+  const html = await read(route);
+  const header = html.match(/<header class="site-header"[\s\S]*?<\/header>/)[0];
+  assert.equal((html.match(/data-mega>/g) || []).length, 1, `${route}: shared header only`);
+  for (const label of ['Skills', 'Kits', 'Agents', 'Review', 'Submit']) {
+    assert.ok(header.includes(`<span class="mega-label">${label}</span>`), `${route}: shared navigation has ${label}`);
+  }
+  const active = header.match(/<a class="mega-trigger[^"]*" href="([^"]+)"[^>]*aria-current="page"/)?.[1] ?? null;
+  assert.equal(active, current, `${route}: current navigation section`);
+  assert.ok(html.includes('<a href="/agents/">For agents</a>'), `${route}: footer link`);
+}
 const serve = await readFile(path.join(root, 'scripts/serve.mjs'), 'utf8');
 assert.ok(serve.includes("'.json':'application/json") && serve.includes("'.md':'text/markdown"), 'Local server sends JSON and Markdown types');
-
-// ---------------------------------------------------------------- browse tabs: production app code with DOM doubles
-const app = await readFile(path.join(root, 'assets/app.js'), 'utf8');
-const code = app.slice(app.indexOf('// Home directory preview.'));
-const makeRow = (stage, top) => {
-  const attrs = top ? { 'data-top': '1' } : {};
-  const order = { n: null };
-  return { dataset: { stage }, hidden: !top, order, style: { setProperty(k, v) { if (k === '--n') order.n = v; } }, hasAttribute: k => k in attrs };
-};
-const fakeRows = [makeRow('review', true), makeRow('build', true), makeRow('review', false), makeRow('review', false), makeRow('review', false), makeRow('plan', false)];
-const tab = (slug, count, label) => { const a = { dataset: { browseTab: slug, count: String(count), label }, attrs: {}, getAttribute(k) { return k === 'href' ? `/c/${slug}/` : this.attrs[k] ?? null; }, setAttribute(k, v) { this.attrs[k] = v; }, removeAttribute(k) { delete this.attrs[k]; }, closest() { return this; } }; return a; };
-const tabs = [tab('all', 5, 'All'), tab('review', 3, 'Review')];
-tabs[0].attrs['aria-current'] = 'true';
-let onClick;
-const status = { textContent: '' };
-const more = { href: '/skills/', firstChild: { nodeValue: 'Open the full directory ' } };
-const list = { children: fakeRows, dataset: { perStage: '3' }, classList: { add() {}, remove() {} }, offsetWidth: 0 };
-let sound = 0;
-runInNewContext(code, {
-  document: { querySelector: s => ({ '[data-browse-tabs]': { querySelectorAll: () => tabs, addEventListener: (type, fn) => { onClick = fn; } }, '[data-browse-list]': list, '[data-browse-status]': status, '[data-browse-more]': more })[s] },
-  reduceMotion: { matches: true }, play: () => { sound++; }
-});
-let prevented = false;
-onClick({ target: tabs[1], button: 0, preventDefault: () => { prevented = true; } });
-assert.ok(prevented, 'Plain click filters in place');
-assert.deepEqual(fakeRows.map(r => r.hidden), [false, true, false, false, true, true], 'Stage tab shows only that stage, up to the per-stage limit');
-assert.deepEqual(fakeRows.filter(r => !r.hidden).map(r => r.order.n), [1, 2, 3], 'Entrance stagger restarts within the stage');
-assert.equal(status.textContent, 'Top 3 of 3 in Review');
-assert.equal(more.href, '/c/review/');
-assert.equal(tabs[1].attrs['aria-current'], 'true'); assert.equal(tabs[0].attrs['aria-current'], undefined);
-assert.equal(sound, 1, 'Switching plays the toggle cue');
-prevented = false;
-onClick({ target: tabs[0], button: 0, metaKey: true, preventDefault: () => { prevented = true; } });
-assert.ok(!prevented, 'Modified clicks keep normal link behaviour');
-onClick({ target: tabs[0], button: 0, preventDefault() {} });
-assert.deepEqual(fakeRows.map(r => r.hidden), [false, false, true, true, true, true], 'All returns to the overall top rows');
-assert.equal(more.firstChild.nodeValue, 'Open the full directory ');
-console.log(`Passed: llms.txt and llms-full.txt (${available.length} available, ${paused.length} paused without commands), agents.json, index.json compatibility, /agents/ setup, home directory preview and stage tab wiring.`);
+console.log(`Passed: llms.txt and llms-full.txt (${available.length} available, ${paused.length} paused), agents.json, catalog and install compatibility, agents setup, notebook and shared navigation.`);

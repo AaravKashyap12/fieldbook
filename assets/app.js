@@ -16,7 +16,7 @@ const KEYS = { theme: 'fieldbook:theme', agent: 'fieldbook:agent' };
 
 // ---------------------------------------------------------------------------
 // Theme. Transitions are suppressed for one frame so colours snap.
-const themeToggle = document.querySelector('[data-theme-toggle]');
+const themeToggle = document.querySelector('.island [data-theme-toggle]');
 function renderTheme() {
   const dark = root.dataset.theme === 'dark';
   themeToggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
@@ -37,7 +37,7 @@ if (themeToggle) {
 
 // ---------------------------------------------------------------------------
 // Sound toggle.
-const soundToggle = document.querySelector('[data-sound-toggle]');
+const soundToggle = document.querySelector('.island [data-sound-toggle]');
 function renderSound() {
   const on = isEnabled();
   soundToggle.setAttribute('aria-pressed', String(on));
@@ -254,7 +254,7 @@ for (const list of document.querySelectorAll('.segmented')) {
 }
 
 // A checklist belongs to one kit and uses stable step IDs across edits.
-for (const kit of document.querySelectorAll('[data-kit-checklist]')) {
+for (const kit of document.querySelectorAll('.legacy-content [data-kit-checklist]')) {
   const checks = [...kit.querySelectorAll('input[type="checkbox"]')];
   const progress = kit.querySelector('[data-kit-progress]');
   const copy = kit.querySelector('#kit-checklist-copy');

@@ -19,8 +19,8 @@ const remaining = taxonomy.tasks.filter(t => !featured.has(t.slug) && available.
 for (const task of remaining) assert.ok(more.includes(`href="/skills/?task=${task.slug}"`), `${task.slug}: remains discoverable without JavaScript`);
 assert.ok(more.includes(`Browse ${remaining.length} more tasks`), 'Disclosure label reflects actual task count');
 assert.ok(home.includes('placeholder="Search skills"'), 'Homepage search uses a count-free prompt');
-assert.ok(home.includes(`of ${available.length} available skills`), 'Browse results count excludes paused skills');
-assert.ok(home.includes('data-deck'), 'Keep notebook interaction');
+assert.ok(home.includes(`data-sheet-count>${available.length} skills listed`), 'Browse results count excludes paused skills');
+assert.ok(home.includes('data-book-tabs'), 'Keep notebook interaction');
 assert.ok(home.includes('id="orig-title"'), 'Keep Fieldbook originals');
 assert.ok(home.includes('id="promise-title"'), 'Keep review methodology');
 // Lighter lists: evidence and pin cautions are stated once per list of copy
@@ -32,8 +32,9 @@ for (const [name, html] of [['home', home], ['finder', finder]]) {
   assert.ok(/<details class="fold list-note-fold"><summary>Before you install[\s\S]*?class="install-help install-caution list-note"[\s\S]*?<\/details>/.test(html), `${name}: install limits remain available in a native disclosure`);
 }
 for (const e of available.filter(e => !e.revision || e.retained)) {
-  const start = finder.lastIndexOf('<li class="dir-row', finder.indexOf(`<h3><a href="${e.url}">`));
-  const row = finder.slice(start, finder.indexOf('</li>', start));
+  const start = finder.indexOf(`<article class="entry" data-id="${e.id}">`);
+  assert.ok(start >= 0, `${e.id}: included in the server-rendered finder`);
+  const row = finder.slice(start, finder.indexOf('</article>', start));
   assert.ok(row.includes(e.retained ? 'Last good scan' : 'Unpinned source'), `${e.id}: exception flag stays visible on its row`);
 }
 assert.ok(!home.includes('first-skill-mark') && !home.includes('task-guide-description'), 'Home keeps guides to title, drawing and count');

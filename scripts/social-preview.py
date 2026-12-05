@@ -21,25 +21,25 @@ browser = next((b for b in BROWSERS if b and os.path.exists(b)), None)
 if not browser: sys.exit('No Edge or Chrome found.')
 
 home = open(os.path.join(DIST, 'index.html'), encoding='utf-8').read()
-deck = re.search(r'<div class="deck".*?<span class="deck-hint">.*?</span></div>', home, re.S).group(0)
-deck = re.sub(r' aria-hidden="true" data-rise style="--i:\d"', '', deck)
-deck = re.sub(r'<span class="deck-(caption|hint)">.*?</span>', '', deck)
-detail = open(os.path.join(DIST, 'skills/aaravkashyap12/secure-launch/index.html'), encoding='utf-8').read()
-shield = re.search(r'<span class="entry-glyph" aria-hidden="true">(<svg.*?</svg>)', detail, re.S).group(1)
-front = re.search(r'<div class="sheet" data-pos="0".*?</span></div>', deck, re.S).group(0)
-new_front = re.sub(r'<span class="sheet-cat">.*?</span><strong>.*?</strong><span class="sheet-by">.*?</span>', f'<span class="sheet-cat">Security{shield}</span><strong>Secure Launch</strong><span class="sheet-by">Fieldbook original</span>', front, flags=re.S)
-new_front = re.sub(r'<code>.*?</code>', '<code>reviewed · MIT</code>', new_front)
-deck = deck.replace(front, new_front)
 mark = re.search(r'<svg class="brand-mark".*?</svg>', home, re.S).group(0)
-page = f'''<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><link rel="stylesheet" href="/styles.css"><style>
-html,body{{margin:0;width:1200px;height:630px;overflow:hidden;background:var(--bg)}}
-.og{{position:relative;box-sizing:border-box;width:1200px;height:630px;padding:64px 72px;display:grid;grid-template-columns:1fr 380px;align-items:center}}
-.og .brand{{font-size:30px;gap:14px}} .og .brand-mark{{width:30px;height:30px}} .og .brand-name{{font-size:36px}}
-.og h1{{margin-top:56px;font-family:var(--serif);font-weight:400;font-size:104px;line-height:.94;letter-spacing:-.02em}} .og h1 em{{font-style:italic;color:var(--ink-2)}}
-.og p{{margin-top:34px;font-size:24px;color:var(--ink-2)}}
-.og .deck{{transform:scale(1.08);transform-origin:center;justify-self:end}}
-.og .rule{{position:absolute;left:72px;right:72px;bottom:44px;display:flex;justify-content:space-between;padding-top:14px;border-top:1px solid var(--line);font-size:18px;color:var(--ink-3)}}
-</style></head><body><div class="og"><div><span class="brand">{mark}<span class="brand-name">Fieldbook</span></span><h1>Skills for<br><em>coding agents</em></h1><p>Reviewed skills and engineering checklists.</p></div>{deck}<div class="rule"><span>fieldbook.tech</span></div></div></body></html>'''
+cover = re.search(r'<div class="book-cover".*?</div>', home, re.S).group(0)
+stamp = re.search(r'<svg class="stamp-mark".*?</svg>', home, re.S).group(0)
+page = f'''<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><link rel="stylesheet" href="/redesign.css"><style>
+html,body{{margin:0;width:1200px;height:630px;overflow:hidden;background:var(--paper)}}
+.og{{position:relative;box-sizing:border-box;width:1200px;height:630px;padding:48px 66px 84px;display:grid;grid-template-columns:1fr 435px;gap:44px;align-items:center}}
+.og .brand{{font-size:28px;gap:10px}} .og .brand-mark{{width:28px;height:28px}}
+.og .display{{margin-top:42px;font-size:76px;max-width:650px}} .og .hl::before{{animation:none}}
+.og .lede{{margin-top:22px;font-size:22px}}
+.og .book{{padding-right:48px;transform:rotate(-3deg)}}
+.og .book-tabs{{right:10px}} .og .book-tab{{width:50px}}
+.og .book .sheet{{min-height:340px;display:grid;align-content:center;gap:26px;padding-left:67px;background-image:repeating-linear-gradient(transparent 0 36px,var(--rule) 36px 37px)}}
+.og .book .sheet::before{{left:52px}}
+.og .stamp-mark{{top:18px;right:17px}}
+.og .sheet h2{{font-size:40px}} .og .sheet p{{font-size:17px;color:var(--graphite)}}
+.og .rule{{position:absolute;left:66px;right:66px;bottom:35px;padding-top:12px;border-top:1px solid var(--rule);font-size:17px;color:var(--pencil)}}
+</style></head><body><div class="og"><div><span class="brand">{mark}<span>Fieldbook</span></span><h1 class="display">Reviewed skills for<br><mark class="hl">coding agents</mark>.</h1><p class="lede">Find a skill or start with an engineering checklist.</p></div>
+<div class="book">{cover}<div class="book-tabs" aria-hidden="true"><span class="book-tab" data-st="plan"></span><span class="book-tab" data-st="build"></span><span class="book-tab" data-st="review"></span><span class="book-tab" data-st="security"></span><span class="book-tab" data-st="ship"></span></div><div class="sheet">{stamp}<h2 class="hand">Secure Launch</h2><p>Fieldbook original</p></div></div>
+<div class="rule">fieldbook.tech</div></div></body></html>'''
 tmp = os.path.join(DIST, '_og.html')
 open(tmp, 'w', encoding='utf-8').write(page)
 try:

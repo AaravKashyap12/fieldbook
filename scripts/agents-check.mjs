@@ -112,7 +112,7 @@ assert.ok(home.includes('not a security audit or a guarantee') && home.includes(
 
 const routes = [
   ['index.html', null], ['skills/index.html', '/skills/'], ['kits/index.html', '/kits/'],
-  ['agents/index.html', '/agents/'], ['submit/index.html', '/submit/'],
+  ['agents/index.html', '/agents/'],
   ['review/index.html', '/review/'], ['updates/index.html', null],
   [`${available[0].url.slice(1)}index.html`, '/skills/']
 ];
@@ -120,7 +120,7 @@ for (const [route, current] of routes) {
   const html = await read(route);
   const header = html.match(/<header class="site-header"[\s\S]*?<\/header>/)[0];
   assert.equal((html.match(/data-mega>/g) || []).length, 1, `${route}: shared header only`);
-  for (const label of ['Skills', 'Kits', 'Agents', 'Review', 'Submit']) {
+  for (const label of ['Skills', 'Kits', 'Agents', 'Review']) {
     assert.ok(header.includes(`<span class="mega-label">${label}</span>`), `${route}: shared navigation has ${label}`);
   }
   const active = header.match(/<a class="mega-trigger[^"]*" href="([^"]+)"[^>]*aria-current="page"/)?.[1] ?? null;

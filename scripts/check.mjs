@@ -39,6 +39,7 @@ for (const file of htmlFiles) {
   const rel = path.relative(dist, file);
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1, `${rel}: one h1 required`);
   assert.ok(!/C:\\Users\\|TODO|undefined|NaN|\[object Object\]/.test(html), `${rel}: local or placeholder content`);
+  assert.ok(!html.includes('href="/submit/"') && !html.includes('data-submit-form'), `${rel}: submissions are closed`);
   const idList = [...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
   assert.equal(new Set(idList).size, idList.length, `${rel}: duplicate IDs`);
   for (const match of html.matchAll(/\b(?:href|src|action)="(\/(?!\/)[^"]*)"/g)) {
@@ -75,8 +76,11 @@ const requiredHeaders = {
 };
 const globalHeaders = Object.fromEntries(vercel.headers.find(h => h.source === '/(.*)').headers.map(h => [h.key, h.value]));
 for (const [name, value] of Object.entries(requiredHeaders)) assert.equal(globalHeaders[name], value, name);
-for (const directive of ["default-src 'self'", "object-src 'none'", "base-uri 'self'", "frame-ancestors 'none'", "form-action 'self' https://github.com"]) assert.ok(csp.split('; ').includes(directive), directive);
+for (const directive of ["default-src 'self'", "style-src-elem 'self'", "object-src 'none'", "base-uri 'none'", "frame-src 'none'", "frame-ancestors 'none'", "form-action 'self'"]) assert.ok(csp.split('; ').includes(directive), directive);
 assert.equal(vercel.buildCommand, 'npm run build');
+assert.deepEqual(vercel.redirects.find(redirect => redirect.source === '/submit/'), { source: '/submit/', destination: '/review/', permanent: true });
+await assert.rejects(stat(path.join(dist, 'submit', 'index.html')), { code: 'ENOENT' });
+assert.ok(!(await readFile(path.join(dist, 'sitemap.xml'), 'utf8')).includes('/submit/'), 'Closed submissions are absent from the sitemap');
 for (const redirect of vercel.redirects || []) {
   assert.ok(redirect.destination.startsWith('/') && !redirect.destination.startsWith('//'), 'Redirect stays local');
   await stat(path.join(dist, redirect.destination, 'index.html'));

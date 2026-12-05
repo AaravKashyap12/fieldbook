@@ -6,7 +6,7 @@
 
 Find a skill for your coding agent or work through a checklist for your next release.
 
-[Browse the directory](https://fieldbook.tech/skills/) · [Explore kits](https://fieldbook.tech/kits/) · [For agents](https://fieldbook.tech/agents/) · [How review works](https://fieldbook.tech/review/) · [Submit a skill](https://fieldbook.tech/submit/)
+[Browse the directory](https://fieldbook.tech/skills/) · [Explore kits](https://fieldbook.tech/kits/) · [For agents](https://fieldbook.tech/agents/) · [How review works](https://fieldbook.tech/review/)
 
 </div>
 
@@ -87,9 +87,9 @@ A review is **not a security audit or a guarantee**. Not every skill has runtime
 
 Missing or invalid reviews and uncleared scanner findings pause a listing and remove its install controls. Cleared findings are bound to an exact source hash. A temporary network or server failure can retain the last good review for the same source, visibly labelled as retained; successfully fetched changes and new findings must receive their own result. If more than 10% of fetches fail, the daily job fails before committing an update.
 
-## Suggest a skill
+## How skills are selected
 
-Use the [submission form](https://fieldbook.tech/submit/) to open a prefilled GitHub issue. **Submissions are public. Leave out secrets.**
+Fieldbook finds skills in public repositories and reviews them before listing them.
 
 Community listings need an established source: an official vendor or organisation repository, at least 100 GitHub stars, or at least 1,000 skills.sh installs. The repository must also be at least 60 days old. Fieldbook originals are exempt from this source threshold. Meeting the threshold does not replace review.
 
@@ -132,13 +132,15 @@ Open [localhost:4173](http://127.0.0.1:4173). Generated files go into `dist/`, w
 | `scripts/mcp.mjs`, `scripts/lib/mcp-core.mjs` | The read-only stdio MCP server; `scripts/mcp-check.mjs` tests it over real stdio. |
 | `scripts/lib/browse.mjs`, `scripts/lib/agents.mjs` | The home directory preview, the `/agents/` page and the agent discovery files; `scripts/agents-check.mjs` validates them. |
 | `assets/` | Styles, progressive interactions, optional interface sounds, fonts and social preview. |
-| `.github/` | Submission template and daily update workflow. |
+| `.github/` | Issue settings and workflows. |
 
 [SEO.md](SEO.md) documents search metadata, social previews and indexing maintenance. [DESIGN.md](DESIGN.md) documents the design system. [SECURITY-VERIFICATION.md](SECURITY-VERIFICATION.md) records security checks and remaining work.
 
 ## Publishing and daily updates
 
 [fieldbook.tech](https://fieldbook.tech) runs on Vercel through the repository's native Git integration. Pushes to `main`, including daily data commits, trigger deployment. Cloudflare manages DNS, with the Vercel records set to DNS only.
+
+Vercel serves the static site and applies its automatic DDoS mitigation. DNS-only records let Vercel see incoming traffic directly. Check the project's Firewall tab for attack alerts and Usage for the Hobby plan's CDN requests and transfer allowance. Attack Mode is available during an incident and challenges legitimate visitors and agents too. [Vercel DDoS mitigation](https://vercel.com/docs/vercel-firewall/ddos-mitigation)
 
 `vercel.json` defines the build command, `dist/` output, redirects and security headers. The build checks for configuration drift. For an intentional hosting change, run `npm run build -- --update-vercel`, inspect the generated configuration, run `npm run check` and commit it.
 

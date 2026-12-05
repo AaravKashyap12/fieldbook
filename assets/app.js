@@ -441,18 +441,6 @@ if (dir && dirList && dirSearch) {
 }
 
 // ---------------------------------------------------------------------------
-// Submit: name the GitHub issue after the skill so submissions are easy to triage.
-const submitForm = document.querySelector('[data-submit-form]');
-if (submitForm) {
-  submitForm.addEventListener('submit', () => {
-    const repo = submitForm.elements.repository.value.trim().replace(/^https:\/\/github\.com\//, '').replace(/\/$/, '');
-    const skill = submitForm.elements.skill.value.trim();
-    submitForm.querySelector('[data-submit-title]').value = `Skill submission: ${repo}/${skill}`;
-    play('success');
-  });
-}
-
-// ---------------------------------------------------------------------------
 // SKILL.md disclosure. Height is not animated; the fade and label carry it.
 for (const button of document.querySelectorAll('[data-expand]')) {
   const box = document.getElementById(button.getAttribute('aria-controls'))?.closest('.skillmd');

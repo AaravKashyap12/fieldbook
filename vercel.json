@@ -10,7 +10,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'sha256-wqHTteXnbpJmCfzOlC71C466CJflMM57HEEFXpo2MvE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self' https://github.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+          "value": "default-src 'self'; script-src 'self' 'sha256-wqHTteXnbpJmCfzOlC71C466CJflMM57HEEFXpo2MvE='; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-src 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'"
         },
         {
           "key": "Strict-Transport-Security",
@@ -49,6 +49,11 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/submit/",
+      "destination": "/review/",
+      "permanent": true
+    },
     {
       "source": "/skills/advise-project-approach/",
       "destination": "/skills/aaravkashyap12/advise-project-approach/",

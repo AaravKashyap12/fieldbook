@@ -114,8 +114,8 @@ html.theming *, html.theming *::before, html.theming *::after { transition: none
 
 /* Shared type roles */
 /* Display voice: Instrument Serif has one weight, so never synthesise bold. */
-.hero h1, .section-title, .orig h3, .detail-head h1, .page-head h1, .not-found h1, .sheet strong, .section h2, .related h2, .related-name, .update h2, .kit h3, .entry-main h3, .fact-num, .review-note, .submit-title, .submit-aside h2, .agents-band-title, .task-guide-title, .fold-lg > summary :is(h2, h3) { font-family: var(--serif); font-weight: 400; font-synthesis: none; letter-spacing: -.01em; }
-.hero h1 em, .section-title em, .detail-head h1 em, .page-head h1 em, .submit-title em { font-style: italic; color: var(--ink-2); }
+.hero h1, .section-title, .orig h3, .detail-head h1, .page-head h1, .not-found h1, .sheet strong, .section h2, .related h2, .related-name, .update h2, .kit h3, .entry-main h3, .fact-num, .review-note, .agents-band-title, .task-guide-title, .fold-lg > summary :is(h2, h3) { font-family: var(--serif); font-weight: 400; font-synthesis: none; letter-spacing: -.01em; }
+.hero h1 em, .section-title em, .detail-head h1 em, .page-head h1 em { font-style: italic; color: var(--ink-2); }
 .inline-link { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; }
 .inline-link .icon { display: inline; width: 13px; height: 13px; margin-left: 2px; vertical-align: -1px; }
 .section-title { font-size: clamp(34px, 3.8vw, 48px); line-height: 1.04; }
@@ -489,13 +489,11 @@ html:not(.js) .skillmd-fade, html:not(.js) .show-more { display: none; }
 .fold-body > * + * { margin-top: 16px; }
 .guide-fold { margin-top: var(--space-section); }
 
-/* ------------------------------------------------------------ review promise and the call to submit */
+/* ------------------------------------------------------------ review promise */
 .promise { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); align-items: end; gap: 48px 80px; }
 .promise-marks { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-block: 24px 6px; font-size: 15px; color: var(--ink-2); }
 .promise-marks li { display: inline-flex; align-items: center; gap: 8px; }
 .promise-marks .icon { width: 16px; height: 16px; color: var(--accent); }
-.submit-title { font-size: clamp(28px, 2.8vw, 36px); line-height: 1.08; }
-.submit-cta .button { margin-top: 22px; }
 
 /* ------------------------------------------------------------ directory and the shared skill entry
    One component on the home page, finder, stage, task and kit lists: a stage
@@ -512,7 +510,7 @@ html:not(.js) .skillmd-fade, html:not(.js) .show-more { display: none; }
 .dir-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding-bottom: 10px; }
 .dir-tools .search { flex: 1 1 300px; width: auto; max-width: 440px; height: 48px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line); }
 .sort { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-3); }
-.sort select, .field select { appearance: none; background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23636a62' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 10px center / 16px; }
+.sort select { appearance: none; background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23636a62' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 10px center / 16px; }
 .sort select { height: 44px; padding: 0 34px 0 12px; border: 0; border-radius: 10px; background-color: transparent; color: var(--ink); font: 500 14px var(--sans); cursor: pointer; }
 .dir-tools .count { margin-left: auto; }
 html:not(.js) .dir-tools { display: none; }
@@ -566,26 +564,8 @@ html:not(.js) .dir-tools { display: none; }
 .section .touch + .prose { margin-top: 16px; }
 .notice { margin-bottom: 20px; padding: 12px 16px; border-radius: 10px; background: color-mix(in srgb, #b8862b 14%, var(--bg)); font-size: 14px; }
 
-/* ------------------------------------------------------------ submit */
-.submit-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); align-items: start; gap: 56px 80px; }
-.submit-form { display: grid; gap: 26px; }
-.field { display: grid; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
-.field > label, .field legend { padding: 0; font-size: 15px; font-weight: 500; color: var(--ink); }
-.field input:not([type="radio"]), .field select, .field textarea { width: 100%; min-height: 48px; padding: 11px 14px; border: 0; border-radius: 8px; background-color: var(--surface); box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--ink); font: 16px/1.5 var(--sans); }
-.field select { padding-right: 40px; cursor: pointer; }
-.field textarea { min-height: 140px; resize: vertical; }
-.field input::placeholder, .field textarea::placeholder { color: var(--ink-3); }
-.field input:user-invalid, .field textarea:user-invalid { box-shadow: inset 0 0 0 1.5px var(--danger); }
 .hint { font-size: 13px; color: var(--ink-3); }
 .hint code { font-size: 12px; }
-.choice { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; color: var(--ink-2); cursor: pointer; }
-.choice input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
-.submit-actions { display: grid; justify-items: start; gap: 10px; margin-top: 4px; }
-.submit-aside h2 { font-size: 30px; line-height: 1.1; }
-.submit-aside .bullets { margin-top: 16px; }
-.submit-aside h2 + .steps { margin-top: 16px; }
-.submit-aside .bullets + h2 { margin-top: 44px; }
-.submit-aside .link { margin-top: 12px; }
 .section .bullets strong { font-weight: 600; color: var(--ink); }
 
 /* ------------------------------------------------------------ hero task links: same surface family as the search */
@@ -878,7 +858,7 @@ html:not(.js) .marquee-track[aria-hidden="true"] { display: none; }
 @media (max-width: 880px) {
   .hero { grid-template-columns: minmax(0, 1fr); }
   .deck { display: none; }
-  .promise, .submit-layout { grid-template-columns: 1fr; }
+  .promise { grid-template-columns: 1fr; }
   .finder-layout { grid-template-columns: 1fr; }
   .filters { position: static; max-height: none; padding-right: 0; overflow: visible; margin-bottom: 16px; }
   .filters-toggle { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line-strong); font-size: 14px; font-weight: 600; cursor: pointer; list-style: none; width: max-content; }
@@ -952,7 +932,6 @@ html:not(.js) .marquee-track[aria-hidden="true"] { display: none; }
   :root, :root[data-theme] { --gutter: 18px; }
   .brand-name { font-size: 21px; }
   .nav-links > a { padding: 0 8px; }
-  .nav-submit { display: none !important; }
   .island { gap: 4px; }
   .hero h1 { font-size: 52px; }
 }
@@ -1061,7 +1040,7 @@ html.js .agent-client-name { display: none; }
 .catalog-shortcuts a { color: var(--ink-2); }
 
 @media (max-width: 880px) {
-  .nav-submit, .nav-updates { display: none !important; }
+  .nav-updates { display: none !important; }
   .nav-links > a { padding-inline: 10px; }
   .browse-list { grid-template-columns: 1fr; }
 }
@@ -1079,7 +1058,7 @@ html.js .agent-client-name { display: none; }
 }
 }
 
-/* Submit, review, updates and skill details. */
+/* Review, updates and skill details. */
 @scope (.inner-page) {
 :scope main.is-notebook { max-width: 1120px; }
 /* ------------------------------------------------------------ shared: head, entrance, text */
@@ -1097,7 +1076,7 @@ main [data-rise] { animation: enter 620ms var(--ease-out) both; animation-delay:
 .crumbs .icon { width: 14px; height: 14px; color: var(--faint); }
 .crumbs [aria-current] { color: var(--ink); }
 
-:is(.page-sheet, .detail-article, .submit-aside, .update-body) .prose,
+:is(.page-sheet, .detail-article, .update-body) .prose,
 .page-head + .section .prose { font-size: 16px; line-height: 1.68; color: color-mix(in oklab, var(--ink) 84%, var(--paper)); max-width: 66ch; text-wrap: pretty; }
 .prose + .prose { margin-top: 14px; }
 .prose code, .bullets code, .evidence-list code, .check-v code, .hint code { font-size: .86em; }
@@ -1114,11 +1093,11 @@ main .link[target="_blank"]:hover .icon { transform: translate(2px, -2px); }
 .bullets li::before { content: ''; position: absolute; left: 4px; top: .7em; width: 7px; height: 7px; border-radius: 50%; box-shadow: inset 0 0 0 1.6px var(--st-ink, var(--blue)); }
 .bullets strong { color: var(--ink); font-weight: 620; }
 
-/* numbered steps (submit aside, original skills' "How it works") */
-:is(.submit-aside, .detail-article) .steps { display: grid; gap: 14px; padding: 0; margin: 0; list-style: none; box-shadow: none; background: none; }
-:is(.submit-aside, .detail-article) .steps li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: start; }
-:is(.submit-aside, .detail-article) .steps li > span { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; font-family: var(--f-hand); font-style: italic; font-size: 18px; color: var(--st-ink, var(--blue)); box-shadow: inset 0 0 0 1.5px var(--st-ink, var(--blue)); transform: rotate(-6deg); }
-:is(.submit-aside, .detail-article) .steps li p { padding-top: 6px; font-size: 15.5px; line-height: 1.55; color: color-mix(in oklab, var(--ink) 84%, var(--paper)); }
+/* numbered steps for original skills */
+.detail-article .steps { display: grid; gap: 14px; padding: 0; margin: 0; list-style: none; box-shadow: none; background: none; }
+.detail-article .steps li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: start; }
+.detail-article .steps li > span { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; font-family: var(--f-hand); font-style: italic; font-size: 18px; color: var(--st-ink, var(--blue)); box-shadow: inset 0 0 0 1.5px var(--st-ink, var(--blue)); transform: rotate(-6deg); }
+.detail-article .steps li p { padding-top: 6px; font-size: 15.5px; line-height: 1.55; color: color-mix(in oklab, var(--ink) 84%, var(--paper)); }
 
 .notice { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0; padding: 12px 14px; border-radius: 12px; background: color-mix(in oklab, var(--warn) 9%, var(--sheet)); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--warn) 26%, transparent); font-size: 14.5px; line-height: 1.5; color: var(--ink); }
 .notice::before { content: '!'; flex: none; display: grid; place-items: center; width: 20px; height: 20px; margin-top: 1px; border-radius: 50%; background: var(--warn); color: var(--sheet); font: 700 12px/1 var(--f-sans); }
@@ -1171,39 +1150,11 @@ main.narrow:has(.update) { max-width: 940px; }
 .update-body .link { margin-top: 16px; }
 .update-follow { margin-top: 36px; padding-left: 196px; }
 
-/* ------------------------------------------------------------ Submit */
-.submit-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(32px, 5vw, 72px); align-items: start; padding-bottom: clamp(64px, 8vw, 112px); }
-.submit-form { position: relative; display: grid; gap: 22px; padding: clamp(22px, 3vw, 34px); border-radius: 22px; background: var(--sheet); box-shadow: var(--ring), 12px 14px 0 0 var(--cover), 0 36px 60px -34px rgb(20 30 80 / .45); }
-.is-dark .submit-form { box-shadow: var(--ring), 12px 14px 0 0 var(--cover), 0 36px 60px -30px rgb(0 0 0 / .7); }
-.field { display: grid; gap: 7px; min-width: 0; border: 0; padding: 0; margin: 0; }
-.field > label, .field > legend { font-size: 14.5px; font-weight: 600; color: var(--ink); letter-spacing: -.005em; }
-.field > legend { margin-bottom: 7px; padding: 0; }
-.field input:not([type="radio"]), .field select, .field textarea { width: 100%; min-height: 48px; padding: 0 14px; border: 0; border-radius: 12px; background: var(--paper); color: var(--ink); font: inherit; font-size: 16px; box-shadow: inset 0 0 0 1px var(--rule-2); outline: none; transition: box-shadow 160ms ease, background-color 160ms ease; }
-.field textarea { padding: 12px 14px; min-height: 140px; line-height: 1.55; resize: vertical; }
-.field input::placeholder, .field textarea::placeholder { color: var(--faint); }
-.field input:not([type="radio"]):hover, .field select:hover, .field textarea:hover { box-shadow: inset 0 0 0 1px var(--pencil); }
-.field input:not([type="radio"]):focus-visible, .field select:focus-visible, .field textarea:focus-visible { background: var(--sheet); box-shadow: inset 0 0 0 1.5px var(--blue), var(--focus); }
-.field :is(input, textarea):user-invalid { box-shadow: inset 0 0 0 1.5px var(--warn); }
-.field select { appearance: none; padding-right: 40px; background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='m3 4.5 3 3 3-3' fill='none' stroke='%23686b71' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 14px center / 14px no-repeat; cursor: pointer; }
-.field input[name="repository"], .field input[name="skill"] { font-family: var(--f-mono); font-size: 15px; }
 .hint { font-size: 13.5px; line-height: 1.45; color: var(--pencil); }
-fieldset.field { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-fieldset.field > legend { grid-column: 1 / -1; float: left; width: 100%; }
-.choice { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--rule-2); font-size: 15px; font-weight: 520; cursor: pointer; transition: box-shadow 160ms ease, background-color 160ms ease; }
-.choice:hover { box-shadow: inset 0 0 0 1px var(--pencil); }
-.choice:has(input:checked) { background: var(--blue-soft); box-shadow: inset 0 0 0 1.5px var(--blue); }
-.choice input { width: 17px; height: 17px; margin: 0; accent-color: var(--blue); }
-.choice:has(input:focus-visible) { outline: 2px solid var(--blue); outline-offset: 2px; }
-.submit-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding-top: 6px; border-top: 1px dashed var(--rule-2); margin-top: 4px; padding-top: 22px; }
-.submit-actions .hint { flex: 1 1 220px; }
 main .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: 13px; background: var(--ink); color: var(--paper); font-size: 15px; font-weight: 600; letter-spacing: -.005em; transition: transform 160ms var(--ease-out), background-color 160ms ease; }
 main .button .icon { width: 16px; height: 16px; }
 main .button:hover { background: color-mix(in oklab, var(--ink) 86%, var(--blue)); }
 main .button:active { transform: scale(.97); }
-.submit-aside { position: sticky; top: calc(var(--header-h) + 28px); display: grid; gap: 14px; padding-top: 6px; }
-.submit-aside h2 { font-family: var(--f-display); font-size: 24px; line-height: 1.15; letter-spacing: -.026em; font-weight: 620; font-stretch: 96%; }
-.submit-aside h2 + .bullets, .submit-aside h2 + .steps { margin-bottom: 18px; }
-.submit-aside .bullets li { font-size: 15px; }
 
 /* ------------------------------------------------------------ Skill detail */
 main.detail { padding-bottom: clamp(64px, 8vw, 112px); }
@@ -1348,8 +1299,7 @@ main.detail > .crumbs { margin: clamp(24px, 3vw, 36px) 0 0; }
 @media (max-width: 960px) {
   main.narrow.is-notebook { display: block; }
   .page-contents { display: none; }
-  .submit-layout, .detail-layout { grid-template-columns: minmax(0, 1fr); }
-  .submit-aside { position: static; }
+  .detail-layout { grid-template-columns: minmax(0, 1fr); }
   .facts-aside { position: relative; top: auto; }
   .detail-head.has-art { grid-template-columns: minmax(0, 1fr); }
   .detail-art { justify-self: start; max-width: 360px; }
@@ -1376,9 +1326,6 @@ main.detail > .crumbs { margin: clamp(24px, 3vw, 36px) 0 0; }
   .update-body { padding: 18px; }
   .update-body::before { left: -29px; top: -26px; }
   .update-follow { padding-left: 30px; }
-  .submit-form { box-shadow: var(--ring), 8px 10px 0 0 var(--cover); margin-right: 8px; }
-  fieldset.field { grid-template-columns: minmax(0, 1fr); }
-  .submit-actions .button { width: 100%; }
   .install-block { padding: 18px 14px; box-shadow: var(--ring), 8px 10px 0 0 var(--cover); margin-right: 8px; }
   .detail .section-head { align-items: flex-start; }
   .checks li { grid-template-columns: 18px minmax(0, 1fr); }
@@ -1389,6 +1336,6 @@ main.detail > .crumbs { margin: clamp(24px, 3vw, 36px) 0 0; }
 @media (prefers-reduced-motion: reduce) {
   main > .page-head h1 em::before { animation: none !important; }
   .segmented-thumb, .copy-icons > *, .copy-label > * { transition-property: opacity !important; }
-  .reviewed, :is(.submit-aside, .detail-article) .steps li > span { transform: none; }
+  .reviewed, .detail-article .steps li > span { transform: none; }
 }
 }

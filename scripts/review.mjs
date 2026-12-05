@@ -1,7 +1,7 @@
 // Automated part of a Fieldbook review.
 //
 //   npm run review                       re-check every listed skill, write content/review.json
-//   npm run review -- owner/repo/skill   check one skill (for a submission); prints a report only
+//   npm run review -- owner/repo/skill   check one skill; prints a report only
 //   npm run review -- owner/repo/skill path/to/SKILL.md
 //
 // It reads the published SKILL.md (and nothing else), checks the frontmatter,

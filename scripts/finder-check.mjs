@@ -27,7 +27,7 @@ console.log('Passed: finder fit ranking and contextual defaults.');
 const { readFile } = await import('node:fs/promises');
 const { runInNewContext } = await import('node:vm');
 const app = await readFile(new URL('../assets/app.js', import.meta.url), 'utf8');
-const directoryCode = app.slice(app.indexOf("const dir = document.querySelector('[data-directory]');"), app.indexOf('// Submit: name the GitHub issue'));
+const directoryCode = app.slice(app.indexOf("const dir = document.querySelector('[data-directory]');"), app.indexOf('// SKILL.md disclosure.'));
 function browser(search = '') {
   const target = extra => ({ handlers: {}, addEventListener(type, fn) { this.handlers[type] = fn; }, ...extra });
   const input = target({ value: '', focus() {} });

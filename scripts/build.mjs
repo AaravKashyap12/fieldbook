@@ -216,9 +216,15 @@ const vercel = {
     { source: '/fonts/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] }
   ],
   redirects: [
+    { source: '/index.html', destination: `${SITE.origin}/`, permanent: true },
+    { source: '/:path+/index.html', destination: `${SITE.origin}/:path+/`, permanent: true },
     { source: '/submit/', destination: '/review/', permanent: true },
     // Earlier single-level skill URLs move to /skills/<owner>/<skill>/.
     ...originals.map(e => ({ source: `/skills/${e.skill}/`, destination: e.url, permanent: true })),
+    {
+      source: '/:path(.*)', destination: `${SITE.origin}/:path*`, permanent: true,
+      has: [{ type: 'host', value: { eq: 'fieldbook-two.vercel.app' } }],
+    },
   ]
 };
 const expires = new Date(Date.now() + 365 * 864e5).toISOString().replace(/\.\d+Z$/, 'Z');

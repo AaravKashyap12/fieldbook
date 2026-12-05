@@ -15,6 +15,18 @@ const sitemap = await readFile(path.join(dist, 'sitemap.xml'), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => decode(m[1]));
 assert.equal(new Set(urls).size, urls.length, 'Sitemap has no duplicates');
 assert.ok(!sitemap.includes('<lastmod>'), 'Do not invent freshness dates');
+const hosting = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'));
+assert.equal(hosting.trailingSlash, true, 'Canonical page paths end in a slash');
+assert.deepEqual(hosting.redirects.find(rule => rule.source === '/index.html'), {
+  source: '/index.html', destination: `${SITE.origin}/`, permanent: true,
+});
+assert.deepEqual(hosting.redirects.find(rule => rule.source === '/:path+/index.html'), {
+  source: '/:path+/index.html', destination: `${SITE.origin}/:path+/`, permanent: true,
+});
+assert.deepEqual(hosting.redirects.at(-1), {
+  source: '/:path(.*)', destination: `${SITE.origin}/:path*`, permanent: true,
+  has: [{ type: 'host', value: { eq: 'fieldbook-two.vercel.app' } }],
+}, 'Only the public Vercel hostname redirects to the canonical origin');
 const titles = new Set();
 const descriptions = new Set();
 const emDash = /—|&mdash;|&#(?:8212|x2014);/i;

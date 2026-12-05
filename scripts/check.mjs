@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { loadContent, ACCESS } from './lib/data.mjs';
-import { headScript } from './lib/shell.mjs';
+import { headScript, SITE } from './lib/shell.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -82,8 +82,10 @@ assert.deepEqual(vercel.redirects.find(redirect => redirect.source === '/submit/
 await assert.rejects(stat(path.join(dist, 'submit', 'index.html')), { code: 'ENOENT' });
 assert.ok(!(await readFile(path.join(dist, 'sitemap.xml'), 'utf8')).includes('/submit/'), 'Closed submissions are absent from the sitemap');
 for (const redirect of vercel.redirects || []) {
-  assert.ok(redirect.destination.startsWith('/') && !redirect.destination.startsWith('//'), 'Redirect stays local');
-  await stat(path.join(dist, redirect.destination, 'index.html'));
+  const target = new URL(redirect.destination, SITE.origin);
+  assert.equal(target.origin, SITE.origin, 'Redirect stays on the canonical origin');
+  if (redirect.source === '/:path+/index.html' || redirect.source === '/:path(.*)') continue;
+  await stat(path.join(dist, target.pathname, 'index.html'));
 }
 for (const e of entries.filter(e => e.paused)) {
   const exported = data.skills.find(s => s.id === e.id);

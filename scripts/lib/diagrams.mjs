@@ -20,9 +20,6 @@ const diagrams = {
   // A checklist sorted by urgency: the launch row is solid and ends verified;
   // later rows are dashed and shorter, and draw after it.
   'secure-launch': st => `<g class="dg-base"><path d="M26 24H182"/><path class="dg-dash" d="M26 52H134"/><path class="dg-dash" d="M26 80H92"/></g>${trace('M26 24H182')}${dashTrace('dgm-secure-launch-1', 'M26 52H134', 120)}${dashTrace('dgm-secure-launch-2', 'M26 80H92', 240)}<rect class="dg-node" x="8" y="18" width="12" height="12" rx="3"/><rect class="dg-node" x="8" y="46" width="12" height="12" rx="3"${at(120)}/><rect class="dg-node" x="8" y="74" width="12" height="12" rx="3"${at(240)}/><circle class="dg-node" cx="138" cy="52" r="3"${at(400)}/><circle class="dg-node" cx="96" cy="80" r="3"${at(440)}/><circle class="dg-end" cx="191" cy="24" r="6"/><path class="dg-check" d="M188.2 24.2l2 2 3.6-4"/>${label(4, 104, st[0])}${label(104, 104, st[1], 'middle')}${label(204, 104, st[2], 'end', 'dg-last')}`,
-  // The owner routes work out to cheaper workers and gathers the result;
-  // hard judgment stays on the dashed direct line.
-  'efficiency-skill': st => `<g class="dg-base"><path d="M20 50C48 50 56 20 86 20H118C148 20 156 50 182 50"/><path d="M20 50C48 50 56 80 86 80H118C148 80 156 50 182 50"/><path class="dg-dash" d="M20 50H182"/></g>${trace('M20 50C48 50 56 20 86 20H118C148 20 156 50 182 50')}${trace('M20 50C48 50 56 80 86 80H118C148 80 156 50 182 50', 80)}${dashTrace('dgm-efficiency-skill-0', 'M20 50H182', 160)}<circle class="dg-owner" cx="14" cy="50" r="6"/><circle class="dg-node" cx="102" cy="20" r="3.5"${at(200)}/><circle class="dg-node" cx="102" cy="80" r="3.5"${at(280)}/><circle class="dg-end" cx="191" cy="50" r="6"/>${label(4, 104, st[0])}${label(102, 104, st[1], 'middle')}${label(204, 104, st[2], 'end', 'dg-last')}`
 };
 const genericDiagram = st => {
   const n = st.length;

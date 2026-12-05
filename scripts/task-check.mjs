@@ -59,6 +59,6 @@ assert.ok(reviewCategoryHtml.includes('id="review-choice-title"'), 'Review categ
 assert.ok(reviewCategoryHtml.includes('href="/tasks/review-code/#review-brief-title"'), 'Review category links to concrete review brief');
 const reviewTaskHtml = await read('/tasks/review-code/');
 assert.ok(reviewTaskHtml.includes('id="review-brief-title"'), 'Review example is in generated HTML');
-assert.ok(reviewTaskHtml.includes('not a report from a tested project'), 'Example does not imply first-hand evidence');
+assert.ok(reviewTaskHtml.includes('This example uses placeholder revisions and requirements.'), 'Example does not imply first-hand evidence');
 assert.ok(!(await read('/tasks/fix-bug/')).includes('id="review-brief-title"'), 'Review example is not duplicated across unrelated task pages');
 console.log('Passed: directory decision guidance, contextual review category link, and clearly illustrative review brief.');

@@ -18,7 +18,8 @@ const featured = new Set(['fix-bug', 'write-tests', 'review-code', 'secure-app']
 const remaining = taxonomy.tasks.filter(t => !featured.has(t.slug) && available.some(e => e.tasks.includes(t.slug)));
 for (const task of remaining) assert.ok(more.includes(`href="/skills/?task=${task.slug}"`), `${task.slug}: remains discoverable without JavaScript`);
 assert.ok(more.includes(`Browse ${remaining.length} more tasks`), 'Disclosure label reflects actual task count');
-assert.ok(home.includes(`Search ${available.length} available skills`), 'Search count excludes paused skills');
+assert.ok(home.includes('placeholder="Search skills"'), 'Homepage search uses a count-free prompt');
+assert.ok(home.includes(`of ${available.length} available skills`), 'Browse results count excludes paused skills');
 assert.ok(home.includes('data-deck'), 'Keep notebook interaction');
 assert.ok(home.includes('id="orig-title"'), 'Keep Fieldbook originals');
 assert.ok(home.includes('id="promise-title"'), 'Keep review methodology');

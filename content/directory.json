@@ -3207,5 +3207,126 @@
     "summary": "Make recently changed code easier to read while keeping its behavior.",
     "note": "Best after the behavior is covered by tests. Its examples use TypeScript and React, but the workflow starts with the project’s own conventions.",
     "addedAt": "2026-12-05"
+  },
+  {
+    "id": "anthropics/skills/frontend-design",
+    "path": "skills/frontend-design/SKILL.md",
+    "name": "Frontend Design",
+    "category": "build",
+    "license": "Apache-2.0",
+    "access": [
+      "edits"
+    ],
+    "tasks": [
+      "frontend",
+      "design-system"
+    ],
+    "stack": [],
+    "summary": "Turn a design brief into a working interface with a clear visual direction.",
+    "note": "Starts with the product and audience, then builds and critiques the result. The examples apply across frontend stacks.",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "github/awesome-copilot/anti-ui-slop",
+    "path": "skills/anti-ui-slop/SKILL.md",
+    "name": "Anti UI Slop",
+    "category": "build",
+    "license": "MIT",
+    "access": [
+      "edits",
+      "network"
+    ],
+    "tasks": [
+      "frontend",
+      "design-system"
+    ],
+    "stack": [],
+    "summary": "Design or refine a screen using the product’s own components and visual rules.",
+    "note": "The bundled playbooks cover redesigns, product UI and audits. Uizze’s paid MCP is optional if you want additional references.",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "github/awesome-copilot/web-design-reviewer",
+    "path": "skills/web-design-reviewer/SKILL.md",
+    "name": "Web Design Reviewer",
+    "category": "review",
+    "license": "MIT",
+    "access": [
+      "browser",
+      "edits",
+      "network"
+    ],
+    "tasks": [
+      "review-code",
+      "frontend"
+    ],
+    "stack": [],
+    "summary": "Review a running site at several widths, fix layout issues and check the result.",
+    "note": "Needs browser automation for navigation and screenshots. Playwright MCP is one option. Edits require access to the project source.",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "addyosmani/agent-skills/frontend-ui-engineering",
+    "path": "skills/frontend-ui-engineering/SKILL.md",
+    "name": "Frontend UI Engineering",
+    "category": "build",
+    "license": "MIT",
+    "access": [
+      "edits",
+      "commands"
+    ],
+    "tasks": [
+      "frontend",
+      "design-system",
+      "implement"
+    ],
+    "stack": [],
+    "summary": "Build responsive components with keyboard support and clear loading, empty and error states.",
+    "note": "Uses the project’s own components and checks. The examples use React and TypeScript, but the accessibility and layout guidance is general.",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "shadcn-ui/ui/shadcn",
+    "path": "skills/shadcn/SKILL.md",
+    "name": "shadcn/ui",
+    "category": "build",
+    "license": "MIT",
+    "access": [
+      "edits",
+      "commands",
+      "network"
+    ],
+    "tasks": [
+      "design-system",
+      "frontend",
+      "implement"
+    ],
+    "stack": [
+      "react"
+    ],
+    "summary": "Add, adapt and compose shadcn/ui components using the project’s registry and theme.",
+    "note": "Runs the shadcn CLI to inspect project settings and fetch component documentation or source. Adding a component can edit project files and install dependencies.",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "expo/skills/expo-design-system",
+    "path": "plugins/expo/skills/expo-design-system/SKILL.md",
+    "name": "Expo Design System",
+    "category": "build",
+    "license": "MIT",
+    "access": [
+      "edits",
+      "commands"
+    ],
+    "tasks": [
+      "design-system",
+      "frontend"
+    ],
+    "stack": [
+      "react-native"
+    ],
+    "summary": "Set up or audit theme tokens and shared components in an Expo app.",
+    "note": "Starts with the app’s existing theme. Covers light and dark values, typography, spacing and reusable controls, with an audit for styles that bypass the theme.",
+    "addedAt": "2026-12-05"
   }
 ]

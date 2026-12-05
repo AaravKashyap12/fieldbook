@@ -298,7 +298,11 @@ pre:focus-visible { outline-offset: -3px; }
 .footer-links a .icon { width: 14px; height: 14px; color: var(--ink-3); }
 .footer-links p { font-size: 14px; color: var(--ink-2); }
 .footer-links p + p { margin-top: 6px; }
-.footer-bottom { grid-column: 1 / -1; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); }
+.footer-bottom { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 24px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); }
+.creator-links { display: flex; flex-wrap: wrap; column-gap: 16px; }
+.creator-links a { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; }
+.creator-links a:is(:hover, :focus-visible) { color: var(--accent); }
+.creator-links .icon { width: 12px; height: 12px; }
 
 /* ------------------------------------------------------------ detail
    Name, one sentence, the install. Numbers sit in a quiet aside without

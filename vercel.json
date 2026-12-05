@@ -63,11 +63,6 @@
       "source": "/skills/secure-launch/",
       "destination": "/skills/aaravkashyap12/secure-launch/",
       "permanent": true
-    },
-    {
-      "source": "/skills/efficiency-skill/",
-      "destination": "/skills/aaravkashyap12/efficiency-skill/",
-      "permanent": true
     }
   ]
 }

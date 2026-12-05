@@ -2,7 +2,7 @@
   {
     "slug": "launch-week",
     "name": "Prelaunch checklist",
-    "blurb": "Prove the main user journey, confirm alerts, and rehearse recovery before launch.",
+    "blurb": "Test the main user flow, check where alerts go and try a rollback before launch.",
     "ids": [
       "AaravKashyap12/secure-launch/secure-launch",
       "microsoft/playwright-cli/playwright-cli",
@@ -91,7 +91,7 @@
   {
     "slug": "browser-qa",
     "name": "Browser QA checklist",
-    "blurb": "Check a web journey across screen sizes, with keyboard input and under failure.",
+    "blurb": "Test a web flow on different screen sizes, with a keyboard and when a request fails.",
     "ids": [
       "microsoft/playwright-cli/playwright-cli",
       "anthropics/skills/webapp-testing",
@@ -241,9 +241,126 @@
     ]
   },
   {
+    "slug": "accessible-ui-checklist",
+    "name": "Accessible UI checklist",
+    "blurb": "Check keyboard access, labels, contrast and feedback in a real user flow.",
+    "ids": [
+      "addyosmani/agent-skills/frontend-ui-engineering",
+      "github/awesome-copilot/web-design-reviewer",
+      "microsoft/playwright-cli/playwright-cli"
+    ],
+    "checklist": [
+      {
+        "id": "keyboard",
+        "title": "Finish the task with a keyboard",
+        "evidence": "Start at the first focusable control. Use Tab, Enter and Escape to finish the flow. Check that focus returns to the opener when a dialog closes.",
+        "skill": "microsoft/playwright-cli/playwright-cli"
+      },
+      {
+        "id": "names",
+        "title": "Check names and reading order",
+        "evidence": "Use a screen reader or the accessibility tree. Confirm headings, landmarks and control names make sense in the order they are read.",
+        "skill": "addyosmani/agent-skills/frontend-ui-engineering"
+      },
+      {
+        "id": "contrast",
+        "title": "Measure contrast in each theme",
+        "evidence": "Check text, focus rings, and the border or fill that makes a control visible. Record the weakest colour pair.",
+        "skill": "github/awesome-copilot/web-design-reviewer"
+      },
+      {
+        "id": "motion",
+        "title": "Repeat the flow with reduced motion",
+        "evidence": "Turn on reduced motion and check that every action has a clear result. Pause any motion that keeps running on its own."
+      },
+      {
+        "id": "feedback",
+        "title": "Trigger an error and a success",
+        "evidence": "Check where focus goes and what gets announced when input fails and when the task completes."
+      }
+    ]
+  },
+  {
+    "slug": "component-library-checklist",
+    "name": "Component library checklist",
+    "blurb": "Add a component that fits the project’s theme and works in each state.",
+    "ids": [
+      "anthropics/skills/frontend-design",
+      "github/awesome-copilot/anti-ui-slop",
+      "shadcn-ui/ui/shadcn",
+      "addyosmani/agent-skills/frontend-ui-engineering"
+    ],
+    "checklist": [
+      {
+        "id": "reuse",
+        "title": "Find the closest existing component",
+        "evidence": "Check the project’s primitives and tokens. Write down where the component will be used and which existing pieces it can reuse.",
+        "skill": "github/awesome-copilot/anti-ui-slop"
+      },
+      {
+        "id": "job",
+        "title": "Name the job and required states",
+        "evidence": "Provide a real label, a long label, and any loading, empty, disabled or error states the component needs.",
+        "skill": "anthropics/skills/frontend-design"
+      },
+      {
+        "id": "diff",
+        "title": "Review generated code before applying it",
+        "evidence": "Preview file changes, registry source and dependencies. Inspect keyboard behavior before accepting a dialog, menu or popover.",
+        "skill": "shadcn-ui/ui/shadcn"
+      },
+      {
+        "id": "prove",
+        "title": "Render the component with realistic content",
+        "evidence": "Check narrow and wide layouts, light and dark themes, and keyboard focus. Capture the state most likely to break.",
+        "skill": "addyosmani/agent-skills/frontend-ui-engineering"
+      },
+      {
+        "id": "example",
+        "title": "Add an example in the project’s docs",
+        "evidence": "Show the intended use and one state a caller may otherwise miss. Record the checks you ran."
+      }
+    ]
+  },
+  {
+    "slug": "expo-ui-checklist",
+    "name": "Expo UI checklist",
+    "blurb": "Check the theme, navigation and layout of an Expo screen on both platforms.",
+    "ids": [
+      "expo/skills/expo-design-system",
+      "expo/skills/expo-ui",
+      "expo/skills/expo-router"
+    ],
+    "checklist": [
+      {
+        "id": "theme",
+        "title": "Use the app theme",
+        "evidence": "Find the existing colour, type and spacing values. Capture the screen in light and dark mode.",
+        "skill": "expo/skills/expo-design-system"
+      },
+      {
+        "id": "navigation",
+        "title": "Check navigation and back behavior",
+        "evidence": "Open the screen from its normal entry point and through a deep link if one exists. Verify back navigation, sheet dismissal and the safe area.",
+        "skill": "expo/skills/expo-router"
+      },
+      {
+        "id": "text-size",
+        "title": "Increase text size on a small device",
+        "evidence": "Check that labels and buttons remain readable. Open the keyboard and verify it leaves the active field and submit action reachable.",
+        "skill": "expo/skills/expo-ui"
+      },
+      {
+        "id": "platforms",
+        "title": "Render the main states on iOS and Android",
+        "evidence": "Record device and OS for each run. Include a state with slow loading or a failed request if the screen uses the network."
+      }
+    ]
+  },
+  {
     "slug": "plan-before-you-build",
     "name": "Plan before you build",
-    "blurb": "Pressure-test the idea, choose an approach with evidence, then turn it into a plan an agent can follow.",
+    "blurb": "Turn an idea into a spec, compare approaches and write a plan your agent can follow.",
     "ids": [
       "mattpocock/skills/grilling",
       "AaravKashyap12/advise-project-approach/advise-project-approach",
@@ -254,7 +371,7 @@
   {
     "slug": "bug-hunt",
     "name": "Bug hunt",
-    "blurb": "Reproduce first, find the real cause, and do not call it fixed until the checks say so.",
+    "blurb": "Reproduce a bug, trace the cause and rerun the failing check after the fix.",
     "ids": [
       "mattpocock/skills/diagnosing-bugs",
       "obra/superpowers/systematic-debugging",
@@ -265,7 +382,7 @@
   {
     "slug": "the-review-loop",
     "name": "The review loop",
-    "blurb": "Ask for review before merging, review against standards and intent, and take the feedback with rigour.",
+    "blurb": "Ask for a review before merging, check the patch against the spec and verify the feedback.",
     "ids": [
       "obra/superpowers/requesting-code-review",
       "mattpocock/skills/code-review",
@@ -287,10 +404,9 @@
   {
     "slug": "run-agents-well",
     "name": "Run agents well",
-    "blurb": "Give agents the right context, spend effort where it counts, and split independent work safely.",
+    "blurb": "Set up project instructions and split work across agents when tasks can run independently.",
     "ids": [
       "addyosmani/agent-skills/context-engineering",
-      "AaravKashyap12/efficiency-skill/efficiency-skill",
       "obra/superpowers/dispatching-parallel-agents",
       "anthropics/skills/skill-creator"
     ]
@@ -298,7 +414,7 @@
   {
     "slug": "cloudflare-app",
     "name": "Build on Cloudflare",
-    "blurb": "Connect Worker deployment, durable state, production conventions and a typed D1 data layer.",
+    "blurb": "Build a Cloudflare Worker with Durable Objects, D1 and a typed schema.",
     "ids": [
       "cloudflare/skills/wrangler",
       "cloudflare/skills/durable-objects",

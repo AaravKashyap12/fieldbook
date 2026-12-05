@@ -202,7 +202,7 @@ for (const button of document.querySelectorAll('[data-copy]')) {
       selection.addRange(range);
       target.focus();
       button.dataset.state = 'select';
-      liveRegion.textContent = 'Automatic copy is unavailable. The text is selected; use your device’s copy command.';
+      liveRegion.textContent = 'Text selected. Use your device’s copy command.';
     }
   });
 }

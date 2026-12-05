@@ -2,9 +2,9 @@
 
 # Fieldbook
 
-**Find the right skill for the work in front of you.**
+**Reviewed skills for coding agents.**
 
-A reviewed directory of agent skills for planning, building, debugging and shipping software.
+Find a skill for your coding agent or work through a checklist for your next release.
 
 [Browse the directory](https://fieldbook.tech/skills/) · [Explore kits](https://fieldbook.tech/kits/) · [For agents](https://fieldbook.tech/agents/) · [How review works](https://fieldbook.tech/review/) · [Submit a skill](https://fieldbook.tech/submit/)
 
@@ -89,7 +89,7 @@ Missing or invalid reviews and uncleared scanner findings pause a listing and re
 
 ## Suggest a skill
 
-Use the [submission form](https://fieldbook.tech/submit/) to open a prefilled GitHub issue. **Submissions are public—do not include secrets.**
+Use the [submission form](https://fieldbook.tech/submit/) to open a prefilled GitHub issue. **Submissions are public. Leave out secrets.**
 
 Community listings need an established source: an official vendor or organisation repository, at least 100 GitHub stars, or at least 1,000 skills.sh installs. The repository must also be at least 60 days old. Fieldbook originals are exempt from this source threshold. Meeting the threshold does not replace review.
 

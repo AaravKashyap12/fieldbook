@@ -17,7 +17,7 @@ export const MCP_SETUP = {
 
 const LIMITATIONS = [
   'Fieldbook does not host an MCP endpoint. The server runs on your machine over stdio.',
-  'The server reads dist/index.json from your local build. Results are as fresh as your last npm run build after pulling.',
+  'The server reads dist/index.json. Pull the latest changes and run npm run build to refresh it.',
   'Read-only: it searches and reads listings. It never installs a skill, runs a command, writes a file or makes a network request.',
   'Paused listings return install: null and are excluded from search unless includePaused is true.',
   'A review is not a security audit or a guarantee. Scans cover SKILL.md, not referenced files or runtime behavior.'
@@ -43,15 +43,15 @@ export function agentsPage() {
 
   return `<main id="main" class="wrap narrow agents-page">
 <header class="page-head compact agent-intro">
-<h1 ${rise(0)}>Fieldbook for <em>agents.</em></h1>
-<p class="lede" ${rise(1)}>Give your coding agent a read-only way to find reviewed skills and inspect their sources.</p>
+<h1 ${rise(0)}>Fieldbook for <em>agents</em></h1>
+<p class="lede" ${rise(1)}>Let your agent look up skills, source links and review notes.</p>
 <nav class="agent-jumps" aria-label="Ways to connect"><a class="button" href="#agent-mcp-title">Set up MCP ${icon('chevron')}</a><a class="link" href="#agent-files-title">Browse catalog files ${icon('chevron')}</a></nav>
 </header>
 <section class="section agent-setup" aria-labelledby="agent-mcp-title">
 <h2 id="agent-mcp-title">Connect with MCP</h2>
-<p class="prose">Run the server locally with Node.js 20 or later. Fieldbook does not host an MCP endpoint.</p>
+<p class="prose">Run the server on your machine with Node.js 20 or later. Fieldbook does not host an MCP endpoint.</p>
 <div class="agent-step">
-<h3>Build the catalog</h3>
+<h3>Clone Fieldbook and build the catalog</h3>
 ${codeBlock(MCP_SETUP.clone, 'Clone and build', 'agent-clone')}
 </div>
 <div class="agent-step">
@@ -60,11 +60,11 @@ ${codeBlock(MCP_SETUP.clone, 'Clone and build', 'agent-clone')}
 <div class="segmented" role="tablist" aria-label="MCP client" data-mcp-clients>${tabs}<span class="segmented-thumb" aria-hidden="true"></span></div>
 ${panels}
 </div>
-<div class="agent-example"><strong>Try it</strong><p>“Find a Fieldbook skill for reviewing a pull request without running commands.”</p></div>
+<div class="agent-example"><strong>Example request</strong><p>“Find a Fieldbook skill for reviewing a pull request without running commands.”</p></div>
 </section>
 <section class="section agent-files-section" aria-labelledby="agent-files-title">
 <h2 id="agent-files-title">Catalog files</h2>
-<p class="prose">Point your agent at a file it can read directly.</p>
+<p class="prose">Share one of these links with your agent.</p>
 <ul class="agent-files">${files.map(([href, description]) => `<li><a class="link" href="${href}"><code>${href.slice(1)}</code>${icon('chevron')}</a><p>${description}</p></li>`).join('')}</ul>
 </section>
 <section class="section agent-reference" aria-label="MCP reference">
@@ -77,7 +77,7 @@ ${panels}
 <div class="fold-body"><ul class="bullets"><li><strong>${LEGACY_VERSIONS.join(', ')}</strong> support initialization, ping, tools and resources.</li><li><strong>${MODERN_VERSIONS.join(', ')}</strong> supports stateless requests with <code>_meta</code> and <code>server/discover</code>.</li><li>Transport is stdio, with one JSON-RPC message per line.</li></ul><p class="prose">Server <code>${esc(SERVER_INFO.name)}</code>, version ${esc(SERVER_INFO.version)}. <a class="inline-link" href="https://github.com/AaravKashyap12/fieldbook/blob/main/scripts/mcp.mjs">Read the source</a>.</p></div>
 </details>
 <details class="fold fold-lg">
-<summary><h2 id="agent-limits-title">Catalog freshness and review limits</h2>${icon('plus')}</summary>
+<summary><h2 id="agent-limits-title">Updates and review limits</h2>${icon('plus')}</summary>
 <div class="fold-body"><ul class="bullets">${LIMITATIONS.slice(1).map(l => `<li>${esc(l)}</li>`).join('')}</ul><p class="prose"><a class="inline-link" href="/review/">How Fieldbook reviews skills</a></p></div>
 </details>
 </section>

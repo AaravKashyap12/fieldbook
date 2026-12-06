@@ -86,10 +86,15 @@ function facts(e) {
 function installation(e) {
   if (e.paused) return `<section class="section"><h2>Installation paused</h2><p class="notice">${esc(e.reviewReason)} Read the source and wait for a new review before installing.</p>${reviewEvidence(e)}</section>`;
   const methods = e.original ? e.data.install.map(m => ({ label: m.label, agent: m.label.toLowerCase().replace(/[^a-z0-9]+/g, '-'), command: e.revision ? e.install : m.command, note: m.note })) : [{ label: 'Skills CLI', agent: 'skills-cli', command: e.install, note: 'Requires Node.js and npm. Choose your agents in the installer. Add -g to install globally.' }];
-  const prompt = e.original ? e.data.prompt : `Use the ${e.skill} skill for this task.`;
+  const prompt = [
+    `Install the ${e.skill} skill for this coding agent in the current project.`,
+    'Run this command from the project root.',
+    e.install,
+    'Select only this agent if the installer asks which clients to configure. Confirm where you installed the skill and how I can use it. If you need my approval, ask before proceeding.'
+  ].join('\n\n');
   const panels = [
     ...methods.map((m, i) => ({ id: `method-${i}`, tab: `tab-${i}`, label: m.label, agent: m.agent, body: `${codeBlock(m.command, `${m.label} command`, `install-${i}`, { command: true })}<p class="install-help">${esc(m.note)}</p>` })),
-    { id: 'method-prompt', tab: 'tab-prompt', label: 'Prompt', agent: 'prompt', body: `${codeBlock(prompt, 'Example prompt', 'example-prompt')}<p class="install-help">Paste this into your agent once the skill is installed, then add your own context.</p>` }
+    { id: 'method-prompt', tab: 'tab-prompt', label: 'Prompt', agent: 'prompt', body: `${codeBlock(prompt, 'Install prompt', 'install-prompt')}<p class="install-help">Paste this into your coding agent to ask it to install the skill for you.</p>` }
   ];
   const tablist = `<div class="segmented" role="tablist" aria-label="Installation method">${panels.map((p, i) => `<button type="button" role="tab" id="${p.tab}" aria-selected="${i === 0}" aria-controls="${p.id}" tabindex="${i === 0 ? 0 : -1}" data-agent="${p.agent}">${esc(p.label)}</button>`).join('')}<span class="segmented-thumb" aria-hidden="true"></span></div>`;
   return `<section class="section install-block" aria-labelledby="install-title"><div class="section-head"><h2 id="install-title">Install</h2>${tablist}</div>${reviewEvidence(e, { compact: true })}${panels.map((p, i) => `<div class="install-method" id="${p.id}" role="tabpanel" aria-labelledby="${p.tab}" data-agent="${p.agent}"${i ? ' hidden' : ''}><h3 class="sr-only">${esc(p.label)}</h3>${p.body}</div>`).join('')}${installCaution(e)}</section>`;

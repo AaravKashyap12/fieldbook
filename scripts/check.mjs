@@ -87,10 +87,17 @@ for (const redirect of vercel.redirects || []) {
   if (redirect.source === '/:path+/index.html' || redirect.source === '/:path(.*)') continue;
   await stat(path.join(dist, target.pathname, 'index.html'));
 }
-for (const e of entries.filter(e => e.paused)) {
+for (const e of entries) {
   const exported = data.skills.find(s => s.id === e.id);
-  assert.equal(exported.install, null, e.id + ': paused install export');
   const html = await readFile(path.join(dist, e.url, 'index.html'), 'utf8');
-  assert.ok(!html.includes('data-copy='), e.id + ': paused detail exposes copy controls');
+  if (e.paused) {
+    assert.equal(exported.install, null, e.id + ': paused install export');
+    assert.ok(!html.includes('data-copy=') && !html.includes('id="method-prompt"'), e.id + ': paused detail exposes install controls');
+    continue;
+  }
+  const prompt = html.match(/<pre id="install-prompt"[^>]*><code>([\s\S]*?)<\/code><\/pre>/)?.[1];
+  assert.ok(prompt?.startsWith(`Install the ${e.skill} skill`), e.id + ': prompt asks the agent to install the skill');
+  assert.ok(prompt.includes(`\n${exported.install}\n`), e.id + ': prompt uses the catalog install command with its source pin');
+  assert.ok(html.includes('data-copy="install-prompt"'), e.id + ': prompt can be copied');
 }
-console.log('Passed: required Vercel headers, local redirects, CSP restrictions and paused-entry exports.');
+console.log('Passed: hosting headers, redirects, CSP, paused-entry exports and copyable install prompts.');

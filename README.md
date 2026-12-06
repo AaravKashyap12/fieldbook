@@ -39,7 +39,7 @@ flowchart LR
 
 ## Install a listed skill
 
-Open a [skill page](https://fieldbook.tech/skills/) and copy its command. Fieldbook uses the Skills CLI:
+Open a [skill page](https://fieldbook.tech/skills/) and copy its command, or choose **Prompt** and paste the install prompt into your coding agent. Fieldbook uses the Skills CLI:
 
 ```sh
 npx skills add owner/repository --skill skill-name

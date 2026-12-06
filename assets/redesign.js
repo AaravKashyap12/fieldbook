@@ -8,7 +8,13 @@ const root = document.documentElement;
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store = {
   get: k => { try { return localStorage.getItem(k); } catch { return null; } },
-  set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} }
+  set: (k, v) => {
+    try {
+      if (v == null) localStorage.removeItem(k);
+      else localStorage.setItem(k, v);
+      return true;
+    } catch { return false; }
+  }
 };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const compact = n => n == null ? '' : new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: n >= 1e6 ? 2 : 0 }).format(n);
@@ -427,8 +433,16 @@ for (const box of $$('[data-tabs]')) {
 
 // ------------------------------------------------------------------ checklists
 const kitKey = slug => `fieldbook:checklist:${slug}`;
-const getDone = slug => { try { return new Set(JSON.parse(store.get(kitKey(slug)) || '[]')); } catch { return new Set(); } };
-const setDone = (slug, set) => store.set(kitKey(slug), set.size ? JSON.stringify([...set]) : null);
+const unsavedKits = new Map();
+const getDone = slug => {
+  try { return new Set(unsavedKits.get(slug) ?? JSON.parse(store.get(kitKey(slug)) || '[]')); }
+  catch { return new Set(); }
+};
+const setDone = (slug, set) => {
+  const saved = store.set(kitKey(slug), set.size ? JSON.stringify([...set]) : null);
+  if (saved) unsavedKits.delete(slug);
+  else unsavedKits.set(slug, set);
+};
 
 for (const card of $$('[data-kit-mini]')) {
   const slug = card.dataset.kit, boxes = $$('input[data-step]', card), label = $('[data-progress-label]', card);
@@ -446,7 +460,8 @@ const kitPage = $('[data-kit-page]');
 if (kitPage) {
   const slug = kitPage.dataset.kitPage;
   const boxes = $$('input[data-step]', kitPage);
-  const doneEl = $('[data-progress-done]'), bar = $('.bar'), reset = $('[data-reset]');
+  const doneEl = $('[data-progress-done]', kitPage), bar = $('.bar', kitPage), reset = $('[data-reset]', kitPage);
+  const storageNotice = $('[data-kit-storage]', kitPage);
   const sync = (fromUser) => {
     const s = getDone(slug); let n = 0;
     for (const b of boxes) {
@@ -456,7 +471,8 @@ if (kitPage) {
     }
     doneEl.textContent = n; bar.style.setProperty('--p', boxes.length ? n / boxes.length : 0); bar.setAttribute('aria-valuenow', n);
     reset.hidden = !n;
-    if (fromUser && n === boxes.length) toast('Every step is done. Copy the checklist to share your notes.');
+    storageNotice.hidden = !unsavedKits.has(slug);
+    if (fromUser && n === boxes.length) toast('Every step is done. Copy the checklist to share your progress.');
   };
   sync();
   for (const b of boxes) b.addEventListener('change', () => { const s = getDone(slug); b.checked ? s.add(b.dataset.step) : s.delete(b.dataset.step); setDone(slug, s); sync(true); });

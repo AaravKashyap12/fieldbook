@@ -458,6 +458,7 @@ ${clients.map(([id, , file], i) => `<div class="setup-panel" role="tabpanel" id=
       <h1 class="display-2">${esc(k.name)}</h1>
       <p class="lede">${esc(k.blurb)}</p>
       <p class="fine-print">${kitAvailability(k)}</p>
+      ${steps.length ? '<p class="section-sub">Work through each step in your project, then tick it off. Copy the checklist with your progress to share it or ask your agent for help.</p>' : ''}
     </div>
     <div class="kit-actions">
       ${steps.length ? `<button class="btn btn-primary" type="button" data-copy-checklist>${icon('copy')}Copy checklist</button>` : ''}
@@ -468,21 +469,22 @@ ${clients.map(([id, , file], i) => `<div class="setup-panel" role="tabpanel" id=
 ${steps.length ? `<section class="wrap kit-read" data-kit-page="${k.slug}" data-kit-checklist="${k.slug}">
   <code id="kit-checklist-copy" class="sr-only">${esc(checklist)}</code>
   <aside class="contents" aria-label="Contents">
+    <div class="progress" data-progress>
+      <p role="status" aria-atomic="true"><strong data-progress-done>0</strong> of ${steps.length} done</p>
+      <div class="bar" role="progressbar" aria-label="Checklist progress" aria-valuemin="0" aria-valuemax="${steps.length}" aria-valuenow="0"><span></span></div>
+      <button class="link-quiet" type="button" data-reset hidden>${icon('reset')}Start again</button>
+      <p class="progress-note" data-kit-storage role="status" hidden>Progress stays on this page until you leave or reload.</p>
+    </div>
     <h2 class="contents-title">Contents</h2>
     <ol role="list">${steps.map((st, i) => `<li><a href="#step-${esc(st.id)}" data-contents-step="${esc(st.id)}"><span class="ct-n">${i + 1}</span><span class="ct-t">${esc(st.title)}</span><span class="ct-dots" aria-hidden="true"></span><span class="ct-state" aria-hidden="true"></span></a></li>`).join('')}
       <li><a href="#kit-skills"><span class="ct-n"></span><span class="ct-t">Skills in this kit</span><span class="ct-dots" aria-hidden="true"></span><span class="ct-state">${members.length}</span></a></li></ol>
-    <div class="progress" data-progress>
-      <p><strong data-progress-done>0</strong> of ${steps.length} done</p>
-      <div class="bar" role="progressbar" aria-label="Checklist progress" aria-valuemin="0" aria-valuemax="${steps.length}" aria-valuenow="0"><span></span></div>
-      <button class="link-quiet" type="button" data-reset hidden>${icon('reset')}Start again</button>
-    </div>
   </aside>
   <ol class="steps" role="list">
     ${steps.map((st, i) => { const s = st.skill ? byId.get(st.skill) : null; return `<li class="step" id="step-${esc(st.id)}">
-      <label class="step-check"><input type="checkbox" data-step="${esc(st.id)}" aria-describedby="ev-${esc(st.id)}"><span class="tick tick-lg" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m5 10.5 3.2 3.2L15 7"/></svg></span><span class="sr-only">Mark step ${i + 1} done</span></label>
+      <label class="step-check"><input type="checkbox" id="check-${esc(st.id)}" data-step="${esc(st.id)}" aria-labelledby="title-${esc(st.id)}" aria-describedby="ev-${esc(st.id)}"><span class="tick tick-lg" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m5 10.5 3.2 3.2L15 7"/></svg></span></label>
       <div class="step-body">
         <p class="step-n hand">Step ${i + 1}</p>
-        <h2 class="step-title"><span>${esc(st.title)}</span></h2>
+        <h2 class="step-title" id="title-${esc(st.id)}"><label for="check-${esc(st.id)}"><span>${esc(st.title)}</span></label></h2>
         <p class="step-ev" id="ev-${esc(st.id)}"><span class="ev-label">Record</span>${esc(st.evidence)}</p>
         ${s ? `<div class="step-skill">${glyph(s)}<div><a href="${esc(s.path)}" translate="no">${esc(s.name)}</a><span>${esc(s.summary)}</span></div>${s.paused ? '<span class="paused">Paused</span>' : ''}</div>` : '<p class="step-noskill">No skill needed. Do this one by hand.</p>'}
       </div>
@@ -496,7 +498,6 @@ ${steps.length ? `<section class="wrap kit-read" data-kit-page="${k.slug}" data-
   </div>
   ${allCmd ? listNote(k.entries.filter(e => !e.paused)) : '<p class="fine-print">All skills in this kit are paused. Install commands are unavailable.</p>'}
   <div class="entries two">${members.map(s => entry(s)).join('')}</div>
-  <p class="fine-print">Progress stays in this browser. Copy checklist includes the steps you ticked. Copying a command does not run it.</p>
 </section>`;
   }
 

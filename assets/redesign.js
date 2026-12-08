@@ -168,18 +168,28 @@ async function copyText(text) {
     ta.remove(); return ok;
   }
 }
+function showCopySuccess(button, message) {
+  button.classList.add('is-copied');
+  clearTimeout(button._t);
+  button._t = setTimeout(() => button.classList.remove('is-copied'), 2400);
+  toast(message);
+  play('success');
+}
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-copy-text], [data-copy]:not(.legacy-content *)');
   if (!b) return;
   e.preventDefault();
-  const value = b.dataset.copyText ?? document.getElementById(b.dataset.copy)?.textContent;
+  const source = b.dataset.copy ? document.getElementById(b.dataset.copy) : null;
+  const value = b.dataset.copyText ?? source?.textContent;
   if (!value) return;
   const ok = await copyText(value);
-  if (!ok) { toast('Copy failed. Select the command and copy it by hand.'); return; }
-  b.classList.add('is-copied');
-  clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove('is-copied'), 1600);
-  toast(b.dataset.copied || 'Copied');
-  play('success');
+  if (!ok) {
+    const disclosure = source?.closest('details');
+    if (disclosure) disclosure.open = true;
+    toast('Copy failed. Select the text and copy it by hand.');
+    return;
+  }
+  showCopySuccess(b, b.dataset.copied || 'Copied');
 });
 
 // ------------------------------------------------------------------ focus trap helper
@@ -342,14 +352,17 @@ if (heroForm) {
     const task = state.task ? d.taskBy[state.task] : null, stage = state.stage ? d.stageBy[state.stage] : null;
     for (const c of chips) c.setAttribute('aria-pressed', String(c.dataset.task === state.task));
     for (const t of tabs) t.setAttribute('aria-pressed', String(t.dataset.bookStage === state.stage));
-    scope.hidden = !stage; if (stage) { scopeLabel.textContent = stage.short; scope.dataset.st = stage.slug; }
+    scope.hidden = !stage && !task;
+    scopeLabel.textContent = [stage?.short, task?.name].filter(Boolean).join(', ');
+    if (stage) scope.dataset.st = stage.slug;
+    else delete scope.dataset.st;
     sheet.dataset.st = state.stage || '';
     const paint = () => {
       const where = [stage && stage.short.toLowerCase(), task && task.name.toLowerCase()].filter(Boolean).join(', ');
       title.textContent = state.q ? `“${state.q}”${where ? ` in ${where}` : ''}` : stage && task ? `${stage.short}, ${task.name.toLowerCase()}` : stage ? stage.name : task ? task.name : 'Most installed';
       count.textContent = state.q || task || stage ? plural(hits.length, 'match', 'matches') : `${d.available.length} skills listed`;
       list.innerHTML = hits.length ? hits.slice(0, 4).map(({ s }) => entryHTML(s, ts, d)).join('')
-        : `<div class="sheet-empty"><span class="hand">Nothing on this page yet</span>Try fewer words, or turn to another stage.</div>`;
+        : `<div class="sheet-empty"><span class="hand">No skills found</span>${stage || task ? 'Clear the search filters or try fewer words.' : 'Try fewer words, or search for a tool like Playwright.'}</div>`;
       more.innerHTML = `${hits.length > 4 ? `Open all ${hits.length} in the directory` : 'Open the directory'}${icon('chevron')}`;
       more.href = dirHref();
       list.classList.toggle('swipe', animate && !reduced());
@@ -371,8 +384,9 @@ if (heroForm) {
     render({ animate: e.detail > 0 });
   });
   for (const t of tabs) t.addEventListener('click', e => { state.stage = state.stage === t.dataset.bookStage ? '' : t.dataset.bookStage; render({ animate: e.detail > 0 }); });
-  scope.addEventListener('click', () => { state.stage = ''; render(); input.focus(); });
-  input.addEventListener('keydown', e => { if (e.key === 'Backspace' && !input.value && state.stage) { state.stage = ''; render(); } });
+  const clearScope = () => { state.stage = ''; state.task = ''; render(); input.focus(); };
+  scope.addEventListener('click', clearScope);
+  input.addEventListener('keydown', e => { if (e.key === 'Backspace' && !input.value && (state.stage || state.task)) clearScope(); });
   heroForm.addEventListener('submit', e => { e.preventDefault(); location.href = dirHref(); });
   // The strip follows whichever entry the pointer or focus is on.
   list.addEventListener('pointerover', e => { const en = e.target.closest('.entry'); if (en) pick(en.dataset.id); });
@@ -480,25 +494,20 @@ if (kitPage) {
     const before = getDone(slug); setDone(slug, new Set()); sync();
     toast('Checklist cleared', { action: { label: 'Undo', fn: () => { setDone(slug, before); sync(); } } });
   });
-  $('[data-copy-checklist]')?.addEventListener('click', async () => {
+  $('[data-copy-checklist]')?.addEventListener('click', async event => {
+    const button = event.currentTarget;
     const lines = $('#kit-checklist-copy', kitPage).textContent.split('\n');
     for (const [index, box] of boxes.entries()) {
       if (box.checked) lines[index + 2] = lines[index + 2].replace('- [ ]', '- [x]');
     }
-    lines.push('', location.href);
-    toast(await copyText(lines.join('\n')) ? 'Checklist copied with your ticks' : 'Copy failed');
+    if (await copyText(lines.join('\n'))) showCopySuccess(button, 'Progress copied');
+    else toast('Could not copy progress');
   });
   // Contents follows the step in view.
   const links = $$('[data-contents-step]');
   const io = new IntersectionObserver(es => { for (const en of es) if (en.isIntersecting) for (const l of links) l.classList.toggle('is-current', l.dataset.contentsStep === en.target.id.replace(/^step-/, '')); }, { rootMargin: '-35% 0px -55% 0px' });
   for (const st of $$('.step', kitPage)) io.observe(st);
 }
-document.addEventListener('click', async e => {
-  const b = e.target.closest('[data-share]'); if (!b) return;
-  const data = { title: `${b.dataset.shareTitle}, Fieldbook`, url: location.href };
-  if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share(data); } catch {} return; }
-  toast(await copyText(location.href) ? 'Link copied' : 'Copy failed');
-});
 
 // ------------------------------------------------------------------ directory
 const form = $('[data-facet-form]');
@@ -548,7 +557,7 @@ if (form) {
     results.innerHTML = hits.slice(0, shown).map(({ s }) => entryHTML(s, terms(state.q), data)).join('');
     empty.hidden = hits.length !== 0;
     more.hidden = hits.length <= shown;
-    more.textContent = `Show ${Math.min(30, Math.max(0, hits.length - shown))} more`;
+    if (!more.hidden) more.textContent = `Show ${Math.min(30, hits.length - shown)} more`;
     count.textContent = plural(hits.length, 'skill');
 
     for (const stage of data.stages) {

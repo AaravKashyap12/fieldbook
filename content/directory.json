@@ -164,8 +164,8 @@
       "edits",
       "commands"
     ],
-    "summary": "A red-green loop with firm rules on what makes a test worth keeping.",
-    "note": "Agrees the seams under test with you before writing any test, which keeps effort on the paths that matter.",
+    "summary": "Write a failing test for one behavior, make it pass, then clean up the code.",
+    "note": "Agrees with you on which behavior to test before writing a test. It focuses on behavior callers rely on.",
     "addedAt": "2026-09-27",
     "tasks": [
       "write-tests",
@@ -979,7 +979,7 @@
       "commands",
       "browser"
     ],
-    "summary": "Structures Playwright end-to-end suites with page objects, CI artifacts, and flake controls.",
+    "summary": "Organize Playwright suites with page objects and CI artifacts, and diagnose flaky browser tests.",
     "note": "Builds Playwright page objects, specs, configuration, and CI reporting, then diagnoses flakiness with repeated runs and condition-based waits. It expects a Node project and can cover Chromium, Firefox, WebKit, mobile profiles, wallet mocks, and guarded financial flows.",
     "addedAt": "2026-09-27",
     "tasks": [
@@ -3166,7 +3166,7 @@
       "frontend"
     ],
     "stack": [],
-    "summary": "Walk through browser flows, capture a trace, and turn a reproduction into a Playwright test.",
+    "summary": "Walk through browser flows and capture traces. Reproduce a flaky test or turn a browser bug into a Playwright test.",
     "note": "Uses Playwright CLI and its browser. The instructions cover screenshots, saved sessions and test generation. Use local or staging pages and synthetic accounts. Review traces and session files before sharing.",
     "addedAt": "2026-12-05"
   },

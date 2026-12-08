@@ -177,7 +177,7 @@ if (deck) {
 // Copy buttons: the label rolls to "Copied", the icon becomes a check, the
 // change is announced and a two-note cue plays. If the clipboard is blocked,
 // the text is revealed and selected so it can be copied by hand.
-for (const button of document.querySelectorAll('[data-copy]')) {
+for (const button of document.querySelectorAll('.legacy-content [data-copy]')) {
   let reset;
   button.addEventListener('click', async () => {
     const target = document.getElementById(button.dataset.copy);
@@ -235,7 +235,7 @@ for (const list of document.querySelectorAll('.segmented')) {
     placeThumb();
     if (focus) tabs[index].focus();
     if (!silent) play('toggle');
-    if (rememberChoice && tabs[index].dataset.agent !== 'prompt') store.set(KEYS.agent, tabs[index].dataset.agent);
+    if (rememberChoice && !silent) store.set(KEYS.agent, tabs[index].dataset.agent);
   };
   tabs.forEach((tab, i) => {
     tab.addEventListener('click', () => { if (tab.getAttribute('aria-selected') !== 'true') select(i); });

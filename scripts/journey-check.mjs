@@ -68,14 +68,25 @@ console.log('Passed: guided journey, paused/fallback states, review evidence, in
 const launchDefinition = kits.find(k => k.slug === 'launch-week');
 const launch = { ...launchDefinition, entries: launchDefinition.ids.map(id => entries.find(e => e.id === id)) };
 const launchBuilt = await readFile(new URL('../dist/kits/launch-week/index.html', import.meta.url), 'utf8');
-for (const heading of ['A pre-launch checklist for an AI-built app', 'Choose the check you need', 'Write a bounded launch brief', 'Collect evidence before deciding to ship', 'When to stop the launch']) {
+const home = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8');
+assert.ok(/<a[^>]*href="\/kits\/launch-week\/"[^>]*>Prelaunch checklist/.test(home), 'Homepage offers a direct path to the prelaunch kit');
+const brief = launchBuilt.match(/<pre id="launch-brief-text"[^>]*><code>([\s\S]*?)<\/code><\/pre>/)?.[1];
+assert.ok(brief, 'The ready-to-paste brief is served in the kit HTML');
+assert.ok(launchBuilt.includes('data-copy="launch-brief-text"'), 'Copy launch brief references the displayed text');
+assert.ok(launchBuilt.indexOf('data-copy="launch-brief-text"') < launchBuilt.indexOf('data-kit-page'), 'The brief action comes before the checklist');
+for (const step of launchDefinition.checklist) assert.ok(brief.includes(step.title), 'The brief covers ' + step.title);
+assert.match(brief, /Pass, Fail, Blocked, or Not applicable/);
+assert.match(brief, /Do not deploy, run migrations, or change production settings/);
+assert.doesNotMatch(brief, /npx skills@latest/);
+assert.ok(!built.includes('id="launch-brief-text"'), 'The launch brief is specific to the prelaunch kit');
+assert.ok(launchBuilt.indexOf('data-copy-checklist') > launchBuilt.indexOf('data-kit-page'), 'Progress sharing follows the prelaunch steps');
+for (const heading of ['A pre-launch checklist for an AI-built app', 'Choose the check you need', 'Prepare a launch brief', 'Collect evidence before deciding to ship', 'When to stop the launch']) {
   assert.ok(launchBuilt.includes(heading), `Launch guide serves ${heading} without JavaScript`);
 }
 for (const route of ['/tasks/secure-app/', '/tasks/write-tests/', '/tasks/review-code/']) {
   assert.ok(launchBuilt.includes(`href="${route}"`), 'Launch guide links to task-specific preparation');
 }
-assert.ok(launchBuilt.includes('Fill in the bracketed details before sharing this brief with your agent.'));
-assert.ok(launchBuilt.includes('Do not deploy, run migrations, change production settings, or contact third-party systems.'));
+assert.ok(launchBuilt.includes('href="#launch-brief"'));
 assert.ok(!built.includes('id="launch-guide-title"'), 'Launch guidance stays on its own kit');
 for (const e of launch.entries) assert.equal(launchBuilt.includes(e.install), !e.paused, `${e.id}: launch command availability`);
 const launchPaused = kitPage({ ...launch, entries: launch.entries.map(e => ({ ...e, paused: true, reviewReason: 'Waiting for review' })) });

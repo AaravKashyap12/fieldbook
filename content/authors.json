@@ -228,5 +228,28 @@
     "name": "Vercel Labs",
     "url": "https://github.com/vercel-labs",
     "official": true
+  },
+  "OneWave-AI": {
+    "name": "OneWave AI",
+    "url": "https://github.com/OneWave-AI"
+  },
+  "remotion-dev": {
+    "name": "Remotion",
+    "url": "https://github.com/remotion-dev",
+    "official": true
+  },
+  "docker": {
+    "name": "Docker",
+    "url": "https://github.com/docker",
+    "official": true
+  },
+  "HoangNguyen0403": {
+    "name": "Hoang Nguyen",
+    "url": "https://github.com/HoangNguyen0403"
+  },
+  "grafana": {
+    "name": "Grafana",
+    "url": "https://github.com/grafana",
+    "official": true
   }
 }

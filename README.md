@@ -116,6 +116,7 @@ Open [localhost:4173](http://127.0.0.1:4173). Generated files go into `dist/`, w
 | `npm start` | Serve the built site locally. |
 | `npm run sync` | Fetch today's install counts and repository statistics. |
 | `npm run review` | Refresh automated checks for listed skills. |
+| `npm run discover` | Find unlisted skill folders in selected upstream repositories. |
 | `npm run daily` | Run sync, review, build and check in order. |
 
 ## Inside the repository
@@ -145,6 +146,8 @@ Vercel serves the static site and applies its automatic DDoS mitigation. DNS-onl
 `vercel.json` defines the build command, `dist/` output, redirects and security headers. The build checks for configuration drift. For an intentional hosting change, run `npm run build -- --update-vercel`, inspect the generated configuration, run `npm run check` and commit it.
 
 The daily GitHub Action runs on `main`, spaces skills.sh requests and backs off on rate limits, then commits only statistics, review results and generated Vercel configuration after the checks pass. Install growth appears when comparable snapshots exist. Separating CI read/write jobs and adding dependency-update automation remain deferred; see the security record for details.
+
+The weekly **Discover skill candidates** action checks the repositories and skill folders in [content/discovery-sources.json](content/discovery-sources.json). Its run summary links to unlisted skills at exact upstream commits. Maintainers can also run it on demand. Use [the review checklist](REVIEWING.md) before adding a candidate to the public catalog.
 
 ## Attribution
 

@@ -58,9 +58,10 @@ const actualCommunity = actual.entries.find(e => e.id === community.id);
 if (actualCommunity.paused) {
   assert.ok(!detail.includes('data-copy='), 'Paused detail offers no install or prompt copies');
 } else {
-  assert.ok(detail.indexOf('Automated scan:') < detail.indexOf('id="install-0"'), 'Evidence precedes install command');
+  assert.ok(detail.indexOf('Automated scan:') > detail.indexOf('id="review-title"'), 'Detailed evidence stays with the review');
   assert.ok(detail.includes(actualCommunity.revision ? 'The install command targets this commit.' : 'not a pinned reviewed revision'));
   const install = detail.slice(detail.indexOf('id="install-title"'), detail.indexOf('id="review-title"'));
+  assert.ok(!install.includes('class="review-evidence'), 'The install method tabs lead directly to their panels');
   assert.ok(install.indexOf(installCaution(actualCommunity)) > install.indexOf('id="install-0"'), 'Pin caution stays visible at the install command');
 }
 console.log('Passed: guided journey, paused/fallback states, review evidence, install disclosure and generated kit availability.');

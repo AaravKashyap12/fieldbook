@@ -198,7 +198,7 @@ function trap(e, el) {
   if (e.key !== 'Tab') return;
   const f = focusables(el); if (!f.length) return;
   const first = f[0], last = f[f.length - 1];
-  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  if (e.shiftKey && (document.activeElement === first || !f.includes(document.activeElement))) { e.preventDefault(); last.focus(); }
   else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
 }
 const lockScroll = on => { document.body.style.overflow = on ? 'hidden' : ''; };
@@ -212,7 +212,8 @@ function showDrawer(name, opener) {
   d.hidden = false; lockScroll(true); openDrawer = d;
   d.offsetHeight; // commit the closed position before animating
   d.classList.add('is-open');
-  setTimeout(() => (focusables($('.drawer-panel', d))[0])?.focus({ preventScroll: true }), reduced() ? 0 : 60);
+  const panel = $('.drawer-panel', d);
+  ($('[data-drawer-focus]', panel) || focusables(panel)[0])?.focus({ preventScroll: true });
 }
 function hideDrawer(d = openDrawer) {
   if (!d) return;
@@ -359,7 +360,7 @@ if (heroForm) {
     sheet.dataset.st = state.stage || '';
     const paint = () => {
       const where = [stage && stage.short.toLowerCase(), task && task.name.toLowerCase()].filter(Boolean).join(', ');
-      title.textContent = state.q ? `“${state.q}”${where ? ` in ${where}` : ''}` : stage && task ? `${stage.short}, ${task.name.toLowerCase()}` : stage ? stage.name : task ? task.name : 'Most installed';
+      title.textContent = state.q ? `“${state.q}”${where ? ` in ${where}` : ''}` : stage && task ? `${stage.short}, ${task.name.toLowerCase()}` : stage ? stage.short : task ? task.name : 'Most installed';
       count.textContent = state.q || task || stage ? plural(hits.length, 'match', 'matches') : `${d.available.length} skills listed`;
       list.innerHTML = hits.length ? hits.slice(0, 4).map(({ s }) => entryHTML(s, ts, d)).join('')
         : `<div class="sheet-empty"><span class="hand">No skills found</span>${stage || task ? 'Clear the search filters or try fewer words.' : 'Try fewer words, or search for a tool like Playwright.'}</div>`;
@@ -394,31 +395,6 @@ if (heroForm) {
   pick();
   addEventListener('resize', () => pick($('.entry.is-picked', list)?.dataset.id), { passive: true });
   if (state.q || state.task || state.stage) render();
-}
-
-// ------------------------------------------------------------------ home: stage index
-const stageIndex = $('[data-stage-index]');
-if (stageIndex) {
-  const list = $('[data-stage-list]'), blurb = $('[data-stage-blurb]'), more = $('[data-stage-more]');
-  stageIndex.addEventListener('click', async e => {
-    const a = e.target.closest('[data-stage]');
-    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
-    e.preventDefault();
-    if (a.getAttribute('aria-current') === 'true') return;
-    for (const t of $$('[data-stage]', stageIndex)) t.setAttribute('aria-current', String(t === a));
-    a.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduced() ? 'auto' : 'smooth' });
-    const d = await catalog().catch(() => null);
-    if (!d) { location.assign(a.href); return; }
-    const slug = a.dataset.stage, st = d.stageBy[slug];
-    const hits = search(d, { stage: slug }).sort(byInstalls);
-    const paint = () => {
-      list.innerHTML = hits.slice(0, 8).map(({ s }) => entryHTML(s, [], d)).join('');
-      blurb.textContent = st ? st.blurb : 'Every stage, ranked by recorded installs.';
-      more.innerHTML = `See all ${hits.length} ${st ? `in ${st.short}` : 'in the directory'}${icon('chevron')}`;
-      more.setAttribute('href', a.getAttribute('href'));
-    };
-    if (e.detail > 0 && !reduced()) { list.classList.add('is-swapping'); setTimeout(() => { paint(); list.classList.remove('is-swapping'); }, 180); } else paint();
-  });
 }
 
 // ------------------------------------------------------------------ marquee
@@ -512,6 +488,8 @@ if (kitPage) {
 // ------------------------------------------------------------------ directory
 const form = $('[data-facet-form]');
 if (form) {
+  const searchForm = $('[data-dir-search]');
+  const searchInput = searchForm.elements.q;
   const results = $('[data-results]');
   const count = $('[data-results-count]');
   const sort = $('[data-sort]');
@@ -527,8 +505,8 @@ if (form) {
   let shown = 30;
 
   const checked = name => $$(`[name="${name}"]:checked`, form).map(input => input.value);
-  const read = () => Object.fromEntries([['q', form.elements.q.value.trim()], ...groups.map(name => [name, checked(name)])]);
-  form.elements.q.value = params.get('q') || '';
+  const read = () => Object.fromEntries([['q', searchInput.value.trim()], ...groups.map(name => [name, checked(name)])]);
+  searchInput.value = params.get('q') || '';
   for (const group of groups) {
     const values = [...params.getAll(group), ...(group === 'limit' ? params.getAll('only') : [])].flatMap(value => value.split(','));
     for (const input of $$('input[name="' + group + '"]', form)) input.checked = values.includes(input.value);
@@ -563,7 +541,13 @@ if (form) {
     for (const stage of data.stages) {
       const n = search(data, { ...state, stage: stage.slug }).length;
       const el = $(`[data-count-stage="${stage.slug}"]`, form);
-      if (el) el.textContent = n;
+      if (el) {
+        el.textContent = n;
+        const option = el.closest('label');
+        const input = $('input', option);
+        input.disabled = n === 0 && !input.checked;
+        option.classList.toggle('is-empty', input.disabled);
+      }
     }
     const selected = $$('input[type="checkbox"]:checked', form);
     chips.innerHTML = selected.map(input => {
@@ -584,12 +568,13 @@ if (form) {
 
   const filter = () => { shown = 30; render(); };
   form.addEventListener('input', filter);
-  form.elements.q.addEventListener('keydown', event => {
-    if (event.key !== 'Escape' || !form.elements.q.value) return;
-    form.elements.q.value = '';
+  searchInput.addEventListener('input', filter);
+  searchInput.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !searchInput.value) return;
+    searchInput.value = '';
     filter();
   });
-  form.addEventListener('submit', event => event.preventDefault());
+  searchForm.addEventListener('submit', event => event.preventDefault());
   sort.addEventListener('change', () => { requestedSort = sort.value; filter(); });
   more.addEventListener('click', () => { shown += 30; render(); });
   document.addEventListener('click', event => {
@@ -602,6 +587,7 @@ if (form) {
     }
     if (event.target.closest('[data-clear]')) {
       form.reset();
+      searchForm.reset();
       requestedSort = null;
       filter();
     }

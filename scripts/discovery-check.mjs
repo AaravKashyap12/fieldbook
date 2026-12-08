@@ -6,10 +6,11 @@ import { fileURLToPath } from 'node:url';
 const home = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8');
 assert.ok(home.indexOf('id="tasks-title"') < home.indexOf('aria-label="Works with your agent"'), 'Task discovery must precede compatibility');
 const chips = home.match(/<div class="chips"[\s\S]*?<\/div>/)[0];
-for (const slug of ['ui-design', 'motion-design', 'game-development', 'fix-bug', 'write-tests']) {
+for (const slug of ['ui-design', 'motion-design', 'game-development']) {
   assert.ok(chips.includes(`href="/skills/?task=${slug}"`) && chips.includes(`data-task="${slug}"`), `${slug}: retain the instant task filter`);
 }
 for (const slug of ['fix-bug', 'write-tests', 'review-code', 'secure-app']) {
+  assert.ok(!chips.includes(`data-task="${slug}"`), `${slug}: the task guide has a single entry point in the homepage body`);
   assert.ok(home.includes(`href="/tasks/${slug}/"`), `${slug}: link useful guide`);
 }
 assert.ok(home.includes('href="/kits/bug-hunt/"'), 'Newcomer can reach the existing guided workflow');

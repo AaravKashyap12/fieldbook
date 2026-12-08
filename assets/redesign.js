@@ -168,18 +168,28 @@ async function copyText(text) {
     ta.remove(); return ok;
   }
 }
+function showCopySuccess(button, message) {
+  button.classList.add('is-copied');
+  clearTimeout(button._t);
+  button._t = setTimeout(() => button.classList.remove('is-copied'), 2400);
+  toast(message);
+  play('success');
+}
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-copy-text], [data-copy]:not(.legacy-content *)');
   if (!b) return;
   e.preventDefault();
-  const value = b.dataset.copyText ?? document.getElementById(b.dataset.copy)?.textContent;
+  const source = b.dataset.copy ? document.getElementById(b.dataset.copy) : null;
+  const value = b.dataset.copyText ?? source?.textContent;
   if (!value) return;
   const ok = await copyText(value);
-  if (!ok) { toast('Copy failed. Select the command and copy it by hand.'); return; }
-  b.classList.add('is-copied');
-  clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove('is-copied'), 1600);
-  toast(b.dataset.copied || 'Copied');
-  play('success');
+  if (!ok) {
+    const disclosure = source?.closest('details');
+    if (disclosure) disclosure.open = true;
+    toast('Copy failed. Select the text and copy it by hand.');
+    return;
+  }
+  showCopySuccess(b, b.dataset.copied || 'Copied');
 });
 
 // ------------------------------------------------------------------ focus trap helper
@@ -188,7 +198,7 @@ function trap(e, el) {
   if (e.key !== 'Tab') return;
   const f = focusables(el); if (!f.length) return;
   const first = f[0], last = f[f.length - 1];
-  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  if (e.shiftKey && (document.activeElement === first || !f.includes(document.activeElement))) { e.preventDefault(); last.focus(); }
   else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
 }
 const lockScroll = on => { document.body.style.overflow = on ? 'hidden' : ''; };
@@ -202,7 +212,8 @@ function showDrawer(name, opener) {
   d.hidden = false; lockScroll(true); openDrawer = d;
   d.offsetHeight; // commit the closed position before animating
   d.classList.add('is-open');
-  setTimeout(() => (focusables($('.drawer-panel', d))[0])?.focus({ preventScroll: true }), reduced() ? 0 : 60);
+  const panel = $('.drawer-panel', d);
+  ($('[data-drawer-focus]', panel) || focusables(panel)[0])?.focus({ preventScroll: true });
 }
 function hideDrawer(d = openDrawer) {
   if (!d) return;
@@ -342,14 +353,17 @@ if (heroForm) {
     const task = state.task ? d.taskBy[state.task] : null, stage = state.stage ? d.stageBy[state.stage] : null;
     for (const c of chips) c.setAttribute('aria-pressed', String(c.dataset.task === state.task));
     for (const t of tabs) t.setAttribute('aria-pressed', String(t.dataset.bookStage === state.stage));
-    scope.hidden = !stage; if (stage) { scopeLabel.textContent = stage.short; scope.dataset.st = stage.slug; }
+    scope.hidden = !stage && !task;
+    scopeLabel.textContent = [stage?.short, task?.name].filter(Boolean).join(', ');
+    if (stage) scope.dataset.st = stage.slug;
+    else delete scope.dataset.st;
     sheet.dataset.st = state.stage || '';
     const paint = () => {
       const where = [stage && stage.short.toLowerCase(), task && task.name.toLowerCase()].filter(Boolean).join(', ');
-      title.textContent = state.q ? `“${state.q}”${where ? ` in ${where}` : ''}` : stage && task ? `${stage.short}, ${task.name.toLowerCase()}` : stage ? stage.name : task ? task.name : 'Most installed';
+      title.textContent = state.q ? `“${state.q}”${where ? ` in ${where}` : ''}` : stage && task ? `${stage.short}, ${task.name.toLowerCase()}` : stage ? stage.short : task ? task.name : 'Most installed';
       count.textContent = state.q || task || stage ? plural(hits.length, 'match', 'matches') : `${d.available.length} skills listed`;
       list.innerHTML = hits.length ? hits.slice(0, 4).map(({ s }) => entryHTML(s, ts, d)).join('')
-        : `<div class="sheet-empty"><span class="hand">Nothing on this page yet</span>Try fewer words, or turn to another stage.</div>`;
+        : `<div class="sheet-empty"><span class="hand">No skills found</span>${stage || task ? 'Clear the search filters or try fewer words.' : 'Try fewer words, or search for a tool like Playwright.'}</div>`;
       more.innerHTML = `${hits.length > 4 ? `Open all ${hits.length} in the directory` : 'Open the directory'}${icon('chevron')}`;
       more.href = dirHref();
       list.classList.toggle('swipe', animate && !reduced());
@@ -371,8 +385,9 @@ if (heroForm) {
     render({ animate: e.detail > 0 });
   });
   for (const t of tabs) t.addEventListener('click', e => { state.stage = state.stage === t.dataset.bookStage ? '' : t.dataset.bookStage; render({ animate: e.detail > 0 }); });
-  scope.addEventListener('click', () => { state.stage = ''; render(); input.focus(); });
-  input.addEventListener('keydown', e => { if (e.key === 'Backspace' && !input.value && state.stage) { state.stage = ''; render(); } });
+  const clearScope = () => { state.stage = ''; state.task = ''; render(); input.focus(); };
+  scope.addEventListener('click', clearScope);
+  input.addEventListener('keydown', e => { if (e.key === 'Backspace' && !input.value && (state.stage || state.task)) clearScope(); });
   heroForm.addEventListener('submit', e => { e.preventDefault(); location.href = dirHref(); });
   // The strip follows whichever entry the pointer or focus is on.
   list.addEventListener('pointerover', e => { const en = e.target.closest('.entry'); if (en) pick(en.dataset.id); });
@@ -380,31 +395,6 @@ if (heroForm) {
   pick();
   addEventListener('resize', () => pick($('.entry.is-picked', list)?.dataset.id), { passive: true });
   if (state.q || state.task || state.stage) render();
-}
-
-// ------------------------------------------------------------------ home: stage index
-const stageIndex = $('[data-stage-index]');
-if (stageIndex) {
-  const list = $('[data-stage-list]'), blurb = $('[data-stage-blurb]'), more = $('[data-stage-more]');
-  stageIndex.addEventListener('click', async e => {
-    const a = e.target.closest('[data-stage]');
-    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
-    e.preventDefault();
-    if (a.getAttribute('aria-current') === 'true') return;
-    for (const t of $$('[data-stage]', stageIndex)) t.setAttribute('aria-current', String(t === a));
-    a.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduced() ? 'auto' : 'smooth' });
-    const d = await catalog().catch(() => null);
-    if (!d) { location.assign(a.href); return; }
-    const slug = a.dataset.stage, st = d.stageBy[slug];
-    const hits = search(d, { stage: slug }).sort(byInstalls);
-    const paint = () => {
-      list.innerHTML = hits.slice(0, 8).map(({ s }) => entryHTML(s, [], d)).join('');
-      blurb.textContent = st ? st.blurb : 'Every stage, ranked by recorded installs.';
-      more.innerHTML = `See all ${hits.length} ${st ? `in ${st.short}` : 'in the directory'}${icon('chevron')}`;
-      more.setAttribute('href', a.getAttribute('href'));
-    };
-    if (e.detail > 0 && !reduced()) { list.classList.add('is-swapping'); setTimeout(() => { paint(); list.classList.remove('is-swapping'); }, 180); } else paint();
-  });
 }
 
 // ------------------------------------------------------------------ marquee
@@ -480,29 +470,26 @@ if (kitPage) {
     const before = getDone(slug); setDone(slug, new Set()); sync();
     toast('Checklist cleared', { action: { label: 'Undo', fn: () => { setDone(slug, before); sync(); } } });
   });
-  $('[data-copy-checklist]')?.addEventListener('click', async () => {
+  $('[data-copy-checklist]')?.addEventListener('click', async event => {
+    const button = event.currentTarget;
     const lines = $('#kit-checklist-copy', kitPage).textContent.split('\n');
     for (const [index, box] of boxes.entries()) {
       if (box.checked) lines[index + 2] = lines[index + 2].replace('- [ ]', '- [x]');
     }
-    lines.push('', location.href);
-    toast(await copyText(lines.join('\n')) ? 'Checklist copied with your ticks' : 'Copy failed');
+    if (await copyText(lines.join('\n'))) showCopySuccess(button, 'Progress copied');
+    else toast('Could not copy progress');
   });
   // Contents follows the step in view.
   const links = $$('[data-contents-step]');
   const io = new IntersectionObserver(es => { for (const en of es) if (en.isIntersecting) for (const l of links) l.classList.toggle('is-current', l.dataset.contentsStep === en.target.id.replace(/^step-/, '')); }, { rootMargin: '-35% 0px -55% 0px' });
   for (const st of $$('.step', kitPage)) io.observe(st);
 }
-document.addEventListener('click', async e => {
-  const b = e.target.closest('[data-share]'); if (!b) return;
-  const data = { title: `${b.dataset.shareTitle}, Fieldbook`, url: location.href };
-  if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share(data); } catch {} return; }
-  toast(await copyText(location.href) ? 'Link copied' : 'Copy failed');
-});
 
 // ------------------------------------------------------------------ directory
 const form = $('[data-facet-form]');
 if (form) {
+  const searchForm = $('[data-dir-search]');
+  const searchInput = searchForm.elements.q;
   const results = $('[data-results]');
   const count = $('[data-results-count]');
   const sort = $('[data-sort]');
@@ -518,8 +505,8 @@ if (form) {
   let shown = 30;
 
   const checked = name => $$(`[name="${name}"]:checked`, form).map(input => input.value);
-  const read = () => Object.fromEntries([['q', form.elements.q.value.trim()], ...groups.map(name => [name, checked(name)])]);
-  form.elements.q.value = params.get('q') || '';
+  const read = () => Object.fromEntries([['q', searchInput.value.trim()], ...groups.map(name => [name, checked(name)])]);
+  searchInput.value = params.get('q') || '';
   for (const group of groups) {
     const values = [...params.getAll(group), ...(group === 'limit' ? params.getAll('only') : [])].flatMap(value => value.split(','));
     for (const input of $$('input[name="' + group + '"]', form)) input.checked = values.includes(input.value);
@@ -548,13 +535,19 @@ if (form) {
     results.innerHTML = hits.slice(0, shown).map(({ s }) => entryHTML(s, terms(state.q), data)).join('');
     empty.hidden = hits.length !== 0;
     more.hidden = hits.length <= shown;
-    more.textContent = `Show ${Math.min(30, Math.max(0, hits.length - shown))} more`;
+    if (!more.hidden) more.textContent = `Show ${Math.min(30, hits.length - shown)} more`;
     count.textContent = plural(hits.length, 'skill');
 
     for (const stage of data.stages) {
       const n = search(data, { ...state, stage: stage.slug }).length;
       const el = $(`[data-count-stage="${stage.slug}"]`, form);
-      if (el) el.textContent = n;
+      if (el) {
+        el.textContent = n;
+        const option = el.closest('label');
+        const input = $('input', option);
+        input.disabled = n === 0 && !input.checked;
+        option.classList.toggle('is-empty', input.disabled);
+      }
     }
     const selected = $$('input[type="checkbox"]:checked', form);
     chips.innerHTML = selected.map(input => {
@@ -575,12 +568,13 @@ if (form) {
 
   const filter = () => { shown = 30; render(); };
   form.addEventListener('input', filter);
-  form.elements.q.addEventListener('keydown', event => {
-    if (event.key !== 'Escape' || !form.elements.q.value) return;
-    form.elements.q.value = '';
+  searchInput.addEventListener('input', filter);
+  searchInput.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !searchInput.value) return;
+    searchInput.value = '';
     filter();
   });
-  form.addEventListener('submit', event => event.preventDefault());
+  searchForm.addEventListener('submit', event => event.preventDefault());
   sort.addEventListener('change', () => { requestedSort = sort.value; filter(); });
   more.addEventListener('click', () => { shown += 30; render(); });
   document.addEventListener('click', event => {
@@ -593,6 +587,7 @@ if (form) {
     }
     if (event.target.closest('[data-clear]')) {
       form.reset();
+      searchForm.reset();
       requestedSort = null;
       filter();
     }

@@ -1,0 +1,15 @@
+{
+  "addyosmani/agent-skills": ["skills"],
+  "anthropics/skills": ["skills"],
+  "cloudflare/skills": ["skills"],
+  "docker/skills": ["skills"],
+  "emilkowalski/skills": ["skills"],
+  "expo/skills": ["plugins/expo/skills"],
+  "getsentry/skills": ["skills"],
+  "gamedev-skills/awesome-gamedev-agent-skills": ["skills/godot", "skills/phaser"],
+  "grafana/skills": ["skills/grafana-cloud"],
+  "greensock/gsap-skills": ["skills"],
+  "openai/skills": ["skills/.curated"],
+  "remotion-dev/agent-plugin": ["skills"],
+  "supabase/agent-skills": ["skills"]
+}

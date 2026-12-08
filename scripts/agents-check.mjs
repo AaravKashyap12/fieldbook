@@ -73,9 +73,9 @@ assert.match(block('agent-codex'), /^\[mcp_servers\.fieldbook\]\ncommand = "node
 for (const t of TOOLS) assert.ok(new RegExp(`<code(?: [^>]*)?>${t.name}</code>`).test(agents), `${t.name}: documented`);
 for (const v of SUPPORTED_VERSIONS) assert.ok(agents.includes(v), `${v}: documented`);
 
-// The initial notebook and stage list use the same catalog as client updates.
+// The initial notebook uses the same catalog as client updates.
 const home = await read('index.html');
-assert.ok(home.indexOf('data-book-tabs') < home.indexOf('id="browse-title"'), 'Notebook stays in the cover');
+assert.ok(home.includes('data-book-tabs') && !home.includes('data-stage-index'), 'The notebook is the homepage stage browser');
 assert.ok(home.includes('id="agents-band-title"'), 'Visible For agents entry');
 assert.ok(home.includes('<link rel="alternate" type="application/json"') && home.includes('href="/llms.txt"'), 'Alternate discovery metadata');
 
@@ -93,22 +93,19 @@ for (const entry of index.skills) {
 
 const ranked = [...available].sort((a, b) => (b.stats.installs ?? -1) - (a.stats.installs ?? -1) || a.name.localeCompare(b.name));
 const rows = html => [...html.matchAll(/<article class="entry" data-id="([^"]+)">([\s\S]*?)<\/article>/g)];
-for (const [pattern, limit] of [[/data-sheet-list[^>]*>([\s\S]*?)<\/div>\s*<div class="install-strip"/, 4], [/data-stage-list>([\s\S]*?)<\/div>\s*<div class="stage-foot"/, 8]]) {
-  const initial = rows(home.match(pattern)[1]);
-  assert.deepEqual(initial.map(([, id]) => id), ranked.slice(0, limit).map(e => e.id), 'Initial rows follow install order');
-  for (const [, id, body] of initial) {
-    const skill = skillsById.get(id);
-    assert.ok(!skill.paused, `${id}: available only`);
-    assert.equal(decode(body.match(/data-copy-text="([^"]+)"/)[1]), skill.install, `${id}: exact install command`);
-  }
+const initial = rows(home.match(/data-sheet-list[^>]*>([\s\S]*?)<\/div>\s*<div class="install-strip"/)[1]);
+assert.deepEqual(initial.map(([, id]) => id), ranked.slice(0, 4).map(e => e.id), 'Initial rows follow install order');
+for (const [, id, body] of initial) {
+  const skill = skillsById.get(id);
+  assert.ok(!skill.paused, `${id}: available only`);
+  assert.equal(decode(body.match(/data-copy-text="([^"]+)"/)[1]), skill.install, `${id}: exact install command`);
 }
-const stageNav = home.match(/<nav class="stage-index"[\s\S]*?<\/nav>/)[0];
 const desktopStages = home.match(/<ul class="mp-stages"[\s\S]*?<\/ul>/)[0];
 const mobileStages = home.match(/<ul class="drawer-stages"[\s\S]*?<\/ul>/)[0];
 for (const stage of catalog.stages) {
   const count = available.filter(e => e.category === stage.slug).length;
   assert.equal(stage.count, count);
-  for (const links of [stageNav, desktopStages, mobileStages]) {
+  for (const links of [desktopStages, mobileStages]) {
     assert.ok(links.includes(`href="/c/${stage.slug}/"`), `${stage.slug}: navigation links straight to the stage page`);
     assert.ok(!links.includes(`href="/skills/?stage=${stage.slug}"`), `${stage.slug}: navigation avoids the filtered duplicate`);
   }

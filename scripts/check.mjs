@@ -99,5 +99,6 @@ for (const e of entries) {
   assert.ok(prompt?.startsWith(`Install the ${e.skill} skill`), e.id + ': prompt asks the agent to install the skill');
   assert.ok(prompt.includes(`\n${exported.install}\n`), e.id + ': prompt uses the catalog install command with its source pin');
   assert.ok(html.includes('data-copy="install-prompt"'), e.id + ': prompt can be copied');
+  assert.ok(html.includes('id="tab-prompt" aria-selected="true"'), e.id + ': the agent install prompt is the default');
 }
 console.log('Passed: hosting headers, redirects, CSP, paused-entry exports and copyable install prompts.');

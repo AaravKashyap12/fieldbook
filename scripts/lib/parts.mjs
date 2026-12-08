@@ -36,7 +36,7 @@ export function reviewEvidence(e, { compact = false } = {}) {
     : 'No runtime-test evidence recorded here.';
   const revision = e.revision ? `<a class="inline-link" href="${esc(e.sourceUrl)}" target="_blank" rel="noopener noreferrer" title="${e.revision}">${e.revision.slice(0, 12)}<span class="sr-only"> (opens in a new tab)</span></a>. ${e.paused ? 'Installation is paused for this revision.' : e.retained ? 'Last successful scan; newer upstream changes are unverified.' : 'The install command targets this commit.'} Only SKILL.md was scanned.` : 'No repository commit recorded. Install command is unpinned.';
   const content = `<ul class="evidence-list"><li><strong>Automated scan:</strong> ${scan}</li><li><strong>Source revision:</strong> ${revision}</li><li><strong>Human reading:</strong> ${esc(reading)}</li><li><strong>Runtime evidence:</strong> ${runtime}</li></ul><p class="install-help">A review is not a security audit or a guarantee.</p>`;
-  return compact ? `<details class="review-evidence fold"><summary>${icon('check', 'fold-mark')}<span class="fold-label">${status}<span class="fold-more">evidence and limits</span></span></summary>${content}</details>`
+  return compact ? `<details class="review-evidence fold"><summary><span class="fold-label">${status}<span class="fold-more">evidence and limits</span></span></summary>${content}</details>`
     : `<div class="review-evidence"><p class="evidence-status">${status}</p>${content}</div>`;
 }
 
@@ -77,5 +77,5 @@ export const reviewedBadge = e => e.paused ? '<span class="reviewed">Review paus
   : e.retained ? `<span class="reviewed">Last good review ${humanDate(e.review.checkedAt)} · update unavailable</span>`
   : e.readAt
   ? `<span class="reviewed is-read">${icon('check')}Read in full ${humanDate(e.readAt)}</span>`
-  : `<span class="reviewed">${icon('check')}Reviewed ${humanDate(e.review?.checkedAt || e.addedAt)}</span>`;
+  : `<span class="reviewed">SKILL.md scanned ${humanDate(e.review?.checkedAt || e.addedAt)}</span>`;
 export const countLine = (n, word) => plural(n, word);

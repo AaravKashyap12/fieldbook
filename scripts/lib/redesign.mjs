@@ -35,7 +35,6 @@ const shapes = {
   linkedin: '<path d="M8 11v5"/><path d="M8 8v.01"/><path d="M12 16v-5"/><path d="M16 16v-3a2 2 0 1 0-4 0"/><path d="M3 7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7"/>',
   menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
   close: '<path d="M18 6 6 18M6 6l12 12"/>',
-  share: '<path d="M8 9H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1"/><path d="M12 14V3"/><path d="m9 6 3-3 3 3"/>',
   link: '<path d="m9 15 6-6"/><path d="m11 6 .463-.536a5 5 0 0 1 7.071 7.072l-.534.464"/><path d="m13 18-.397.534a5.068 5.068 0 0 1-7.127 0 4.972 4.972 0 0 1 0-7.071l.524-.463"/>',
   out: '<path d="M17 7 7 17"/><path d="M8 7h9v9"/>',
   enter: '<path d="M18 6v6a3 3 0 0 1-3 3H5l4-4m0 8-4-4"/>',
@@ -216,8 +215,8 @@ export function buildDesign({ data, entries, categories, taxonomy, kitDefinition
   // ---------------------------------------------------------------- home
   const topInstalled = (list, n) => [...list].sort((a, b) => (b.installs ?? -1) - (a.installs ?? -1) || a.name.localeCompare(b.name)).slice(0, n);
   const frontInstall = topInstalled(available, 1)[0]?.install || '';
-  const heroTasks = ['ui-design', 'motion-design', 'game-development', 'fix-bug', 'write-tests'].map(slug => tasks.find(t => t.slug === slug));
-  const taskIcon = { 'ui-design': 'compass', 'motion-design': 'gauge', 'game-development': 'terminal', 'fix-bug': 'bug', 'write-tests': 'flask' };
+  const heroTasks = ['ui-design', 'motion-design', 'game-development'].map(slug => tasks.find(t => t.slug === slug));
+  const taskIcon = { 'ui-design': 'compass', 'motion-design': 'gauge', 'game-development': 'terminal' };
   const featuredKit = kits.find(k => k.slug === 'launch-week') || kits.find(k => k.steps.length);
   const checklistKits = kits.filter(k => k.steps.length);
 
@@ -232,20 +231,24 @@ export function buildDesign({ data, entries, categories, taxonomy, kitDefinition
       <label class="sr-only" for="hero-q">Search skills</label>
       ${icon('search', 'search-icon')}
       <input id="hero-q" name="q" type="search" placeholder="Search skills" autocomplete="off" spellcheck="false" enterkeyhint="search">
-      <button class="scope" type="button" data-scope hidden><span data-scope-label></span>${icon('close')}<span class="sr-only">Remove stage filter</span></button>
+      <button class="scope" type="button" data-scope aria-label="Clear search filters" hidden><span data-scope-label></span>${icon('close')}</button>
       <kbd class="search-kbd" aria-hidden="true">/</kbd>
       <button class="btn btn-primary" type="submit">Search</button>
     </form>
     <div class="chips" role="group" aria-label="Start with a task" data-enter>
       ${heroTasks.map(t => `<a class="chip" href="/skills/?task=${t.slug}" aria-pressed="false" data-task="${t.slug}">${icon(taskIcon[t.slug])}<span>${esc(t.name)}</span><span class="chip-n">${t.count}</span></a>`).join('')}
-      <a class="chip chip-link" href="/skills/">All tasks${icon('chevron')}</a>
+    </div>
+    <div class="head-actions hero-actions" data-enter>
+      <a class="btn btn-primary" href="/kits/launch-week/">Prelaunch checklist${icon('chevron')}</a>
+      <a class="btn btn-quiet" href="/skills/">Browse skills</a>
     </div>
     <p class="hero-note" data-enter><span class="live-dot" aria-hidden="true"></span>Install counts from skills.sh, updated ${index.statsFetchedAt ? fmtDate(index.statsFetchedAt) : 'when a snapshot is available'}<a href="/review/">How review works${icon('chevron')}</a></p>
   </div>
+  <div class="hero-preview">
   <div class="book" data-enter>
     <div class="book-cover" aria-hidden="true"><span class="band"></span></div>
     <div class="book-tabs" role="group" aria-label="Turn to a stage" data-book-tabs>
-      ${stages.map((c, i) => `<button class="book-tab" type="button" style="--i:${i}" ${dot(c.slug)} data-book-stage="${c.slug}" aria-pressed="false" aria-label="${esc(c.name)}" data-tip="${esc(c.short)}" data-tip-side="right">${icon(stageIcon[c.slug])}</button>`).join('')}
+      ${stages.map((c, i) => `<button class="book-tab" type="button" style="--i:${i}" ${dot(c.slug)} data-book-stage="${c.slug}" aria-pressed="false" aria-label="${esc(c.short)}" data-tip="${esc(c.short)}" data-tip-side="right">${icon(stageIcon[c.slug])}</button>`).join('')}
     </div>
     <section class="sheet" aria-labelledby="sheet-title" data-sheet>
       <svg class="stamp-mark" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="stamp-arc" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="60" cy="60" r="33" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="1.5 3"/><text font-size="9" font-weight="560" fill="currentColor"><textPath href="#stamp-arc" textLength="280" lengthAdjust="spacing">read before listing  fieldbook.tech  coding agents  </textPath></text><text class="st-word" x="60" y="60" text-anchor="middle" font-size="21" fill="currentColor">Reviewed</text><path d="m50 68 7 6 13-13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -264,26 +267,7 @@ export function buildDesign({ data, entries, categories, taxonomy, kitDefinition
       <a class="sheet-more" href="/skills/" data-sheet-more>Open the directory${icon('chevron')}</a>
     </section>
   </div>
-</section>
-
-<section class="catalog wrap" aria-labelledby="browse-title">
-  <div class="section-head">
-    <h2 id="browse-title" class="h2">Browse by stage of the work</h2>
-    <p class="section-sub">The most installed skills in each stage. Paused listings stay out of this list.</p>
-  </div>
-  <div class="catalog-grid">
-    <nav class="stage-index" aria-label="Stages" data-stage-index>
-      <a href="/skills/" class="stage-tab" aria-current="true" data-stage="">${icon('book')}<span>All stages</span><span class="n">${available.length}</span></a>
-      ${stages.map(c => `<a href="/c/${c.slug}/" class="stage-tab" data-stage="${c.slug}" ${dot(c.slug)}>${icon(stageIcon[c.slug])}<span>${esc(c.short)}</span><span class="n">${c.count}</span></a>`).join('')}
-    </nav>
-    <div class="stage-panel">
-      <p class="stage-blurb" data-stage-blurb>Every stage, ranked by recorded installs.</p>
-      <div class="entries two" data-stage-list>${topInstalled(available, 8).map(s => entry(s)).join('')}</div>
-      <div class="stage-foot">
-        <a class="link-strong" href="/skills/" data-stage-more>See all ${available.length} in the directory${icon('chevron')}</a>
-        ${listNote(entries.filter(e => !e.paused))}
-      </div>
-    </div>
+  ${listNote(entries.filter(e => !e.paused))}
   </div>
 </section>
 
@@ -383,50 +367,53 @@ ${clients.map(([id, , file], i) => `<div class="setup-panel" role="tabpanel" id=
 <section class="wrap page-head dir-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>${icon('chevron')}<span aria-current="page">Skills</span></nav>
   <h1 class="display-2">Skills directory</h1>
-  <p class="lede">Filter by stage, task and what a skill may touch. Your filters live in the address bar, so you can share them.</p>
+  <p class="lede">Find a skill by task, stack or the access it needs.</p>
 </section>
 <section class="wrap dir" data-directory>
   <aside class="facets" aria-label="Filters" data-facets>
     <form data-facet-form>
-      <label class="sr-only" for="dir-q">Search skills</label>
-      <div class="search search-sm">${icon('search', 'search-icon')}<input id="dir-q" name="q" type="search" placeholder="Search skills…" autocomplete="off" spellcheck="false"></div>
-      <fieldset><legend>Stage</legend>
-        ${stages.map(c => `<label class="opt"><input type="checkbox" name="stage" value="${c.slug}" data-label="${esc(c.short)}"><span>${esc(c.short)}</span><span class="n" data-count-stage="${c.slug}">${c.count}</span></label>`).join('')}
-      </fieldset>
       <fieldset><legend>Task</legend>
         <div class="task-pills">${tasks.filter(t => t.count).map(t => option('task', t.slug, t.name, 'pill')).join('')}</div>
+      </fieldset>
+      <fieldset><legend>Only skills that</legend>
+        ${[['guidance', 'Give guidance only'], ['no-commands', 'Run no commands'], ['no-edits', 'Make no code edits'], ['no-network', 'Use no network'], ['no-mcp', 'Need no MCP server']].map(([v,l]) => option('limit', v, l)).join('')}
+      </fieldset>
+      <fieldset><legend>Stage</legend>
+        ${stages.map(c => `<label class="opt"><input type="checkbox" name="stage" value="${c.slug}" data-label="${esc(c.short)}"><span>${esc(c.short)}</span><span class="n" data-count-stage="${c.slug}">${c.count}</span></label>`).join('')}
       </fieldset>
       <details class="fold stack-options"><summary>Stack</summary>
         ${option('stack', 'any', 'General skills only')}
         ${taxonomy.stacks.filter(t => available.some(s => s.stack.includes(t.slug))).map(t => option('stack', t.slug, t.name)).join('')}
       </details>
-      <fieldset><legend>Only skills that</legend>
-        ${[['guidance', 'Give guidance only'], ['no-commands', 'Run no commands'], ['no-edits', 'Make no code edits'], ['no-network', 'Use no network'], ['no-mcp', 'Need no MCP server']].map(([v,l]) => option('limit', v, l)).join('')}
-      </fieldset>
       <fieldset><legend>Source</legend>
         ${[['original', 'Fieldbook originals'], ['official', 'Official maintainers'], ['community', 'Community'], ['read', 'Read in full']].map(([v,l]) => option('source', v, l)).join('')}
       </fieldset>
     </form>
   </aside>
   <div class="results">
+    <form class="search search-sm dir-search" role="search" action="/skills/" data-dir-search>
+      <label class="sr-only" for="dir-q">Search skills</label>
+      ${icon('search', 'search-icon')}<input id="dir-q" name="q" type="search" placeholder="Search skills" autocomplete="off" spellcheck="false" enterkeyhint="search">
+    </form>
     <div class="results-bar">
-      <p class="results-count" aria-live="polite" data-results-count>${available.length} skills</p>
       <div class="results-tools">
         <button class="btn btn-quiet filters-btn" type="button" data-drawer-open="filters">${icon('filter')}Filters<span class="badge" data-filter-badge hidden></span></button>
-        <label class="sort"><span>Sort</span><select data-sort><option value="match">Best match</option><option value="installs" selected>Most installed</option><option value="today">Rising today</option><option value="week">Rising this week</option><option value="added">Newest</option><option value="name">A to Z</option></select></label>
+        <label class="sort"><span class="sr-only">Sort skills</span><select data-sort><option value="match">Best match</option><option value="installs" selected>Most installed</option><option value="today">Rising today</option><option value="week">Rising this week</option><option value="added">Newest</option><option value="name">A to Z</option></select></label>
       </div>
     </div>
     <div class="active-filters" data-active-filters></div>
+    <p class="results-count" aria-live="polite" data-results-count>${available.length} skills</p>
     ${listNote(entries.filter(e => !e.paused))}
     <div class="entries" data-results>${topInstalled(available, available.length).map(s => entry(s)).join('')}</div>
-    <div class="empty" data-empty hidden><h2>No skills match those filters</h2><p>Remove a filter, or try the job in different words.</p><button class="btn btn-quiet" type="button" data-clear>Clear all filters</button></div>
+    <div class="empty" data-empty hidden><h2>No skills found</h2><p>Try a tool name like Playwright, or start again with a task.</p><button class="btn btn-quiet" type="button" data-clear>Reset search and filters</button></div>
     <button class="btn btn-quiet more-btn" type="button" data-more hidden>Show more</button>
   </div>
 </section>
 <div class="drawer" data-drawer="filters" hidden>
   <div class="drawer-scrim" data-drawer-close></div>
-  <div class="drawer-panel tall" role="dialog" aria-modal="true" aria-label="Filters">
+  <div class="drawer-panel tall" role="dialog" aria-modal="true" aria-labelledby="filters-title">
     <div class="drawer-handle" aria-hidden="true"></div>
+    <h2 class="filter-title" id="filters-title" tabindex="-1" data-drawer-focus>Filters</h2>
     <div class="drawer-slot" data-facet-slot></div>
     <div class="drawer-row"><button class="btn btn-quiet" type="button" data-clear>Clear</button><button class="btn btn-primary" type="button" data-drawer-close data-show-results>Show results</button></div>
   </div>
@@ -449,7 +436,19 @@ ${clients.map(([id, , file], i) => `<div class="setup-panel" role="tabpanel" id=
     const members = k.members.map(id => byId.get(id));
     const allCmd = members.filter(s => s.install).map(s => s.install).join('\n');
     const steps = k.steps;
-    const checklist = [`# ${k.name}`, '', ...steps.map(st => `- [ ] ${st.title}. ${st.evidence}`)].join('\n');
+    const kitUrl = `${SITE.origin}/kits/${k.slug}/`;
+    const checklist = [
+      `# ${k.name}`, '', ...steps.map(st => `- [ ] ${st.title}. ${st.evidence}`),
+      '', '## Notes for the handoff', '', '- Project or preview link', '- What I found', '- What still needs a check', '', kitUrl
+    ].join('\n');
+    const launchBrief = k.slug === 'launch-week' && steps.length ? [
+      'Help me check this project before launch. Read the repository and start with the main user journey. Ask me for any test context you need before going further.',
+      'Ask before running commands, editing files, installing skills, or contacting external services. Use only local or staging targets I approve and use test data. Do not deploy, run migrations, or change production settings.',
+      'Use this checklist:',
+      ...steps.map((step, index) => `${index + 1}. ${step.title}. ${step.evidence}`),
+      'Mark each step Pass, Fail, Blocked, or Not applicable. Include evidence or explain what is missing. If part of a step does not apply, check the parts that do. End with the first thing I should check or fix. Keep secrets and private data out of the report.'
+    ].join('\n\n') : '';
+    const copyKitLink = `<button class="btn btn-quiet" type="button" data-copy-text="${kitUrl}" data-copied="Kit link copied">${icon('link')}Copy kit link</button>`;
     return `
 <section class="wrap page-head kit-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/kits/">Kits</a>${icon('chevron')}<span aria-current="page">${esc(k.name)}</span></nav>
@@ -457,14 +456,17 @@ ${clients.map(([id, , file], i) => `<div class="setup-panel" role="tabpanel" id=
     <div>
       <h1 class="display-2">${esc(k.name)}</h1>
       <p class="lede">${esc(k.blurb)}</p>
-      <p class="fine-print">${kitAvailability(k)}</p>
-      ${steps.length ? '<p class="section-sub">Work through each step in your project, then tick it off. Copy the checklist with your progress to share it or ask your agent for help.</p>' : ''}
+      ${steps.length ? '' : `<p class="fine-print">${kitAvailability(k)}</p>`}
+      ${launchBrief ? '<p class="section-sub">Paste the prompt into your agent or work through the steps yourself.</p>' : steps.length ? '<p class="section-sub">Tick each step after you check it. Ticks stay in this browser.</p>' : ''}
     </div>
     <div class="kit-actions">
-      ${steps.length ? `<button class="btn btn-primary" type="button" data-copy-checklist>${icon('copy')}Copy checklist</button>` : ''}
-      <button class="btn btn-quiet" type="button" data-share data-share-title="${esc(k.name)}">${icon('share')}Share</button>
+      ${launchBrief ? `<button class="btn btn-primary" type="button" data-copy="launch-brief-text" data-copied="Launch prompt copied">${icon('copy', 'i-copy')}${icon('check', 'i-done')}Copy prompt for your agent</button>` : steps.length ? `<a class="btn btn-quiet" href="#kit-handoff">Share progress${icon('chevron')}</a>` : copyKitLink}
     </div>
   </div>
+  ${launchBrief ? `<details class="fold prompt-preview" id="launch-brief">
+    <summary>Read the launch prompt</summary>
+    <div class="code"><pre id="launch-brief-text" tabindex="0"><code>${esc(launchBrief)}</code></pre></div>
+  </details>` : ''}
 </section>
 ${steps.length ? `<section class="wrap kit-read" data-kit-page="${k.slug}" data-kit-checklist="${k.slug}">
   <code id="kit-checklist-copy" class="sr-only">${esc(checklist)}</code>
@@ -477,37 +479,55 @@ ${steps.length ? `<section class="wrap kit-read" data-kit-page="${k.slug}" data-
     </div>
     <h2 class="contents-title">Contents</h2>
     <ol role="list">${steps.map((st, i) => `<li><a href="#step-${esc(st.id)}" data-contents-step="${esc(st.id)}"><span class="ct-n">${i + 1}</span><span class="ct-t">${esc(st.title)}</span><span class="ct-dots" aria-hidden="true"></span><span class="ct-state" aria-hidden="true"></span></a></li>`).join('')}
-      <li><a href="#kit-skills"><span class="ct-n"></span><span class="ct-t">Skills in this kit</span><span class="ct-dots" aria-hidden="true"></span><span class="ct-state">${members.length}</span></a></li></ol>
+      <li><a href="#kit-skills"><span class="ct-n"></span><span class="ct-t">Optional skills</span><span class="ct-dots" aria-hidden="true"></span><span class="ct-state">${members.length}</span></a></li></ol>
   </aside>
   <ol class="steps" role="list">
     ${steps.map((st, i) => { const s = st.skill ? byId.get(st.skill) : null; return `<li class="step" id="step-${esc(st.id)}">
-      <label class="step-check"><input type="checkbox" id="check-${esc(st.id)}" data-step="${esc(st.id)}" aria-labelledby="title-${esc(st.id)}" aria-describedby="ev-${esc(st.id)}"><span class="tick tick-lg" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m5 10.5 3.2 3.2L15 7"/></svg></span></label>
+      <h2 class="step-title"><label class="step-check" for="check-${esc(st.id)}">
+        <input type="checkbox" id="check-${esc(st.id)}" data-step="${esc(st.id)}" aria-labelledby="title-${esc(st.id)}" aria-describedby="ev-${esc(st.id)}">
+        <span class="tick tick-lg" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m5 10.5 3.2 3.2L15 7"/></svg></span>
+        <span><span class="step-n hand">Step ${i + 1}</span><span class="step-name" id="title-${esc(st.id)}">${esc(st.title)}</span></span>
+      </label></h2>
       <div class="step-body">
-        <p class="step-n hand">Step ${i + 1}</p>
-        <h2 class="step-title" id="title-${esc(st.id)}"><label for="check-${esc(st.id)}"><span>${esc(st.title)}</span></label></h2>
-        <p class="step-ev" id="ev-${esc(st.id)}"><span class="ev-label">Record</span>${esc(st.evidence)}</p>
-        ${s ? `<div class="step-skill">${glyph(s)}<div><a href="${esc(s.path)}" translate="no">${esc(s.name)}</a><span>${esc(s.summary)}</span></div>${s.paused ? '<span class="paused">Paused</span>' : ''}</div>` : '<p class="step-noskill">No skill needed. Do this one by hand.</p>'}
+        <p class="step-ev" id="ev-${esc(st.id)}"><span class="ev-label">Evidence</span>${esc(st.evidence)}</p>
+        ${s ? `<div class="step-skill">${glyph(s)}<div><a href="${esc(s.path)}" translate="no">${esc(s.name)}</a><span>${esc(s.summary)}</span></div>${s.paused ? '<span class="paused">Paused</span>' : ''}</div>` : ''}
       </div>
     </li>`; }).join('')}
   </ol>
 </section>` : ''}
-<section class="wrap kit-skills" id="kit-skills" aria-labelledby="ks-title">
+${steps.length ? `<section class="wrap kit-handoff" id="kit-handoff" aria-labelledby="kit-handoff-title">
+  <h2 class="h3" id="kit-handoff-title">Share your progress</h2>
+  <p class="section-sub">Copy your progress and add notes before sending it. Copy the kit link to share the checklist itself.</p>
+  <div class="head-actions">
+    <button class="btn btn-quiet" type="button" data-copy-checklist>${icon('copy', 'i-copy')}${icon('check', 'i-done')}Copy progress</button>
+    ${copyKitLink}
+  </div>
+</section>` : ''}
+${steps.length ? '<details class="wrap kit-skills fold" id="kit-skills"><summary>Optional skills and install commands</summary><div class="kit-skills-body">' : '<section class="wrap kit-skills" id="kit-skills" aria-labelledby="ks-title">'}
   <div class="section-head row">
-    <div><h2 id="ks-title" class="h2">Skills in this kit</h2><p class="section-sub">Install them one at a time; the CLI asks which agents to add each skill to.</p></div>
+    <div>${steps.length ? '' : '<h2 id="ks-title" class="h2">Skills in this kit</h2>'}<p class="section-sub">Choose the skills you need and read their source before installing.</p></div>
     ${allCmd ? `<button class="btn btn-quiet" type="button" data-copy-text="${esc(allCmd)}" data-copied="Install commands copied">${icon('copy', 'i-copy')}${icon('check', 'i-done')}Copy all commands</button>` : ''}
   </div>
   ${allCmd ? listNote(k.entries.filter(e => !e.paused)) : '<p class="fine-print">All skills in this kit are paused. Install commands are unavailable.</p>'}
   <div class="entries two">${members.map(s => entry(s)).join('')}</div>
-</section>`;
+${steps.length ? '</div></details>' : '</section>'}`;
   }
 
   // ---------------------------------------------------------------- agents
+  const lookupPrompt = `Read ${SITE.origin}/llms.txt and follow the links for my task. If I haven't told you my task or stack, ask first. Recommend one available skill and link to its Fieldbook page. Explain why it fits, what it can access, and which review evidence is available. Ask me before installing anything.`;
   const agentsBody = `
 <section class="wrap page-head agents-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>${icon('chevron')}<span aria-current="page">Agents</span></nav>
   <h1 class="display-2">Fieldbook for coding agents</h1>
-  <p class="lede">Let your agent search the catalog, read review notes and fetch install commands. Run the read-only MCP server yourself, or point the agent at the plain files.</p>
-  <div class="head-actions"><a class="btn btn-primary" href="#setup">Set up MCP${icon('chevron')}</a><a class="btn btn-quiet" href="#files">Browse catalog files</a></div>
+  <p class="lede">Ask your agent to find a skill for your project. If it can open links, paste the lookup prompt to get started.</p>
+  <div class="head-actions">
+    <button class="btn btn-primary" type="button" data-copy="agent-lookup-prompt" data-copied="Lookup prompt copied">${icon('copy', 'i-copy')}${icon('check', 'i-done')}Copy lookup prompt</button>
+    <a class="btn btn-quiet" href="#setup">Set up MCP${icon('chevron')}</a>
+  </div>
+  <details class="fold prompt-preview">
+    <summary>Read the lookup prompt</summary>
+    <div class="code"><pre id="agent-lookup-prompt" tabindex="0"><code>${esc(lookupPrompt)}</code></pre></div>
+  </details>
 </section>
 <section class="wrap doc" data-doc>
   <aside class="contents" aria-label="On this page">

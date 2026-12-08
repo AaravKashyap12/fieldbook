@@ -129,6 +129,107 @@
     ]
   },
   {
+    "slug": "design-handoff-checklist",
+    "name": "Design handoff checklist",
+    "blurb": "Compare a component in the browser with the design before handing it off.",
+    "ids": [
+      "OneWave-AI/claude-skills/design-tokens-sync",
+      "addyosmani/agent-skills/frontend-ui-engineering",
+      "microsoft/playwright-cli/playwright-cli"
+    ],
+    "checklist": [
+      {
+        "id": "target",
+        "title": "Choose one component and its source design",
+        "evidence": "Record the design revision, component name and states people can reach."
+      },
+      {
+        "id": "tokens",
+        "title": "Compare design tokens with the implementation",
+        "evidence": "Name the canonical token file or export. Save the drift report and note the differences the designer approved.",
+        "skill": "OneWave-AI/claude-skills/design-tokens-sync"
+      },
+      {
+        "id": "states",
+        "title": "Check normal, loading, empty and error states",
+        "evidence": "Capture the relevant states at a narrow and a wide viewport. Check hover, focus and disabled states where they apply.",
+        "skill": "addyosmani/agent-skills/frontend-ui-engineering"
+      },
+      {
+        "id": "interaction",
+        "title": "Finish the flow with a keyboard",
+        "evidence": "Record the focus order, the visible feedback and any mismatches that still need an owner.",
+        "skill": "microsoft/playwright-cli/playwright-cli"
+      }
+    ]
+  },
+  {
+    "slug": "godot-release-checklist",
+    "name": "Godot release checklist",
+    "blurb": "Test an exported Godot build on the device or browser players will use.",
+    "ids": [
+      "gamedev-skills/awesome-gamedev-agent-skills/godot-export",
+      "gamedev-skills/awesome-gamedev-agent-skills/godot-gdscript-headless-testing"
+    ],
+    "checklist": [
+      {
+        "id": "target",
+        "title": "Choose the target build",
+        "evidence": "Record the commit, engine version, export preset and target device."
+      },
+      {
+        "id": "godot-tests",
+        "title": "Run the headless tests",
+        "evidence": "Record the test command, counts and failures before exporting the player.",
+        "skill": "gamedev-skills/awesome-gamedev-agent-skills/godot-gdscript-headless-testing"
+      },
+      {
+        "id": "godot-build",
+        "title": "Export the player",
+        "evidence": "Save the export result, artifact name and checksum. Launch that artifact on the target.",
+        "skill": "gamedev-skills/awesome-gamedev-agent-skills/godot-export"
+      },
+      {
+        "id": "play",
+        "title": "Play the build from a clean start",
+        "evidence": "Try the opening, one failure and retry, and save and reload if supported. Note the device, controls and any bug that blocks release."
+      }
+    ]
+  },
+  {
+    "slug": "protobuf-rollout-checklist",
+    "name": "Protobuf rollout checklist",
+    "blurb": "Test old and new gRPC clients together before rolling out a schema change.",
+    "ids": [
+      "github/awesome-copilot/protobuf-grpc-api-review",
+      "docker/skills/docker-compose-patterns"
+    ],
+    "checklist": [
+      {
+        "id": "map",
+        "title": "List the clients and stored messages",
+        "evidence": "Record the existing and new schema revisions, the producers, the consumers and any stored payloads."
+      },
+      {
+        "id": "schema",
+        "title": "Review the schema change",
+        "evidence": "Record reserved fields, generated-client differences and any JSON or service contract changes.",
+        "skill": "github/awesome-copilot/protobuf-grpc-api-review"
+      },
+      {
+        "id": "mix",
+        "title": "Run old and new versions together",
+        "evidence": "Save results for old writer and new reader, new writer and old reader, and rollback. Use a local stack and test data.",
+        "skill": "docker/skills/docker-compose-patterns"
+      },
+      {
+        "id": "rollout",
+        "title": "Agree the release order and rollback trigger",
+        "evidence": "Write down when writers can start using the new shape and what must stay compatible until rollback is off the table."
+      }
+    ]
+  },
+  {
     "slug": "performance-pass",
     "name": "Performance checklist",
     "blurb": "Measure a slow route, find the bottleneck and verify the improvement.",
@@ -247,7 +348,8 @@
     "ids": [
       "google-labs-code/stitch-skills/remotion",
       "openmontageinc/openmontage/svg-character-animation",
-      "emilkowalski/skills/choreograph"
+      "emilkowalski/skills/choreograph",
+      "remotion-dev/agent-plugin/remotion-render"
     ],
     "checklist": [
       {
@@ -276,7 +378,8 @@
       {
         "id": "playback",
         "title": "Review the final clip with sound off",
-        "evidence": "Watch the complete export without pausing. Confirm it makes sense when muted and record the final aspect ratio and file path."
+        "evidence": "Watch the complete export without pausing. Confirm it makes sense when muted and record the final aspect ratio and file path.",
+        "skill": "remotion-dev/agent-plugin/remotion-render"
       }
     ]
   },

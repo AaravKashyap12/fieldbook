@@ -164,8 +164,8 @@
       "edits",
       "commands"
     ],
-    "summary": "A red-green loop with firm rules on what makes a test worth keeping.",
-    "note": "Agrees the seams under test with you before writing any test, which keeps effort on the paths that matter.",
+    "summary": "Write a failing test for one behavior, make it pass, then clean up the code.",
+    "note": "Agrees with you on which behavior to test before writing a test. It focuses on behavior callers rely on.",
     "addedAt": "2026-09-27",
     "tasks": [
       "write-tests",
@@ -979,7 +979,7 @@
       "commands",
       "browser"
     ],
-    "summary": "Structures Playwright end-to-end suites with page objects, CI artifacts, and flake controls.",
+    "summary": "Organize Playwright suites with page objects and CI artifacts, and diagnose flaky browser tests.",
     "note": "Builds Playwright page objects, specs, configuration, and CI reporting, then diagnoses flakiness with repeated runs and condition-based waits. It expects a Node project and can cover Chromium, Firefox, WebKit, mobile profiles, wallet mocks, and guarded financial flows.",
     "addedAt": "2026-09-27",
     "tasks": [
@@ -3166,7 +3166,7 @@
       "frontend"
     ],
     "stack": [],
-    "summary": "Walk through browser flows, capture a trace, and turn a reproduction into a Playwright test.",
+    "summary": "Walk through browser flows and capture traces. Reproduce a flaky test or turn a browser bug into a Playwright test.",
     "note": "Uses Playwright CLI and its browser. The instructions cover screenshots, saved sessions and test generation. Use local or staging pages and synthetic accounts. Review traces and session files before sharing.",
     "addedAt": "2026-12-05"
   },
@@ -4026,5 +4026,150 @@
     "summary": "Walk a real browser flow, inspect the page and capture what happened.",
     "note": "Needs the Agent Browser CLI. Use it for browser QA and reproduction steps, including screenshots and accessible snapshots.",
     "addedAt": "2026-12-05"
+  },
+  {
+    "id": "OneWave-AI/claude-skills/design-tokens-sync",
+    "path": "design-tokens-sync/SKILL.md",
+    "name": "Design Token Sync",
+    "category": "review",
+    "license": "MIT",
+    "access": [
+      "edits",
+      "commands"
+    ],
+    "tasks": [
+      "ui-design",
+      "review-code"
+    ],
+    "stack": [],
+    "summary": "Find where CSS and component themes have drifted from the project’s design tokens.",
+    "note": "Start with a local token file or an exported Figma variables file. It writes a drift report and asks before changing themes or adding CI checks.",
+    "addedAt": "2026-12-08"
+  },
+  {
+    "id": "remotion-dev/agent-plugin/remotion-render",
+    "path": "skills/remotion-render/SKILL.md",
+    "name": "Render with Remotion",
+    "category": "ship",
+    "license": "MIT",
+    "access": [
+      "commands",
+      "edits",
+      "network"
+    ],
+    "tasks": [
+      "motion-design",
+      "ship-release"
+    ],
+    "stack": [
+      "remotion"
+    ],
+    "summary": "Export a Remotion composition as a video, still or editable timeline.",
+    "note": "Needs a Remotion project and CLI. Rendering can download a bundled browser. Production rendering has separate licensing and telemetry terms.",
+    "addedAt": "2026-12-08"
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/godot-export",
+    "path": "skills/godot/godot-export/SKILL.md",
+    "name": "Export a Godot Game",
+    "category": "ship",
+    "license": "Apache-2.0",
+    "access": [
+      "commands",
+      "edits"
+    ],
+    "tasks": [
+      "game-development",
+      "ship-release"
+    ],
+    "stack": [
+      "godot"
+    ],
+    "summary": "Build a Godot game for a target platform and check the exported copy.",
+    "note": "Covers Godot 4.7. Match export templates to the project’s engine and check the target’s SDK or signing requirements.",
+    "addedAt": "2026-12-08"
+  },
+  {
+    "id": "docker/skills/docker-compose-patterns",
+    "path": "skills/docker-compose-patterns/SKILL.md",
+    "name": "Docker Compose Patterns",
+    "category": "cloud",
+    "license": "Apache-2.0",
+    "access": [
+      "commands",
+      "edits",
+      "network"
+    ],
+    "tasks": [
+      "infrastructure",
+      "backend"
+    ],
+    "stack": [
+      "docker"
+    ],
+    "summary": "Configure service startup, health checks, networking and volumes in a Compose project.",
+    "note": "Needs Docker Compose v2. It can change Compose files and run quiet validation. Running the stack can pull container images.",
+    "addedAt": "2026-12-08"
+  },
+  {
+    "id": "HoangNguyen0403/agent-skills-standard/unity-testing-builds",
+    "path": "skills/unity/unity-testing-builds/SKILL.md",
+    "name": "Test Unity Builds",
+    "category": "debug",
+    "license": "MIT",
+    "access": [
+      "commands",
+      "edits"
+    ],
+    "tasks": [
+      "game-development",
+      "write-tests",
+      "fix-bug"
+    ],
+    "stack": [
+      "unity"
+    ],
+    "summary": "Choose Unity Editor, Play Mode or Player tests and verify that the target build works.",
+    "note": "Needs Unity Test Framework and target build tooling for Player tests. It can edit test assemblies and preservation settings.",
+    "addedAt": "2026-12-08"
+  },
+  {
+    "id": "github/awesome-copilot/protobuf-grpc-api-review",
+    "path": "skills/protobuf-grpc-api-review/SKILL.md",
+    "name": "Protobuf and gRPC API Review",
+    "category": "review",
+    "license": "MIT",
+    "access": [
+      "commands"
+    ],
+    "tasks": [
+      "design-system",
+      "review-code",
+      "ship-release"
+    ],
+    "stack": [],
+    "summary": "Check whether a Protobuf or gRPC change works across old and new clients.",
+    "note": "Provide both schema revisions and the rollout order. It may run the project’s existing Buf, protoc or build checks.",
+    "addedAt": "2026-12-08"
+  },
+  {
+    "id": "grafana/skills/frontend-session-rca",
+    "path": "skills/grafana-cloud/frontend-session-rca/SKILL.md",
+    "name": "Diagnose a Grafana Frontend Session",
+    "category": "debug",
+    "license": "Apache-2.0",
+    "access": [
+      "commands",
+      "edits",
+      "network"
+    ],
+    "tasks": [
+      "fix-bug",
+      "operate"
+    ],
+    "stack": [],
+    "summary": "Trace a failed or slow frontend session using its recorded events.",
+    "note": "Needs an authenticated Grafana gcx CLI and session details. It saves a local telemetry dump that can contain sensitive data.",
+    "addedAt": "2026-12-08"
   }
 ]

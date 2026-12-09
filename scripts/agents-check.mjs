@@ -94,7 +94,13 @@ for (const entry of index.skills) {
 const ranked = [...available].sort((a, b) => (b.stats.installs ?? -1) - (a.stats.installs ?? -1) || a.name.localeCompare(b.name));
 const rows = html => [...html.matchAll(/<article class="entry" data-id="([^"]+)">([\s\S]*?)<\/article>/g)];
 const initial = rows(home.match(/data-sheet-list[^>]*>([\s\S]*?)<\/div>\s*<div class="install-strip"/)[1]);
-assert.deepEqual(initial.map(([, id]) => id), ranked.slice(0, 4).map(e => e.id), 'Initial rows follow install order');
+const starters = [
+  'mattpocock/skills/tdd', 'mattpocock/skills/diagnosing-bugs',
+  'anthropics/skills/frontend-design', 'addyosmani/agent-skills/code-review-and-quality'
+].filter(id => available.some(skill => skill.id === id && skill.revision && !skill.retained));
+assert.deepEqual(initial.map(([, id]) => id), starters.length ? starters : ranked.slice(0, 4).map(e => e.id), 'The notebook opens with available, current starter picks');
+const directory = await read('skills/index.html');
+assert.deepEqual(rows(directory).slice(0, 4).map(([, id]) => id), ranked.slice(0, 4).map(e => e.id), 'The unfiltered directory still ranks by installs');
 for (const [, id, body] of initial) {
   const skill = skillsById.get(id);
   assert.ok(!skill.paused, `${id}: available only`);

@@ -327,6 +327,7 @@ if (heroForm) {
   const chips = $$('[data-task]'), tabs = $$('[data-book-stage]');
   const scope = $('[data-scope]'), scopeLabel = $('[data-scope-label]');
   const strip = $('[data-install-strip]'), stripCode = $('[data-install-code]'), stripCopy = $('.is-copy', strip || document);
+  const frontPage = { title: title.textContent, rows: list.innerHTML };
   const params = new URLSearchParams(location.search);
   let state = { q: params.get('q') || '', task: params.get('task') || '', stage: params.get('stage') || '' };
   input.value = state.q;
@@ -350,7 +351,8 @@ if (heroForm) {
   async function render({ animate = false } = {}) {
     const d = await catalog();
     const ts = terms(state.q);
-    const hits = search(d, state).sort(state.q ? (a, b) => b.v - a.v : byInstalls);
+    const filtered = Boolean(state.q || state.task || state.stage);
+    const hits = filtered ? search(d, state).sort(state.q ? (a, b) => b.v - a.v : byInstalls) : [];
     const task = state.task ? d.taskBy[state.task] : null, stage = state.stage ? d.stageBy[state.stage] : null;
     for (const c of chips) c.setAttribute('aria-pressed', String(c.dataset.task === state.task));
     for (const t of tabs) t.setAttribute('aria-pressed', String(t.dataset.bookStage === state.stage));
@@ -361,9 +363,9 @@ if (heroForm) {
     sheet.dataset.st = state.stage || '';
     const paint = () => {
       const where = [stage && stage.short.toLowerCase(), task && task.name.toLowerCase()].filter(Boolean).join(', ');
-      title.textContent = state.q ? `“${state.q}”${where ? ` in ${where}` : ''}` : stage && task ? `${stage.short}, ${task.name.toLowerCase()}` : stage ? stage.short : task ? task.name : 'Most installed';
-      count.textContent = state.q || task || stage ? plural(hits.length, 'match', 'matches') : `${d.available.length} skills listed`;
-      list.innerHTML = hits.length ? hits.slice(0, 4).map(({ s }) => entryHTML(s, ts, d)).join('')
+      title.textContent = state.q ? `“${state.q}”${where ? ` in ${where}` : ''}` : stage && task ? `${stage.short}, ${task.name.toLowerCase()}` : stage ? stage.short : task ? task.name : frontPage.title;
+      count.textContent = filtered ? plural(hits.length, 'match', 'matches') : `${d.available.length} skills listed`;
+      list.innerHTML = !filtered ? frontPage.rows : hits.length ? hits.slice(0, 4).map(({ s }) => entryHTML(s, ts, d)).join('')
         : `<div class="sheet-empty"><span class="hand">No skills found</span>${stage || task ? 'Clear the search filters or try fewer words.' : 'Try fewer words, or search for a tool like Playwright.'}</div>`;
       more.innerHTML = `${hits.length > 4 ? `Open all ${hits.length} in the directory` : 'Open the directory'}${icon('chevron')}`;
       more.href = dirHref();

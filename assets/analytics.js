@@ -26,7 +26,7 @@ function ask() {
   bar.className = 'analytics-choice';
   bar.setAttribute('aria-label', 'Analytics choice');
   bar.innerHTML = '<p>May Fieldbook count visits and install-command copies with Google Analytics? It sets cookies. No ads, nothing else.</p>'
-    + '<div><button type="button" class="btn" data-choice="granted">Allow</button>'
+    + '<div><button type="button" class="btn btn-quiet" data-choice="granted">Allow</button>'
     + '<button type="button" class="btn btn-quiet" data-choice="denied">No thanks</button></div>';
   bar.addEventListener('click', event => {
     const choice = event.target.closest('[data-choice]')?.dataset.choice;

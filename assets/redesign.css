@@ -1007,8 +1007,9 @@ a:hover > .mp-f-title .icon { transform: translateX(3px); }
 .kit-guide { padding-bottom: 48px; }
 
 /* Optional analytics: the choice bar and the footer link that reopens it. */
-.analytics-choice { position: fixed; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 95; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; max-width: 720px; margin: 0 auto; padding: 14px 16px; border-radius: 14px; background: var(--ink); color: var(--paper); box-shadow: var(--float); font-size: 14px; }
+.analytics-choice { position: fixed; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 95; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; max-width: 720px; margin: 0 auto; padding: 14px 16px; border: 1px solid var(--rule-2); border-radius: var(--r-lg); background: var(--sheet); color: var(--ink); box-shadow: var(--float); font-size: 14px; }
 .analytics-choice p { margin: 0; flex: 1 1 320px; }
-.analytics-choice div { display: flex; gap: 8px; }
+.analytics-choice > div { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; margin-inline-start: auto; }
+.analytics-choice .btn { min-height: 44px; background: var(--wash); transition-property: transform, box-shadow; }
 .foot-link { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .foot-link:hover { text-decoration: underline; }

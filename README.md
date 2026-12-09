@@ -23,7 +23,7 @@ Agent skills give your coding agent a repeatable way to work. Finding one means 
 - **See what it touches.** Access labels describe instructions involving edits, commands, git, network access, browsers, MCP or subagents.
 - **Read before installing.** Each page includes a summary, review notes, source link, licence and install command.
 - **Start with a kit.** Work through prelaunch, SaaS, browser QA, performance, incident triage or Postgres checks. Progress stays in your browser, and Copy checklist includes your completed steps. You can install the skills individually.
-- **Browse from the home page.** The most-installed skills sit under the cover in two open columns, with tabs for each stage of the work and a copy action on every entry. Full review evidence lives on each skill page.
+- **Browse from the home page.** The notebook opens with picks for testing, debugging, design and code review. Its tabs show skills by stage. Find the most-installed skills in the directory.
 - **Let your agent look things up.** A local, read-only MCP server and plain `llms.txt` and JSON files describe the catalog for coding agents.
 - **Follow what changes.** Daily snapshots track recorded installs and repository stars. Follow the [RSS feed](https://fieldbook.tech/feed.xml) for additions.
 

@@ -4023,8 +4023,8 @@
       "fix-bug"
     ],
     "stack": [],
-    "summary": "Walk a real browser flow, inspect the page and capture what happened.",
-    "note": "Needs the Agent Browser CLI. Use it for browser QA and reproduction steps, including screenshots and accessible snapshots.",
+    "summary": "Run repeatable browser checks from the terminal and capture screenshots or page snapshots.",
+    "note": "Needs the separate Agent Browser CLI, which provides the usage guide. Use it for headless scripts or when your agent’s existing browser cannot run the check.",
     "addedAt": "2026-12-05"
   },
   {

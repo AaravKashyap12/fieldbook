@@ -215,7 +215,14 @@ export function buildDesign({ data, entries, categories, taxonomy, kitDefinition
 
   // ---------------------------------------------------------------- home
   const topInstalled = (list, n) => [...list].sort((a, b) => (b.installs ?? -1) - (a.installs ?? -1) || a.name.localeCompare(b.name)).slice(0, n);
-  const frontInstall = topInstalled(available, 1)[0]?.install || '';
+  const starterPicks = [
+    'mattpocock/skills/tdd',
+    'mattpocock/skills/diagnosing-bugs',
+    'anthropics/skills/frontend-design',
+    'addyosmani/agent-skills/code-review-and-quality'
+  ].map(id => byId.get(id)).filter(s => s && !s.paused && !s.unpinned && !s.retained);
+  const frontSkills = starterPicks.length ? starterPicks : topInstalled(available, 4);
+  const frontInstall = frontSkills[0]?.install || '';
   const heroTasks = ['ui-design', 'motion-design', 'game-development'].map(slug => tasks.find(t => t.slug === slug));
   const taskIcon = { 'ui-design': 'compass', 'motion-design': 'gauge', 'game-development': 'terminal' };
   const featuredKit = kits.find(k => k.slug === 'launch-week') || kits.find(k => k.steps.length);
@@ -254,11 +261,11 @@ export function buildDesign({ data, entries, categories, taxonomy, kitDefinition
     <section class="sheet" aria-labelledby="sheet-title" data-sheet>
       <svg class="stamp-mark" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="stamp-arc" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="60" cy="60" r="33" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="1.5 3"/><text font-size="9" font-weight="560" fill="currentColor"><textPath href="#stamp-arc" textLength="280" lengthAdjust="spacing">read before listing  fieldbook.tech  coding agents  </textPath></text><text class="st-word" x="60" y="60" text-anchor="middle" font-size="21" fill="currentColor">Reviewed</text><path d="m50 68 7 6 13-13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <header class="sheet-head">
-        <h2 id="sheet-title" class="hand" data-sheet-title>Most installed</h2>
+        <h2 id="sheet-title" class="hand" data-sheet-title>${starterPicks.length ? 'Start here' : 'Most installed'}</h2>
         <p class="sheet-count" data-sheet-count>${available.length} skills listed</p>
       </header>
       <div class="sheet-list" data-sheet-list aria-live="polite">
-        ${topInstalled(available, 4).map(s => entry(s)).join('')}
+        ${frontSkills.map(s => entry(s)).join('')}
       </div>
       <div class="install-strip" data-install-strip${frontInstall ? '' : ' hidden'}>
         <span class="is-label">Install</span>

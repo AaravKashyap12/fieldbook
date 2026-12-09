@@ -227,7 +227,7 @@ export function buildDesign({ data, entries, categories, taxonomy, kitDefinition
 <section class="hero wrap" aria-labelledby="hero-title">
   <div class="hero-copy">
     <h1 id="hero-title" class="display" data-enter>Reviewed skills for <mark class="hl">coding agents</mark>.</h1>
-    <p class="lede" data-enter>Search by the job in front of you. Every listing says what the skill can touch, who wrote it and how to install it.</p>
+    <p class="lede" data-enter>Search by the job in front of you. Every listing says what the skill can touch, who wrote it and how to install it. Free to browse, with no account.</p>
     <form class="search" role="search" action="/skills/" method="get" data-hero-search data-enter>
       <label class="sr-only" for="hero-q">Search skills</label>
       ${icon('search', 'search-icon')}

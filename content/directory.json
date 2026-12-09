@@ -358,7 +358,7 @@
       "subagents"
     ],
     "summary": "Reviews a diff twice in parallel: against your repo's standards and against the spec.",
-    "note": "Separating standards from intent catches changes that are tidy but wrong. Runs two subagents.",
+    "note": "Separating standards from intent catches changes that are tidy but wrong. Runs two subagents. Give it a commit, branch or tag to diff against. It looks for the spec in linked issues or docs and skips that half if none exists, and it checks a fixed list of Fowler code smells even when your repo documents no standards.",
     "addedAt": "2026-09-27",
     "tasks": [
       "review-code"

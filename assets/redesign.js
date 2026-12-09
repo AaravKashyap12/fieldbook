@@ -190,6 +190,7 @@ document.addEventListener('click', async e => {
     return;
   }
   showCopySuccess(b, b.dataset.copied || 'Copied');
+  document.dispatchEvent(new CustomEvent('fieldbook:copied', { detail: { button: b } }));
 });
 
 // ------------------------------------------------------------------ focus trap helper

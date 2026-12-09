@@ -188,6 +188,7 @@ for (const button of document.querySelectorAll('.legacy-content [data-copy]')) {
       await navigator.clipboard.writeText(target.textContent);
       button.dataset.state = 'copied';
       liveRegion.textContent = `${name} copied to clipboard.`;
+      document.dispatchEvent(new CustomEvent('fieldbook:copied', { detail: { button } }));
       play('success');
       reset = setTimeout(() => { delete button.dataset.state; liveRegion.textContent = ''; }, 2000);
     } catch {

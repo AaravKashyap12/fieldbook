@@ -198,9 +198,11 @@ function page({ current = '', legacy = true, legacyAssets = legacy, inner = fals
 // fails if vercel.json and the script drift apart.
 const scriptHash = createHash('sha256').update(headScript).digest('base64');
 const csp = [
-  "default-src 'self'", `script-src 'self' 'sha256-${scriptHash}'`,
+  "default-src 'self'", `script-src 'self' 'sha256-${scriptHash}' https://www.googletagmanager.com`,
   "style-src 'self' 'unsafe-inline'", "style-src-elem 'self'",
-  "img-src 'self' data:", "font-src 'self'", "connect-src 'self'", "form-action 'self'",
+  "img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com", "font-src 'self'",
+  // Google Analytics, loaded by assets/analytics.js only after the visitor allows it.
+  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com", "form-action 'self'",
   "frame-src 'none'", "frame-ancestors 'none'", "base-uri 'none'", "object-src 'none'",
 ].join('; ');
 const vercel = {
@@ -246,7 +248,7 @@ if (JSON.stringify(committedHosting) !== JSON.stringify(vercel) && !process.argv
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 await cp(path.join(root, 'assets/fonts'), path.join(out, 'fonts'), { recursive: true });
-for (const file of ['styles.css', 'redesign.css', 'redesign.js', 'app.js', 'finder.js', 'sound.js', 'social-preview.png', 'favicon.png', 'apple-touch-icon.png']) await copyFile(path.join(root, 'assets', file), path.join(out, file)).catch(err => { if (file !== 'social-preview.png') throw err; });
+for (const file of ['styles.css', 'redesign.css', 'redesign.js', 'analytics.js', 'app.js', 'finder.js', 'sound.js', 'social-preview.png', 'favicon.png', 'apple-touch-icon.png']) await copyFile(path.join(root, 'assets', file), path.join(out, file)).catch(err => { if (file !== 'social-preview.png') throw err; });
 const write = async (route, html) => { const dir = path.join(out, route); await mkdir(dir, { recursive: true }); await writeFile(path.join(dir, 'index.html'), html); };
 
 await write('/', page({ title: `${SITE.name} | Reviewed Skills for Coding Agents`, description: SITE.description, route: '/', content: design.home, current: 'home', legacy: false, legacyAssets: true, bodyClass: 'home' }));

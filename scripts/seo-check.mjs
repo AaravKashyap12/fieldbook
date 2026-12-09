@@ -70,6 +70,10 @@ for (const file of (await files(dist)).filter(f => f.endsWith('.html'))) {
     assert.equal(page.name, title);
     assert.equal(page.description, description);
     if (route === '/') assert.equal(graph['@graph'].find(n => n['@type'] === 'WebSite').name, 'Fieldbook');
+    if (page.about) {
+      assert.equal(page.about.sameAs, undefined, `${route}: a skill is not the same thing as its repository`);
+      assert.match(page.about.isPartOf?.codeRepository || '', /^https:\/\/github\.com\/[^/]+\/[^/]+$/, `${route}: skill names its repository`);
+    }
     for (const crumb of graph['@graph'].find(n => n['@type'] === 'BreadcrumbList')?.itemListElement || []) {
       assert.ok(urls.includes(crumb.item), `${route}: breadcrumb has a real canonical destination`);
     }

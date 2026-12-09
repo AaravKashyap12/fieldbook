@@ -27,7 +27,9 @@ export function structuredData(site, { title, description, route, breadcrumbs = 
   };
   if (skill) page.about = {
     '@type': 'CreativeWork', name: skill.name, description: skill.summary,
-    url: skill.sourceUrl, sameAs: `https://github.com/${skill.repo}`
+    url: skill.sourceUrl,
+    // The repository can hold many skills, so it is what the skill is part of, not the same thing (sameAs).
+    isPartOf: { '@type': 'SoftwareSourceCode', codeRepository: `https://github.com/${skill.repo}` }
   };
   graph.push(page);
   return { '@context': 'https://schema.org', '@graph': graph };

@@ -169,7 +169,8 @@ export function buildDesign({ data, entries, categories, taxonomy, kitDefinition
         <a href="/llms.txt" translate="no">llms.txt</a><a href="/index.json" translate="no">index.json</a><a href="/feed.xml">RSS feed</a></nav>
       <div class="foot-col"><h2>Support</h2>
         <a class="coffee-link" href="${COFFEE}" rel="noopener" target="_blank">${icon('coffee')}Buy me a coffee</a>
-        <a href="${REPO_URL}" rel="noopener" target="_blank">${ghMark}Source on GitHub</a></div>
+        <a href="${REPO_URL}" rel="noopener" target="_blank">${ghMark}Source on GitHub</a>
+        <button class="foot-link" type="button" data-analytics-choices>Analytics choices</button></div>
     </div>
     <div class="foot-base">
       <p class="built">Built by ${esc(SITE.author)}</p>

@@ -64,6 +64,10 @@ const csp = vercel.headers.flatMap(h => h.headers).find(h => h.key === 'Content-
 const hash = createHash('sha256').update(headScript).digest('base64');
 assert.ok(csp.includes(`'sha256-${hash}'`), 'vercel.json CSP must allow the current theme script by hash; run npm run build');
 assert.equal(vercel.outputDirectory, 'dist', 'vercel.json must serve dist');
+// Google Analytics loads only from analytics.js, and only after the visitor allows it.
+const analyticsJs = await readFile(path.join(dist, 'analytics.js'), 'utf8');
+assert.ok(/if \(choice === 'granted'\) start\(\);/.test(analyticsJs) && /globalPrivacyControl !== true/.test(analyticsJs), 'analytics.js must start only after consent');
+for (const file of htmlFiles) assert.doesNotMatch(await readFile(file, 'utf8'), /googletagmanager|gtag\(/, `${file}: no analytics tag in page HTML`);
 console.log(`Passed: ${entries.length} skills in ${categories.length} categories and ${kits.length} kits; ${htmlFiles.length} pages with valid links, anchors, ARIA references and copy targets; feed, data export and Vercel headers present.`);
 
 const requiredHeaders = {

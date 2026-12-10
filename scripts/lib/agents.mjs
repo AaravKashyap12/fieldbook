@@ -86,7 +86,7 @@ ${panels}
 
 const line = s => String(s ?? '').replace(/\s+/g, ' ').trim();
 
-export function llmsTxt({ origin, site, available, paused, guides, stages }) {
+export function llmsTxt({ origin, site, available, paused, guides, stages, articles }) {
   const u = path => origin + path;
   return `# ${site.name}
 
@@ -111,6 +111,7 @@ Fieldbook is a directory, not a package registry: each skill installs from its a
 ${guides.map(g => `- [${g.name}](${u(`/tasks/${g.slug}/`)}): ${line(g.description)}`).join('\n')}
 - [How Fieldbook reviews skills](${u('/review/')}): what is checked and what a review does not mean
 - [Kits](${u('/kits/')}): small sets of skills for one kind of task
+${articles.map(a => `- [${a.title}](${u(`/articles/${a.slug}/`)}): ${line(a.description)}`).join('\n')}
 
 ## Agents
 

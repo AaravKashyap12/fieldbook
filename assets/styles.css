@@ -1119,6 +1119,23 @@ main.narrow.is-notebook > .page-sheet { grid-column: 2; }
 .page-sheet .bullets:last-child { margin-bottom: 0; }
 main.narrow:not(.is-notebook) > .section { padding-block: 26px; }
 
+/* ------------------------------------------------------------ Articles */
+main.is-article > .page-head h1 { max-width: 18ch; font-size: clamp(36px, 5vw, 64px); line-height: 1.02; }
+.is-article .page-sheet .section > * + * { margin-top: 14px; }
+.is-article .page-sheet strong { color: var(--ink); font-weight: 620; }
+.is-article .code-block pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.is-article .output { margin-inline: 0; padding: 2px 0 2px 16px; border-left: 2px solid var(--rule-2); font-size: 16px; line-height: 1.6; color: var(--ink); }
+.article-chart { max-width: 600px; margin-inline: 0; }
+.article-chart svg { display: block; width: 100%; height: auto; font-family: var(--f-sans); }
+.article-chart .tick { fill: var(--graphite); font-size: 13px; }
+.article-chart .value { fill: var(--ink); font-size: 17px; font-weight: 620; }
+.article-chart .grid { stroke: var(--rule-2); stroke-width: 1; }
+.article-chart .gap { fill: var(--band); }
+.article-chart .line { fill: none; stroke: var(--blue); stroke-width: 2; stroke-linejoin: round; }
+.article-chart .dot { fill: var(--blue); stroke: var(--sheet); stroke-width: 2; }
+@media (max-width: 640px) { .article-chart .tick { font-size: 19px; } .article-chart .value { font-size: 23px; } }
+.article-chart figcaption { margin-top: 8px; font-size: 14px; color: var(--graphite); }
+
 /* access labels, shared by Review and skill details */
 .touch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; list-style: none; padding: 0; margin-block: 6px 16px; }
 .touch li { display: grid; gap: 4px; padding: 12px 14px; border-radius: 13px; background: var(--band); }

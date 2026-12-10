@@ -1,5 +1,5 @@
 // Server-rendered metadata. No ratings, runtime claims or artificial update dates.
-export function structuredData(site, { title, description, route, breadcrumbs = [], items, skill }) {
+export function structuredData(site, { title, description, route, breadcrumbs = [], items, skill, article }) {
   const url = site.origin + route;
   const graph = [];
   if (route === '/') graph.push({
@@ -32,6 +32,12 @@ export function structuredData(site, { title, description, route, breadcrumbs = 
     isPartOf: { '@type': 'SoftwareSourceCode', codeRepository: `https://github.com/${skill.repo}` }
   };
   graph.push(page);
+  if (article) graph.push({
+    '@type': 'Article', '@id': `${url}#article`, headline: article.title, description,
+    datePublished: article.published, inLanguage: 'en',
+    mainEntityOfPage: { '@id': `${url}#webpage` }, image: `${site.origin}/social-preview.png`,
+    author: { '@type': 'Person', name: site.author, url: site.github }
+  });
   return { '@context': 'https://schema.org', '@graph': graph };
 }
 

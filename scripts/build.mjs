@@ -14,6 +14,7 @@ import { diagram } from './lib/diagrams.mjs';
 import { installFor } from './lib/security.mjs';
 import { bugHuntJourney, launchWeekGuide } from './lib/kits.mjs';
 import { taskGuides, taskUrl, skillsForTask, taskPage } from './lib/tasks.mjs';
+import { loadArticles, articlePage, articleUrl } from './lib/articles.mjs';
 import { discoverySection } from './lib/discovery.mjs';
 import { buildDesign } from './lib/redesign.mjs';
 import { llmsTxt, llmsFull, agentsJson } from './lib/agents.mjs';
@@ -22,6 +23,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'dist');
 const { entries, originals, categories, kits: kitDefs, snapshots, taxonomy } = await loadContent(root);
 const agents = JSON.parse(await readFile(path.join(root, 'content/agents.json'), 'utf8'));
+const articles = await loadArticles(root);
 
 // SKILL.md copies are shown only for Fieldbook originals; community skills link to their source.
 const skillmd = {};
@@ -41,6 +43,7 @@ const kits = kitDefs.map(k => ({ ...k, entries: k.ids.map(id => { const e = byId
 
 // ---------------------------------------------------------------- updates
 const updateLog = [
+  { date: '2026-12-10', kind: 'Article', title: 'How often agent skills change', text: 'We compared 136 skills over 73 days of daily scans. The article shows what changed and how to keep your own copies up to date.', link: [articleUrl('agent-skills-change'), 'Read the article'] },
   { date: '2026-09-27', kind: 'New edition', title: 'Fieldbook opens to community skills', text: 'Each listing names the author, licence and actions the skill asks an agent to take. Install counts come from skills.sh.', link: ['/skills/', 'Browse the directory'] },
   { date: '2026-09-27', kind: 'New skill', title: 'Secure Launch joins Fieldbook', text: 'Secure Launch joins the collection. It checks what a project exposes before it goes live, applies the fixes you approve, and verifies each one locally. Version 0.1.3 includes notes from Codex trials.', ids: ['AaravKashyap12/secure-launch/secure-launch'] },
   { date: '2026-09-25', kind: 'First edition', title: 'The first Fieldbook skills', text: 'The first release covered project planning, engineering ownership and delegation. Lean Engineering 0.2.0 includes recorded Codex trials.', ids: ['AaravKashyap12/advise-project-approach/advise-project-approach', 'AaravKashyap12/lean-engineering/lean-engineering'] }
@@ -157,7 +160,7 @@ ${reviewContents}<div class="page-sheet">
 <section class="section" aria-labelledby="r3">${reviewHeading('r3')}<ul class="touch">${Object.values(ACCESS).map(a => `<li><span>${a.label}</span><p>${a.hint}</p></li>`).join('')}</ul><p class="prose">Labels describe what the instructions ask the agent to do. Guidance-only skills have no access labels.</p></section>
 <section class="section" aria-labelledby="r35">${reviewHeading('r35')}<p class="prose">Every listing has a licence check, a <code>SKILL.md</code> scan, access labels and a review note. <strong>Read in full</strong> gives the date a person read the skill and every file it tells the agent to load.</p></section>
 <section class="section" aria-labelledby="r4">${reviewHeading('r4')}<p class="prose">Install counts are the public counts from ${inlineLink(SITE.skillsSh, 'skills.sh')}, collected from the open-source Skills CLI. Fieldbook takes a snapshot every day; "today" is the change since the previous snapshot. Some repositories install as a bundle, which counts every skill in the bundle. Stars and update dates come from GitHub. Fieldbook is independent of skills.sh and Vercel.</p></section>
-<section class="section" aria-labelledby="versions">${reviewHeading('versions')}<p class="prose">When a source revision is recorded, the install command targets that full repository commit and the source link opens the scanned <code>SKILL.md</code> at the same commit. Older records without a commit remain clearly labelled as unpinned. <code>skills@latest</code> selects the installer version, not the skill version. The SHA-256 identifies only the scanned <code>SKILL.md</code>; referenced files and runtime behavior are not covered by that scan. Human-reading dates and evaluation notes remain separate evidence, not proof that the pinned revision was read in full or tested.</p><p class="prose">If a refresh fails, a retained review shows the last successful scan for that source. Its pinned command, if present, still targets the last successfully scanned commit. It does not verify newer upstream content. Pins can change after each successful daily scan; save the full command if you need to reproduce an installation. Read the source and its referenced files before installing.</p></section>
+<section class="section" aria-labelledby="versions">${reviewHeading('versions')}<p class="prose">When a source revision is recorded, the install command targets that full repository commit and the source link opens the scanned <code>SKILL.md</code> at the same commit. Older records without a commit remain clearly labelled as unpinned. <code>skills@latest</code> selects the installer version, not the skill version. The SHA-256 identifies only the scanned <code>SKILL.md</code>; referenced files and runtime behavior are not covered by that scan. Human-reading dates and evaluation notes remain separate evidence, not proof that the pinned revision was read in full or tested.</p><p class="prose">If a refresh fails, a retained review shows the last successful scan for that source. Its pinned command, if present, still targets the last successfully scanned commit. It does not verify newer upstream content. Pins can change after each successful daily scan; save the full command if you need to reproduce an installation. Read the source and its referenced files before installing.</p><p class="prose">Skills do change after they are listed. <a class="inline-link" href="${articleUrl('agent-skills-change')}">84 of 136 changed in 73 days</a>; the article shows how to hear about updates to a skill you use.</p></section>
 <section class="section" aria-labelledby="r5">${reviewHeading('r5')}<p class="prose">A review is not a security audit or a guarantee. We read skills but do not run every one, and a skill can change after it is reviewed; the daily checks exist to catch that. Always read what you install. If you find a problem with a listed skill, ${inlineLink(`https://github.com/${SITE.repo}/issues/new`, 'open an issue')}.</p></section>
 </div></main>`;
 
@@ -265,6 +268,7 @@ for (const k of kits) {
 for (const e of entries) await write(e.url, page({ title: `${e.name} by ${e.author.name} | ${SITE.name}`, description: e.summary, route: e.url, content: detail(e), inner: true, current: 'directory', skill: e, noindex: e.paused, breadcrumbs: [['Home', '/'], ['Skills', '/skills/'], [e.categoryInfo.name, `/c/${e.category}/`], [e.name, e.url]] }));
 await write('/review/', page({ title: `How We Review Skills | ${SITE.name}`, description: 'See how Fieldbook checks licences and skill instructions, records source commits and labels what a skill can access.', route: '/review/', content: reviewPage, inner: true, current: 'review' }));
 await write('/agents/', page({ title: `MCP Setup | ${SITE.name}`, description: 'Set up Fieldbook’s read-only MCP server for Claude Code or Codex. Your agent can also read the catalog as JSON or text.', route: '/agents/', content: design.agents, current: 'agents', legacy: false, breadcrumbs: [['Home', '/'], ['For agents', '/agents/']] }));
+for (const a of articles) await write(articleUrl(a.slug), page({ title: `${a.metaTitle} | ${SITE.name}`, description: a.description, route: articleUrl(a.slug), content: articlePage(a), inner: true, current: 'articles', article: a }));
 await write('/updates/', page({ title: `Updates | ${SITE.name}`, description: `Follow new skills and changes to the Fieldbook directory.`, route: '/updates/', content: updates, inner: true, current: 'updates' }));
 await write('/feed/', page({ title: `New Skills and RSS Feed | ${SITE.name}`, description: 'See which skills Fieldbook added recently or subscribe to the RSS feed.', route: '/feed/', content: feedPage, items: feedEntries, breadcrumbs: [['Home', '/'], ['Feed', '/feed/']] }));
 await writeFile(path.join(out, '404.html'), page({ title: `Page Not Found | ${SITE.name}`, description: 'Browse the Fieldbook directory to find the page you need.', route: '/404.html', content: notFound, noindex: true }));
@@ -275,13 +279,13 @@ await writeFile(path.join(out, 'data/catalog.json'), JSON.stringify(design.catal
 await writeFile(path.join(out, 'index.json'), JSON.stringify(dataExport, null, 1));
 // Agent discovery. Generated from the same entries as index.json; paused listings carry no install command.
 const agentFacts = { origin: SITE.origin, site: SITE, available: listed.length, paused: entries.length - listed.length, generatedAt: dataExport.generatedAt };
-await writeFile(path.join(out, 'llms.txt'), llmsTxt({ ...agentFacts, guides: taskGuides, stages }));
+await writeFile(path.join(out, 'llms.txt'), llmsTxt({ ...agentFacts, guides: taskGuides, stages, articles }));
 await writeFile(path.join(out, 'llms-full.txt'), llmsFull({ ...agentFacts, entries, stages }));
 await writeFile(path.join(out, 'agents.json'), JSON.stringify(agentsJson(agentFacts), null, 1));
 await writeFile(path.join(root, 'vercel.json'), JSON.stringify(vercel, null, 2) + '\n');
 await mkdir(path.join(out, '.well-known'), { recursive: true });
 await writeFile(path.join(out, '.well-known/security.txt'), securityTxt);
-const routes = ['/', '/skills/', '/kits/', '/agents/', '/review/', '/updates/', '/feed/', ...taskGuides.map(t => taskUrl(t.slug)), ...stages.map(c => `/c/${c.slug}/`), ...kits.map(k => `/kits/${k.slug}/`), ...listed.map(e => e.url)];
+const routes = ['/', '/skills/', '/kits/', '/agents/', '/review/', '/updates/', '/feed/', ...articles.map(a => articleUrl(a.slug)), ...taskGuides.map(t => taskUrl(t.slug)), ...stages.map(c => `/c/${c.slug}/`), ...kits.map(k => `/kits/${k.slug}/`), ...listed.map(e => e.url)];
 await writeFile(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map(r => `<url><loc>${esc(SITE.origin + r)}</loc></url>`).join('')}</urlset>`);
 await writeFile(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE.origin}/sitemap.xml\n`);
 console.log(`Built ${routes.length} pages: ${entries.length} skills (${originals.length} originals, ${entries.filter(e => e.paused).length} paused), ${stages.length} of ${categories.length} stages in use, ${kits.length} kits. Stats: ${snapshots.count} snapshot${snapshots.count === 1 ? '' : 's'}.`);

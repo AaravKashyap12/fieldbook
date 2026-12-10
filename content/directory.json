@@ -406,9 +406,13 @@
     "name": "Code review and quality",
     "category": "review",
     "license": "MIT",
-    "access": [],
+    "access": [
+      "edits",
+      "commands",
+      "git"
+    ],
     "summary": "A five-axis review: correctness, readability, architecture, security and performance.",
-    "note": "Also covers change sizing and change descriptions. Works on pasted diffs too.",
+    "note": "Also covers change sizing and change descriptions, and works on pasted diffs. To check the tests, it asks the agent to break one condition on purpose, run the suite, then restore the file.",
     "addedAt": "2026-09-27",
     "tasks": [
       "review-code",
@@ -2357,8 +2361,8 @@
       "mcp",
       "network"
     ],
-    "summary": "Operate Neon Postgres connections, branches, migrations, diagnostics, scaling, and search.",
-    "note": "Uses the Neon CLI or MCP server to inspect projects and databases, manage branches, fetch connection strings, and run guarded SQL; it may update `.env` and schema code. The parent `neon` skill is required first, with branch and generic Postgres companions used for deeper workflows.",
+    "summary": "Operate Neon Postgres connections, branches, migrations, diagnostics, scaling, egress and search.",
+    "note": "Uses the Neon CLI or MCP server to inspect projects and databases, manage branches, fetch connection strings, and run read-only diagnostic SQL; it may update `.env` and schema code. It asks for the parent `neon` skill first. Branching workflows and egress fixes are now part of this skill, and it explains what to do when a Free plan project is suspended.",
     "addedAt": "2026-09-27",
     "tasks": [
       "database",

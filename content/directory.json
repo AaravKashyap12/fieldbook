@@ -4175,5 +4175,199 @@
     "summary": "Trace a failed or slow frontend session using its recorded events.",
     "note": "Needs an authenticated Grafana gcx CLI and session details. It saves a local telemetry dump that can contain sensitive data.",
     "addedAt": "2026-12-08"
+  },
+  {
+    "id": "Dammyjay93/interface-design/interface-design",
+    "path": ".claude/skills/interface-design/SKILL.md",
+    "name": "Product Interface Design",
+    "category": "plan",
+    "license": "MIT",
+    "access": [
+      "edits",
+      "docs",
+      "browser"
+    ],
+    "tasks": [
+      "ui-design",
+      "frontend"
+    ],
+    "stack": [],
+    "summary": "Shape a dashboard, settings screen or internal tool around the user’s main job.",
+    "note": "Begins with a short design brief and saves agreed patterns in a project file. Browser checks depend on the tools available to your agent.",
+    "addedAt": "2026-12-16"
+  },
+  {
+    "id": "wshobson/agents/responsive-design",
+    "path": "plugins/ui-design/skills/responsive-design/SKILL.md",
+    "name": "Responsive Layout Patterns",
+    "category": "build",
+    "license": "MIT",
+    "access": [
+      "edits"
+    ],
+    "tasks": [
+      "ui-design",
+      "frontend"
+    ],
+    "stack": [],
+    "summary": "Build components that adapt to their container and pages that hold up at narrow widths.",
+    "note": "Includes CSS and Tailwind examples for grids, container queries, fluid type and text that needs room to wrap.",
+    "addedAt": "2026-12-16"
+  },
+  {
+    "id": "wshobson/agents/screen-reader-testing",
+    "path": "plugins/accessibility-compliance/skills/screen-reader-testing/SKILL.md",
+    "name": "Screen Reader Testing",
+    "category": "debug",
+    "license": "MIT",
+    "access": [],
+    "tasks": [
+      "ui-design",
+      "write-tests",
+      "review-code"
+    ],
+    "stack": [],
+    "summary": "Check how dialogs, tabs and updates are announced in actual screen readers.",
+    "note": "Use a supported screen reader such as VoiceOver, NVDA or TalkBack. Capture its announcements and focus order as you work through one flow.",
+    "addedAt": "2026-12-16"
+  },
+  {
+    "id": "wshobson/agents/design-system-patterns",
+    "path": "plugins/ui-design/skills/design-system-patterns/SKILL.md",
+    "name": "Design System Patterns",
+    "category": "build",
+    "license": "MIT",
+    "access": [
+      "edits"
+    ],
+    "tasks": [
+      "ui-design",
+      "frontend"
+    ],
+    "stack": [],
+    "summary": "Set up shared tokens, component variants and light and dark themes.",
+    "note": "The token and theme guidance applies across stacks. Component examples use React and TypeScript.",
+    "addedAt": "2026-12-16"
+  },
+  {
+    "id": "wshobson/agents/web-component-design",
+    "path": "plugins/ui-design/skills/web-component-design/SKILL.md",
+    "name": "Component API Design",
+    "category": "build",
+    "license": "MIT",
+    "access": [
+      "edits"
+    ],
+    "tasks": [
+      "ui-design",
+      "frontend"
+    ],
+    "stack": [
+      "react",
+      "vue",
+      "svelte"
+    ],
+    "summary": "Design reusable frontend component props, slots and composition patterns.",
+    "note": "Includes examples for React, Vue 3 and Svelte 5. Use it when deciding what callers should be able to customize.",
+    "addedAt": "2026-12-16"
+  },
+  {
+    "id": "wshobson/agents/kpi-dashboard-design",
+    "path": "plugins/business-analytics/skills/kpi-dashboard-design/SKILL.md",
+    "name": "KPI Dashboard Design",
+    "category": "plan",
+    "license": "MIT",
+    "access": [],
+    "tasks": [
+      "ui-design",
+      "plan-feature"
+    ],
+    "stack": [],
+    "summary": "Choose headline metrics, define their calculations and design a dashboard readers can drill into.",
+    "note": "Start with the audience, its decisions and a shared definition for each metric. The examples cover SaaS and operations dashboards.",
+    "addedAt": "2026-12-16"
+  },
+  {
+    "id": "jakubkrehel/skills/better-colors",
+    "path": "skills/better-colors/SKILL.md",
+    "name": "Better Colors",
+    "category": "review",
+    "license": "MIT",
+    "access": [
+      "edits",
+      "commands",
+      "browser"
+    ],
+    "tasks": [
+      "ui-design",
+      "review-code"
+    ],
+    "stack": [],
+    "summary": "Check light and dark palettes for contrast, out-of-gamut colors and token misuse.",
+    "note": "Use your project’s existing color library to generate ramps. A browser can measure the actual foreground and background where the component renders.",
+    "addedAt": "2026-12-16"
+  },
+  {
+    "id": "jakubkrehel/skills/viewport-audit",
+    "path": "skills/viewport-audit/SKILL.md",
+    "name": "Viewport Audit",
+    "category": "debug",
+    "license": "MIT",
+    "access": [
+      "edits",
+      "commands",
+      "browser",
+      "network"
+    ],
+    "tasks": [
+      "ui-design",
+      "frontend",
+      "fix-bug"
+    ],
+    "stack": [],
+    "summary": "Find where a page breaks between its breakpoints and capture before-and-after evidence for each fix.",
+    "note": "Needs an existing Agent Browser or Playwright setup for screenshots. It edits layouts in scope and saves audit images to your desktop.",
+    "addedAt": "2026-12-16"
+  },
+  {
+    "id": "jakubkrehel/skills/state-machine",
+    "path": "skills/state-machine/SKILL.md",
+    "name": "Preview Component States",
+    "category": "build",
+    "license": "MIT",
+    "access": [
+      "edits",
+      "browser"
+    ],
+    "tasks": [
+      "ui-design",
+      "frontend",
+      "write-tests"
+    ],
+    "stack": [],
+    "summary": "Preview loading, empty, error and permission states of one real component with fixtures.",
+    "note": "Invoke it explicitly. It adds a temporary route and state switcher with mock data, then lets you check the component in your browser.",
+    "addedAt": "2026-12-16"
+  },
+  {
+    "id": "addyosmani/agent-skills/observability-and-instrumentation",
+    "path": "skills/observability-and-instrumentation/SKILL.md",
+    "name": "Observability and Instrumentation",
+    "category": "ship",
+    "license": "MIT",
+    "access": [
+      "edits",
+      "docs",
+      "commands"
+    ],
+    "tasks": [
+      "operate",
+      "ship-release",
+      "fix-bug"
+    ],
+    "stack": [],
+    "summary": "Add logs, metrics, traces and alerts that help explain what users are experiencing.",
+    "note": "Start from a failure you need to detect and test the signal in a safe environment. The skill covers correlation IDs, alert owners and logging without sensitive data.",
+    "addedAt": "2026-12-16"
   }
 ]

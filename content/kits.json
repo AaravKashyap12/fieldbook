@@ -164,6 +164,88 @@
     ]
   },
   {
+    "slug": "dashboard-ui-checklist",
+    "name": "Dashboard UI checklist",
+    "blurb": "Build a dashboard that helps someone make a decision and find the data behind it.",
+    "ids": [
+      "Dammyjay93/interface-design/interface-design",
+      "wshobson/agents/kpi-dashboard-design",
+      "jakubkrehel/skills/state-machine",
+      "jakubkrehel/skills/better-colors"
+    ],
+    "checklist": [
+      {
+        "id": "decision",
+        "title": "Name the decision this view supports",
+        "evidence": "Name the reader and the first action they should be able to take. Mark the metric or alert that should lead the page.",
+        "skill": "Dammyjay93/interface-design/interface-design"
+      },
+      {
+        "id": "definitions",
+        "title": "Define each headline metric",
+        "evidence": "Write down the population, time range, calculation and refresh cutoff. Reconcile one sample against the source of the data.",
+        "skill": "wshobson/agents/kpi-dashboard-design"
+      },
+      {
+        "id": "states",
+        "title": "Preview empty, loading and error states",
+        "evidence": "Use fixtures to see each state. Check that zero, missing data and a failed request read differently.",
+        "skill": "jakubkrehel/skills/state-machine"
+      },
+      {
+        "id": "comparison",
+        "title": "Check labels and contrast in each theme",
+        "evidence": "Make comparisons understandable with labels or patterns as well as color. Save an example from a light and a dark screen, if both themes are supported.",
+        "skill": "jakubkrehel/skills/better-colors"
+      },
+      {
+        "id": "details",
+        "title": "Follow one metric to its details",
+        "evidence": "Check that the drill-down carries the same date range and filters. Record one working route from the summary to the underlying data."
+      }
+    ]
+  },
+  {
+    "slug": "responsive-ui-checklist",
+    "name": "Responsive UI checklist",
+    "blurb": "Check one important flow at narrow and wide widths, with a keyboard and a screen reader.",
+    "ids": [
+      "wshobson/agents/responsive-design",
+      "jakubkrehel/skills/viewport-audit",
+      "wshobson/agents/screen-reader-testing"
+    ],
+    "checklist": [
+      {
+        "id": "flow",
+        "title": "Pick a flow and its hardest state",
+        "evidence": "Record the route, one unusually long label or data row, and what the user needs to reach."
+      },
+      {
+        "id": "sizes",
+        "title": "Check the widths around each breakpoint",
+        "evidence": "Save screenshots at phone and desktop widths and on both sides of layout changes. Note any clipped text or controls.",
+        "skill": "jakubkrehel/skills/viewport-audit"
+      },
+      {
+        "id": "layout",
+        "title": "Fix the affected layout and repeat the check",
+        "evidence": "Capture the same widths with the same fixture after the change. Check that cards and dialogs can shrink inside their own containers.",
+        "skill": "wshobson/agents/responsive-design"
+      },
+      {
+        "id": "keyboard",
+        "title": "Complete the flow with a keyboard",
+        "evidence": "Start at the first control. Record focus order, visible focus and whether you can leave an open dialog or menu."
+      },
+      {
+        "id": "announcements",
+        "title": "Listen to one screen reader run",
+        "evidence": "Save the reader and browser versions plus the label, state or error announcement you heard.",
+        "skill": "wshobson/agents/screen-reader-testing"
+      }
+    ]
+  },
+  {
     "slug": "godot-release-checklist",
     "name": "Godot release checklist",
     "blurb": "Test an exported Godot build on the device or browser players will use.",

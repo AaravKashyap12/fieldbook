@@ -378,6 +378,9 @@ input:checked ~ .tick-label { background-size: 100% 1.5px; color: var(--pencil);
 .foot-col a { display: inline-flex; align-items: center; gap: 8px; color: var(--graphite); width: fit-content; }
 .foot-col a:hover { color: var(--ink); }
 .foot-col .icon { width: 16px; height: 16px; }
+.foot-metrics { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; color: var(--graphite); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.foot-metrics strong { color: var(--ink); font-weight: 600; }
+.foot-metrics small { color: var(--pencil); font-size: inherit; white-space: nowrap; }
 .coffee-link .icon { color: var(--blue); }
 .foot-base { display: flex; align-items: center; gap: 16px; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--rule); flex-wrap: wrap; }
 .built { font-weight: 560; font-size: 14px; }

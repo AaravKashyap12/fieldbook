@@ -115,6 +115,7 @@ Open [localhost:4173](http://127.0.0.1:4173). Generated files go into `dist/`, w
 | `npm run check` | Run security assertions, validate content and generated pages, and exercise the MCP server as a child process. |
 | `npm start` | Serve the built site locally. |
 | `npm run sync` | Fetch today's install counts and repository statistics. |
+| `npm run sync:traffic` | Refresh the public opt-in visitor total when GA4 reporting access is configured. |
 | `npm run review` | Refresh automated checks for listed skills. |
 | `npm run discover` | Find unlisted skill folders in selected upstream repositories. |
 | `npm run daily` | Run sync, review, build and check in order. |
@@ -145,7 +146,9 @@ Vercel serves the static site and applies its automatic DDoS mitigation. DNS-onl
 
 `vercel.json` defines the build command, `dist/` output, redirects and security headers. The build checks for configuration drift. For an intentional hosting change, run `npm run build -- --update-vercel`, inspect the generated configuration, run `npm run check` and commit it.
 
-The daily GitHub Action runs on `main`, spaces skills.sh requests and backs off on rate limits, then commits only statistics, review results and generated Vercel configuration after the checks pass. Install growth appears when comparable snapshots exist. Separating CI read/write jobs and adding dependency-update automation remain deferred; see the security record for details.
+The daily GitHub Action runs on `main`, spaces skills.sh requests and backs off on rate limits, then commits statistics, review results and generated Vercel configuration after the checks pass. Install growth appears when comparable snapshots exist. Separating CI read/write jobs and adding dependency-update automation remain deferred; see the security record for details.
+
+The footer displays the latest Google Analytics total for visitors who opted in on `fieldbook.tech`. To enable its daily refresh, turn on the Analytics Data API for a Google Cloud project and grant a service account Viewer access to Fieldbook's GA4 property. Set the repository variable `FIELDBOOK_GA4_PROPERTY_ID` to the numeric property ID. Store the service account JSON in the Actions secret `FIELDBOOK_GA4_SERVICE_ACCOUNT`. The workflow requests the read-only scope and commits just the visitor total and reporting dates to `content/traffic.json`. The footer shows the last successful report through its cutoff date. A successful report is needed before the visitor number appears. [Google Analytics setup](https://developers.google.com/analytics/devguides/reporting/data/v1/quickstart)
 
 The weekly **Discover skill candidates** action checks the repositories and skill folders in [content/discovery-sources.json](content/discovery-sources.json). Its run summary links to unlisted skills at exact upstream commits. Maintainers can also run it on demand. Use [the review checklist](REVIEWING.md) before adding a candidate to the public catalog.
 

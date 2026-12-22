@@ -17,6 +17,7 @@ import { taskGuides, taskUrl, skillsForTask, taskPage } from './lib/tasks.mjs';
 import { loadArticles, articlePage, articleUrl } from './lib/articles.mjs';
 import { discoverySection } from './lib/discovery.mjs';
 import { buildDesign } from './lib/redesign.mjs';
+import { loadTraffic } from './lib/traffic.mjs';
 import { llmsTxt, llmsFull, agentsJson } from './lib/agents.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -24,6 +25,7 @@ const out = path.join(root, 'dist');
 const { entries, originals, categories, kits: kitDefs, snapshots, taxonomy } = await loadContent(root);
 const agents = JSON.parse(await readFile(path.join(root, 'content/agents.json'), 'utf8'));
 const articles = await loadArticles(root);
+const traffic = await loadTraffic(path.join(root, 'content/traffic.json'));
 
 // SKILL.md copies are shown only for Fieldbook originals; community skills link to their source.
 const skillmd = {};
@@ -190,7 +192,7 @@ function originalCard(e, i) {
 }
 
 const originalSection = `<section class="wrap originals" aria-labelledby="orig-title"><div class="section-intro"><h2 id="orig-title" class="section-title">Fieldbook <em>originals</em></h2><p>Read the source and trial notes for each skill.</p></div><ul class="orig-grid">${originals.filter(e => !e.paused).map(originalCard).join('')}</ul>${listNote(originals.filter(e => !e.paused))}</section>`;
-const design = buildDesign({ data: dataExport, entries, categories: stages, taxonomy, kitDefinitions: kits, agents: agents.agents, guides, originals: originalSection });
+const design = buildDesign({ data: dataExport, entries, categories: stages, taxonomy, kitDefinitions: kits, agents: agents.agents, guides, originals: originalSection, traffic });
 function page({ current = '', legacy = true, legacyAssets = legacy, inner = false, bodyClass = '', content, ...metadata }) {
   const active = current === 'directory' ? 'skills' : current;
   const body = legacy ? content : `<main id="main" tabindex="-1">${content}</main>`;

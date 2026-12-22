@@ -9,7 +9,9 @@
   "gamedev-skills/awesome-gamedev-agent-skills": ["skills/godot", "skills/phaser"],
   "grafana/skills": ["skills/grafana-cloud"],
   "greensock/gsap-skills": ["skills"],
+  "jakubkrehel/skills": ["skills"],
   "openai/skills": ["skills/.curated"],
   "remotion-dev/agent-plugin": ["skills"],
-  "supabase/agent-skills": ["skills"]
+  "supabase/agent-skills": ["skills"],
+  "wshobson/agents": ["plugins/ui-design/skills", "plugins/accessibility-compliance/skills"]
 }

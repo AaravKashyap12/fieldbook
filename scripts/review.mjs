@@ -112,7 +112,7 @@ export function check(text, skill) {
 
 export async function reviewEntries(entries, previous, { fetchSource = createReviewFetcher(), checkedAt = new Date().toISOString().slice(0, 10) } = {}) {
   if (!entries.length) throw new Error('Refusing an empty review batch.');
-  const out = {}; let failed = 0; let retained = 0;
+  const out = {}; const failures = []; let retained = 0;
   for (const e of entries) {
     const id = e.id.toLowerCase();
     try {
@@ -125,7 +125,7 @@ export async function reviewEntries(entries, previous, { fetchSource = createRev
         ...(revision ? { revision, pinnedSource: sourceUrl(e, revision) } : {}) };
     } catch (error) {
       if (!(error instanceof FetchFailure)) throw error;
-      failed += 1;
+      failures.push(`${e.id}: ${error.kind}`);
       const prior = previous[id];
       if (error.retryable && prior?.source === sourceUrl(e) && !reviewState(prior, e).paused) {
         out[id] = { ...prior, retained: true, lastAttemptAt: checkedAt, fetchError: error.kind };
@@ -138,7 +138,10 @@ export async function reviewEntries(entries, previous, { fetchSource = createRev
   }
   // Abort before replacing review.json. The daily step fails and its subsequent
   // commit step cannot run; stats already written in the runner are not pushed.
-  if (failed * 10 > entries.length) throw new Error(`Review outage: ${failed}/${entries.length} fetches failed (>10%); review.json not written, no daily commit.`);
+  const failed = failures.length;
+  if (failed * 10 > entries.length) {
+    throw new Error(`Review outage: ${failed}/${entries.length} fetches failed (>10%); review.json not written, no daily commit.\n${failures.join('\n')}`);
+  }
   return { reviews: out, failed, retained };
 }
 

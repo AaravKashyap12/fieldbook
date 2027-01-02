@@ -31,6 +31,17 @@ let result=await reviewEntries(batch,previous,{checkedAt,fetchSource:async e=>{i
 equal(result.failed,1);equal(result.retained,1);equal(result.reviews[batch[0].id].sha256,good.sha256);equal(result.reviews[batch[0].id].checkedAt,good.checkedAt);ok(result.reviews[batch[0].id].retained,'Exactly10% failures retain good cache');
 const before=JSON.stringify(previous);
 await assert.rejects(()=>reviewEntries(batch,previous,{fetchSource:async e=>{if(/-[01]$/.test(e.id))throw new FetchFailure('http-503',true);return {text};}}),/>10%/);assertions++;equal(JSON.stringify(previous),before,'Outage abort cannot mutate prior reviews');
+await assert.rejects(() => reviewEntries(batch, previous, { fetchSource: async e => {
+  if (e === batch[0]) throw new FetchFailure('http-404');
+  if (e === batch[1]) throw new FetchFailure('network', true);
+  return { text };
+} }), error => {
+  assert.match(error.message, /2\/10 fetches failed/);
+  assert.match(error.message, /owner\/repo\/sample-0: http-404/);
+  assert.match(error.message, /owner\/repo\/sample-1: network/);
+  return true;
+});
+assertions++;
 for(const kind of ['http-404','http-429','response-too-large']){
  result=await reviewEntries(batch,previous,{fetchSource:async e=>{if(e.id.endsWith('-0'))throw new FetchFailure(kind,false);return {text};}});
  equal(result.retained,0);equal(result.reviews[batch[0].id].status,'unavailable');

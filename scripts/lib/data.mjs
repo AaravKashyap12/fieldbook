@@ -4,7 +4,7 @@
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { count, deltaValue, day as validDay, reviewState } from './security.mjs';
-import { isRevision, reviewedRevision } from './revisions.mjs';
+import { isRevision, reviewedRevision, upstreamRepo } from './revisions.mjs';
 
 const json = async file => JSON.parse(await readFile(file, 'utf8'));
 const optional = async (file, fallback) => { try { return await json(file); } catch { return fallback; } };
@@ -75,7 +75,7 @@ export async function loadContent(root) {
   };
   const fromCommunity = e => {
     const [owner, repoName, skill] = e.id.split('/');
-    const repo = `${owner}/${repoName}`;
+    const repo = upstreamRepo(`${owner}/${repoName}`);
     return { ...e, owner, repo, skill, original: false, install: installCommand(repo, skill) };
   };
 
@@ -91,6 +91,7 @@ export async function loadContent(root) {
     return {
       ...e, revision, install: revision ? installCommand(e.repo, e.skill, revision) : e.install, author, categoryInfo: category, url: entryUrl(e.owner, e.skill), taskInfo: tasks, stackInfo: stack,
       source: e.original ? 'original' : author.official ? 'official' : 'community',
+      upstreamId: `${e.repo}/${e.skill}`.toLowerCase(),
       repoUrl: `https://github.com/${e.repo}`, sourceUrl: `https://github.com/${e.repo}/blob/${revision || 'HEAD'}/${e.path}`,
       stats: stat(e.id, e.repo), review: review[e.id.toLowerCase()] || null,
       ...reviewState(review[e.id.toLowerCase()], e)

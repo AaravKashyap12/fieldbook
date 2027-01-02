@@ -1938,7 +1938,7 @@
   },
   {
     "id": "jeffallan/claude-skills/debugging-wizard",
-    "path": "skills/debugging-wizard/SKILL.md",
+    "path": "plugin/skills/debugging-wizard/SKILL.md",
     "name": "Debugging wizard",
     "category": "debug",
     "license": "MIT",
@@ -1962,7 +1962,7 @@
   },
   {
     "id": "jeffallan/claude-skills/code-reviewer",
-    "path": "skills/code-reviewer/SKILL.md",
+    "path": "plugin/skills/code-reviewer/SKILL.md",
     "name": "Code reviewer",
     "category": "review",
     "license": "MIT",
@@ -1977,7 +1977,7 @@
   },
   {
     "id": "jeffallan/claude-skills/chaos-engineer",
-    "path": "skills/chaos-engineer/SKILL.md",
+    "path": "plugin/skills/chaos-engineer/SKILL.md",
     "name": "Chaos Engineer",
     "category": "performance",
     "license": "MIT",
@@ -1998,7 +1998,7 @@
   },
   {
     "id": "jeffallan/claude-skills/devops-engineer",
-    "path": "skills/devops-engineer/SKILL.md",
+    "path": "plugin/skills/devops-engineer/SKILL.md",
     "name": "DevOps Engineer",
     "category": "ship",
     "license": "MIT",
@@ -2020,7 +2020,7 @@
   },
   {
     "id": "jeffallan/claude-skills/mcp-developer",
-    "path": "skills/mcp-developer/SKILL.md",
+    "path": "plugin/skills/mcp-developer/SKILL.md",
     "name": "MCP Developer",
     "category": "agents",
     "license": "MIT",
@@ -2041,7 +2041,7 @@
   },
   {
     "id": "jeffallan/claude-skills/secure-code-guardian",
-    "path": "skills/secure-code-guardian/SKILL.md",
+    "path": "plugin/skills/secure-code-guardian/SKILL.md",
     "name": "Secure Code Guardian",
     "category": "security",
     "license": "MIT",

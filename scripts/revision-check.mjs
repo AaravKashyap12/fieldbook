@@ -77,6 +77,18 @@ const fixture = await mkdtemp(path.join(tmpdir(), 'fieldbook-revisions-'));
 try {
   for (const name of ['assets', 'content', 'scripts', 'package.json', 'vercel.json']) await cp(path.join(root, name), path.join(fixture, name), { recursive: true });
   const { entries, kits } = await loadContent(root);
+  // An upstream rename must not break kit references, public URLs or MCP IDs.
+  for (const [id, repo] of [
+    ['affaan-m/everything-claude-code/e2e-testing', 'affaan-m/ECC'],
+    ['get-convex/templates/convex', 'convex/templates']
+  ]) {
+    const moved = entries.find(e => e.id === id);
+    assert.equal(moved.repo, repo);
+    assert.equal(moved.upstreamId, `${repo}/${moved.skill}`.toLowerCase());
+    assert.equal(moved.url, `/skills/${id.split('/')[0]}/${moved.skill}/`);
+    assert.ok(moved.install.includes(repo));
+    assert.equal(sourceUrl(moved, revision), `https://raw.githubusercontent.com/${repo}/${revision}/${moved.path}`);
+  }
   const reviews = JSON.parse(await readFile(path.join(fixture, 'content/review.json'), 'utf8'));
   const original = entries.find(e => e.original && !e.paused);
   const community = entries.find(e => !e.original && !e.paused && kits.some(k => k.ids.includes(e.id)));

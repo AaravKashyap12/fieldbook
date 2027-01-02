@@ -40,10 +40,10 @@ const { entries } = await loadContent(root);
 const installs = {};
 const missing = [];
 for (const e of entries) {
-  const params = new URLSearchParams({ q: e.skill, owner: e.owner, limit: '20' });
+  const params = new URLSearchParams({ q: e.skill, owner: e.repo.split('/')[0], limit: '20' });
   try {
     const data = await getJson(`https://skills.sh/api/search?${params}`);
-    const hit = (data.skills || []).find(s => String(s.id).toLowerCase() === e.id.toLowerCase());
+    const hit = (data.skills || []).find(s => String(s.id).toLowerCase() === e.upstreamId);
     if (hit && count(hit.installs) != null) installs[e.id.toLowerCase()] = count(hit.installs);
     else missing.push(e.id);
   } catch (err) {

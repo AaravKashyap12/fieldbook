@@ -1,21 +1,21 @@
 {
  "aaravkashyap12/advise-project-approach/advise-project-approach": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/AaravKashyap12/advise-project-approach/HEAD/skills/advise-project-approach/SKILL.md",
   "status": "current",
-  "lines": 432,
+  "lines": 56,
   "name": "advise-project-approach",
-  "descriptionLength": 634,
+  "descriptionLength": 504,
   "findings": [],
   "problems": [],
-  "sha256": "351900224c087a4c0d97eb642699b1fa2dc82dee09bb83004bba1ae05cdc6484",
-  "revision": "699110d5eba2e091eb243d742f83786eff35a95e",
-  "pinnedSource": "https://raw.githubusercontent.com/AaravKashyap12/advise-project-approach/699110d5eba2e091eb243d742f83786eff35a95e/skills/advise-project-approach/SKILL.md"
+  "sha256": "9f2b9ca281a235118c51b8da85b8887fff23f238d9fd3826227f78a1f9ad2d08",
+  "revision": "2b15a9bc99be25018c1d0e6851b816c81be5c36e",
+  "pinnedSource": "https://raw.githubusercontent.com/AaravKashyap12/advise-project-approach/2b15a9bc99be25018c1d0e6851b816c81be5c36e/skills/advise-project-approach/SKILL.md"
  },
  "aaravkashyap12/lean-engineering/lean-engineering": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/AaravKashyap12/lean-engineering/HEAD/lean-engineering/SKILL.md",
   "status": "current",
   "lines": 112,
@@ -28,8 +28,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/AaravKashyap12/lean-engineering/b2b8f4e7f9477f998ca3c1416706987cc9351f53/lean-engineering/SKILL.md"
  },
  "aaravkashyap12/secure-launch/secure-launch": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/AaravKashyap12/secure-launch/HEAD/secure-launch/SKILL.md",
   "status": "current",
   "lines": 53,
@@ -42,8 +42,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/AaravKashyap12/secure-launch/389610e3efc6be85a34555110c3ce69e9195a699/secure-launch/SKILL.md"
  },
  "mattpocock/skills/grilling": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/mattpocock/skills/HEAD/skills/productivity/grilling/SKILL.md",
   "status": "current",
   "lines": 31,
@@ -52,12 +52,12 @@
   "findings": [],
   "problems": [],
   "sha256": "f0596f6b01bf15857a2f237f1243cb70e38663d6bf44f13955c83fb0263ca5bb",
-  "revision": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
-  "pinnedSource": "https://raw.githubusercontent.com/mattpocock/skills/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/productivity/grilling/SKILL.md"
+  "revision": "03e803c058c5ce2c73de44cf0ebadb3945e136a4",
+  "pinnedSource": "https://raw.githubusercontent.com/mattpocock/skills/03e803c058c5ce2c73de44cf0ebadb3945e136a4/skills/productivity/grilling/SKILL.md"
  },
  "mattpocock/skills/to-spec": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/mattpocock/skills/HEAD/skills/engineering/to-spec/SKILL.md",
   "status": "current",
   "lines": 76,
@@ -66,12 +66,12 @@
   "findings": [],
   "problems": [],
   "sha256": "43ad9cf318e5e7d3d1fa360253a37021796dc87a0c2e595ad262661a10f85088",
-  "revision": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
-  "pinnedSource": "https://raw.githubusercontent.com/mattpocock/skills/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/to-spec/SKILL.md"
+  "revision": "03e803c058c5ce2c73de44cf0ebadb3945e136a4",
+  "pinnedSource": "https://raw.githubusercontent.com/mattpocock/skills/03e803c058c5ce2c73de44cf0ebadb3945e136a4/skills/engineering/to-spec/SKILL.md"
  },
  "mattpocock/skills/domain-modeling": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/mattpocock/skills/HEAD/skills/engineering/domain-modeling/SKILL.md",
   "status": "current",
   "lines": 79,
@@ -80,26 +80,26 @@
   "findings": [],
   "problems": [],
   "sha256": "52fa37ac49e192742ebb8b58fae5cc32d06f6a634b02ea6ea546afbd704778a3",
-  "revision": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
-  "pinnedSource": "https://raw.githubusercontent.com/mattpocock/skills/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/domain-modeling/SKILL.md"
+  "revision": "03e803c058c5ce2c73de44cf0ebadb3945e136a4",
+  "pinnedSource": "https://raw.githubusercontent.com/mattpocock/skills/03e803c058c5ce2c73de44cf0ebadb3945e136a4/skills/engineering/domain-modeling/SKILL.md"
  },
  "mattpocock/skills/improve-codebase-architecture": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/mattpocock/skills/HEAD/skills/engineering/improve-codebase-architecture/SKILL.md",
   "status": "current",
-  "lines": 72,
+  "lines": 71,
   "name": "improve-codebase-architecture",
   "descriptionLength": 125,
   "findings": [],
   "problems": [],
-  "sha256": "8617e4fe3fcbf5d5bcdd21999165cf72573c25b61e545779c84acdd76c8309f2",
-  "revision": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
-  "pinnedSource": "https://raw.githubusercontent.com/mattpocock/skills/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/improve-codebase-architecture/SKILL.md"
+  "sha256": "22f63723ec822a885d1ff2b7b3a41bf0573a6262969cb1ac2201949a72bb3f4b",
+  "revision": "03e803c058c5ce2c73de44cf0ebadb3945e136a4",
+  "pinnedSource": "https://raw.githubusercontent.com/mattpocock/skills/03e803c058c5ce2c73de44cf0ebadb3945e136a4/skills/engineering/improve-codebase-architecture/SKILL.md"
  },
  "obra/superpowers/brainstorming": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/obra/superpowers/HEAD/skills/brainstorming/SKILL.md",
   "status": "current",
   "lines": 356,
@@ -112,8 +112,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/skills/brainstorming/SKILL.md"
  },
  "obra/superpowers/writing-plans": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/obra/superpowers/HEAD/skills/writing-plans/SKILL.md",
   "status": "current",
   "lines": 205,
@@ -126,8 +126,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/skills/writing-plans/SKILL.md"
  },
  "addyosmani/agent-skills/planning-and-task-breakdown": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/addyosmani/agent-skills/HEAD/skills/planning-and-task-breakdown/SKILL.md",
   "status": "current",
   "lines": 260,
@@ -136,12 +136,12 @@
   "findings": [],
   "problems": [],
   "sha256": "79a81f25f4e32ad94fb654e6fa85f63cc69455f1ff2edc8704647d4e0d6c23e1",
-  "revision": "702dac3bb2282d8c88c003acb15070e21331cd08",
-  "pinnedSource": "https://raw.githubusercontent.com/addyosmani/agent-skills/702dac3bb2282d8c88c003acb15070e21331cd08/skills/planning-and-task-breakdown/SKILL.md"
+  "revision": "abeb209c43eb9fff62ab078d48c16d8d11d6257c",
+  "pinnedSource": "https://raw.githubusercontent.com/addyosmani/agent-skills/abeb209c43eb9fff62ab078d48c16d8d11d6257c/skills/planning-and-task-breakdown/SKILL.md"
  },
  "addyosmani/agent-skills/api-and-interface-design": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/addyosmani/agent-skills/HEAD/skills/api-and-interface-design/SKILL.md",
   "status": "current",
   "lines": 378,
@@ -150,12 +150,12 @@
   "findings": [],
   "problems": [],
   "sha256": "4c26e25ed6bdb60001aba81d5f106751fccc8e5830343c0989c7a0d04f4250db",
-  "revision": "702dac3bb2282d8c88c003acb15070e21331cd08",
-  "pinnedSource": "https://raw.githubusercontent.com/addyosmani/agent-skills/702dac3bb2282d8c88c003acb15070e21331cd08/skills/api-and-interface-design/SKILL.md"
+  "revision": "abeb209c43eb9fff62ab078d48c16d8d11d6257c",
+  "pinnedSource": "https://raw.githubusercontent.com/addyosmani/agent-skills/abeb209c43eb9fff62ab078d48c16d8d11d6257c/skills/api-and-interface-design/SKILL.md"
  },
  "addyosmani/agent-skills/documentation-and-adrs": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/addyosmani/agent-skills/HEAD/skills/documentation-and-adrs/SKILL.md",
   "status": "current",
   "lines": 325,
@@ -164,12 +164,12 @@
   "findings": [],
   "problems": [],
   "sha256": "e346deb22a9aa12f1983663a8c36b463f6a3ab4281d9005f3a03f86b99e5cad9",
-  "revision": "702dac3bb2282d8c88c003acb15070e21331cd08",
-  "pinnedSource": "https://raw.githubusercontent.com/addyosmani/agent-skills/702dac3bb2282d8c88c003acb15070e21331cd08/skills/documentation-and-adrs/SKILL.md"
+  "revision": "abeb209c43eb9fff62ab078d48c16d8d11d6257c",
+  "pinnedSource": "https://raw.githubusercontent.com/addyosmani/agent-skills/abeb209c43eb9fff62ab078d48c16d8d11d6257c/skills/documentation-and-adrs/SKILL.md"
  },
  "mattpocock/skills/tdd": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/mattpocock/skills/HEAD/skills/engineering/tdd/SKILL.md",
   "status": "current",
   "lines": 40,
@@ -178,12 +178,12 @@
   "findings": [],
   "problems": [],
   "sha256": "b180fc844c93498d5b159496f6b6a8c70c91fcf758119b3a1d3137d67c3c55de",
-  "revision": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
-  "pinnedSource": "https://raw.githubusercontent.com/mattpocock/skills/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/tdd/SKILL.md"
+  "revision": "03e803c058c5ce2c73de44cf0ebadb3945e136a4",
+  "pinnedSource": "https://raw.githubusercontent.com/mattpocock/skills/03e803c058c5ce2c73de44cf0ebadb3945e136a4/skills/engineering/tdd/SKILL.md"
  },
  "obra/superpowers/test-driven-development": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/obra/superpowers/HEAD/skills/test-driven-development/SKILL.md",
   "status": "current",
   "lines": 331,
@@ -196,8 +196,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/skills/test-driven-development/SKILL.md"
  },
  "addyosmani/agent-skills/incremental-implementation": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/addyosmani/agent-skills/HEAD/skills/incremental-implementation/SKILL.md",
   "status": "current",
   "lines": 250,
@@ -206,12 +206,12 @@
   "findings": [],
   "problems": [],
   "sha256": "91364c5768309c0787a17f017de877cab40d199f1c2f320b007fc1f05188da72",
-  "revision": "702dac3bb2282d8c88c003acb15070e21331cd08",
-  "pinnedSource": "https://raw.githubusercontent.com/addyosmani/agent-skills/702dac3bb2282d8c88c003acb15070e21331cd08/skills/incremental-implementation/SKILL.md"
+  "revision": "abeb209c43eb9fff62ab078d48c16d8d11d6257c",
+  "pinnedSource": "https://raw.githubusercontent.com/addyosmani/agent-skills/abeb209c43eb9fff62ab078d48c16d8d11d6257c/skills/incremental-implementation/SKILL.md"
  },
  "addyosmani/agent-skills/code-simplification": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/addyosmani/agent-skills/HEAD/skills/code-simplification/SKILL.md",
   "status": "current",
   "lines": 332,
@@ -219,13 +219,13 @@
   "descriptionLength": 418,
   "findings": [],
   "problems": [],
-  "sha256": "e13b433345e6bf425c3625442ac1b3507b371c18d7ea3e3db822da7a7f742a29",
-  "revision": "702dac3bb2282d8c88c003acb15070e21331cd08",
-  "pinnedSource": "https://raw.githubusercontent.com/addyosmani/agent-skills/702dac3bb2282d8c88c003acb15070e21331cd08/skills/code-simplification/SKILL.md"
+  "sha256": "da3d7cca5453e830f7822f31cb17d8ba7e41fd50cca1cb21e6395783cb36dcf3",
+  "revision": "abeb209c43eb9fff62ab078d48c16d8d11d6257c",
+  "pinnedSource": "https://raw.githubusercontent.com/addyosmani/agent-skills/abeb209c43eb9fff62ab078d48c16d8d11d6257c/skills/code-simplification/SKILL.md"
  },
  "mattpocock/skills/diagnosing-bugs": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/mattpocock/skills/HEAD/skills/engineering/diagnosing-bugs/SKILL.md",
   "status": "current",
   "lines": 139,
@@ -234,12 +234,12 @@
   "findings": [],
   "problems": [],
   "sha256": "849198df88cdb65fd0d97236604c1fca7ff2f22d2f705f9724a800d0266b118d",
-  "revision": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
-  "pinnedSource": "https://raw.githubusercontent.com/mattpocock/skills/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/diagnosing-bugs/SKILL.md"
+  "revision": "03e803c058c5ce2c73de44cf0ebadb3945e136a4",
+  "pinnedSource": "https://raw.githubusercontent.com/mattpocock/skills/03e803c058c5ce2c73de44cf0ebadb3945e136a4/skills/engineering/diagnosing-bugs/SKILL.md"
  },
  "obra/superpowers/systematic-debugging": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/obra/superpowers/HEAD/skills/systematic-debugging/SKILL.md",
   "status": "current",
   "lines": 284,
@@ -257,8 +257,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/SKILL.md"
  },
  "obra/superpowers/verification-before-completion": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/obra/superpowers/HEAD/skills/verification-before-completion/SKILL.md",
   "status": "current",
   "lines": 121,
@@ -271,22 +271,22 @@
   "pinnedSource": "https://raw.githubusercontent.com/obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/skills/verification-before-completion/SKILL.md"
  },
  "addyosmani/agent-skills/debugging-and-error-recovery": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/addyosmani/agent-skills/HEAD/skills/debugging-and-error-recovery/SKILL.md",
   "status": "current",
-  "lines": 303,
+  "lines": 308,
   "name": "debugging-and-error-recovery",
   "descriptionLength": 599,
   "findings": [],
   "problems": [],
-  "sha256": "1d3cf0730acb9d03f924689c9cde5f4f1afdc3d05cc6153a5e318299f8aa8db4",
-  "revision": "702dac3bb2282d8c88c003acb15070e21331cd08",
-  "pinnedSource": "https://raw.githubusercontent.com/addyosmani/agent-skills/702dac3bb2282d8c88c003acb15070e21331cd08/skills/debugging-and-error-recovery/SKILL.md"
+  "sha256": "146313fe5b5091d583f63a39d0ca8fc69f65ad87e88c58c950a06639c190292f",
+  "revision": "abeb209c43eb9fff62ab078d48c16d8d11d6257c",
+  "pinnedSource": "https://raw.githubusercontent.com/addyosmani/agent-skills/abeb209c43eb9fff62ab078d48c16d8d11d6257c/skills/debugging-and-error-recovery/SKILL.md"
  },
  "addyosmani/agent-skills/browser-testing-with-devtools": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/addyosmani/agent-skills/HEAD/skills/browser-testing-with-devtools/SKILL.md",
   "status": "current",
   "lines": 320,
@@ -295,12 +295,12 @@
   "findings": [],
   "problems": [],
   "sha256": "16375691721c2dd26b36037d2090509ea5c10628f336161a591900e25ca3fd00",
-  "revision": "702dac3bb2282d8c88c003acb15070e21331cd08",
-  "pinnedSource": "https://raw.githubusercontent.com/addyosmani/agent-skills/702dac3bb2282d8c88c003acb15070e21331cd08/skills/browser-testing-with-devtools/SKILL.md"
+  "revision": "abeb209c43eb9fff62ab078d48c16d8d11d6257c",
+  "pinnedSource": "https://raw.githubusercontent.com/addyosmani/agent-skills/abeb209c43eb9fff62ab078d48c16d8d11d6257c/skills/browser-testing-with-devtools/SKILL.md"
  },
  "anthropics/skills/webapp-testing": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/anthropics/skills/HEAD/skills/webapp-testing/SKILL.md",
   "status": "current",
   "lines": 96,
@@ -313,8 +313,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/anthropics/skills/719bc4d770751e89b8937629f83a2f87bcdef070/skills/webapp-testing/SKILL.md"
  },
  "mattpocock/skills/code-review": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/mattpocock/skills/HEAD/skills/engineering/code-review/SKILL.md",
   "status": "current",
   "lines": 90,
@@ -323,12 +323,12 @@
   "findings": [],
   "problems": [],
   "sha256": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
-  "revision": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
-  "pinnedSource": "https://raw.githubusercontent.com/mattpocock/skills/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/code-review/SKILL.md"
+  "revision": "03e803c058c5ce2c73de44cf0ebadb3945e136a4",
+  "pinnedSource": "https://raw.githubusercontent.com/mattpocock/skills/03e803c058c5ce2c73de44cf0ebadb3945e136a4/skills/engineering/code-review/SKILL.md"
  },
  "obra/superpowers/requesting-code-review": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/obra/superpowers/HEAD/skills/requesting-code-review/SKILL.md",
   "status": "current",
   "lines": 70,
@@ -341,8 +341,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/skills/requesting-code-review/SKILL.md"
  },
  "obra/superpowers/receiving-code-review": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/obra/superpowers/HEAD/skills/receiving-code-review/SKILL.md",
   "status": "current",
   "lines": 206,
@@ -355,8 +355,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/skills/receiving-code-review/SKILL.md"
  },
  "addyosmani/agent-skills/code-review-and-quality": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/addyosmani/agent-skills/HEAD/skills/code-review-and-quality/SKILL.md",
   "status": "current",
   "lines": 404,
@@ -365,12 +365,12 @@
   "findings": [],
   "problems": [],
   "sha256": "56a436f56ccc9863081f57ea779f7a8c5b043eab13c3031240d23582d849313d",
-  "revision": "702dac3bb2282d8c88c003acb15070e21331cd08",
-  "pinnedSource": "https://raw.githubusercontent.com/addyosmani/agent-skills/702dac3bb2282d8c88c003acb15070e21331cd08/skills/code-review-and-quality/SKILL.md"
+  "revision": "abeb209c43eb9fff62ab078d48c16d8d11d6257c",
+  "pinnedSource": "https://raw.githubusercontent.com/addyosmani/agent-skills/abeb209c43eb9fff62ab078d48c16d8d11d6257c/skills/code-review-and-quality/SKILL.md"
  },
  "getsentry/skills/code-review": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/getsentry/skills/HEAD/skills/code-review/SKILL.md",
   "status": "current",
   "lines": 103,
@@ -383,8 +383,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/getsentry/skills/6bc9c0e69772c3511c424a063e78f396566927dd/skills/code-review/SKILL.md"
  },
  "addyosmani/agent-skills/security-and-hardening": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/addyosmani/agent-skills/HEAD/skills/security-and-hardening/SKILL.md",
   "status": "current",
   "lines": 217,
@@ -392,13 +392,13 @@
   "descriptionLength": 600,
   "findings": [],
   "problems": [],
-  "sha256": "61eb8050566ffab5ab0f891c247cacae615f685b83f0d9e02283561761ea692b",
-  "revision": "702dac3bb2282d8c88c003acb15070e21331cd08",
-  "pinnedSource": "https://raw.githubusercontent.com/addyosmani/agent-skills/702dac3bb2282d8c88c003acb15070e21331cd08/skills/security-and-hardening/SKILL.md"
+  "sha256": "a2b4fa196f1122f1102a03ef35729eb2c0fe54e9b161c657c6bba0ba138cab59",
+  "revision": "abeb209c43eb9fff62ab078d48c16d8d11d6257c",
+  "pinnedSource": "https://raw.githubusercontent.com/addyosmani/agent-skills/abeb209c43eb9fff62ab078d48c16d8d11d6257c/skills/security-and-hardening/SKILL.md"
  },
  "openai/skills/security-threat-model": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/openai/skills/HEAD/skills/.curated/security-threat-model/SKILL.md",
   "status": "current",
   "lines": 82,
@@ -411,8 +411,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/openai/skills/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-threat-model/SKILL.md"
  },
  "trailofbits/skills/audit-context-building": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/trailofbits/skills/HEAD/plugins/audit-context-building/skills/audit-context-building/SKILL.md",
   "status": "current",
   "lines": 73,
@@ -425,8 +425,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/trailofbits/skills/c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5/plugins/audit-context-building/skills/audit-context-building/SKILL.md"
  },
  "addyosmani/agent-skills/performance-optimization": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/addyosmani/agent-skills/HEAD/skills/performance-optimization/SKILL.md",
   "status": "current",
   "lines": 268,
@@ -435,12 +435,12 @@
   "findings": [],
   "problems": [],
   "sha256": "4faf8222e2f1adf55458501bb3ab16fee81b229041421a8b733feb545af26853",
-  "revision": "702dac3bb2282d8c88c003acb15070e21331cd08",
-  "pinnedSource": "https://raw.githubusercontent.com/addyosmani/agent-skills/702dac3bb2282d8c88c003acb15070e21331cd08/skills/performance-optimization/SKILL.md"
+  "revision": "abeb209c43eb9fff62ab078d48c16d8d11d6257c",
+  "pinnedSource": "https://raw.githubusercontent.com/addyosmani/agent-skills/abeb209c43eb9fff62ab078d48c16d8d11d6257c/skills/performance-optimization/SKILL.md"
  },
  "cloudflare/skills/web-perf": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/cloudflare/skills/HEAD/skills/web-perf/SKILL.md",
   "status": "current",
   "lines": 206,
@@ -453,22 +453,22 @@
   "pinnedSource": "https://raw.githubusercontent.com/cloudflare/skills/632f781b4a1f889050af7dbf70e83375135ba1ad/skills/web-perf/SKILL.md"
  },
  "addyosmani/agent-skills/ci-cd-and-automation": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/addyosmani/agent-skills/HEAD/skills/ci-cd-and-automation/SKILL.md",
   "status": "current",
-  "lines": 398,
+  "lines": 405,
   "name": "ci-cd-and-automation",
   "descriptionLength": 207,
   "findings": [],
   "problems": [],
-  "sha256": "4258e51435b3c3db19450a83930ae38dc5e868bcc145f8ed1fff6baa52980a6a",
-  "revision": "702dac3bb2282d8c88c003acb15070e21331cd08",
-  "pinnedSource": "https://raw.githubusercontent.com/addyosmani/agent-skills/702dac3bb2282d8c88c003acb15070e21331cd08/skills/ci-cd-and-automation/SKILL.md"
+  "sha256": "2b50235b7747849954d844de7730f6dea2e7905cc745bd6cbd4d8770aa45d5d1",
+  "revision": "abeb209c43eb9fff62ab078d48c16d8d11d6257c",
+  "pinnedSource": "https://raw.githubusercontent.com/addyosmani/agent-skills/abeb209c43eb9fff62ab078d48c16d8d11d6257c/skills/ci-cd-and-automation/SKILL.md"
  },
  "addyosmani/agent-skills/git-workflow-and-versioning": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/addyosmani/agent-skills/HEAD/skills/git-workflow-and-versioning/SKILL.md",
   "status": "current",
   "lines": 361,
@@ -477,12 +477,12 @@
   "findings": [],
   "problems": [],
   "sha256": "eda099c54b9fd33ae280b315dba346d6ef56f3cba93f5f1940b71888ef794dd1",
-  "revision": "702dac3bb2282d8c88c003acb15070e21331cd08",
-  "pinnedSource": "https://raw.githubusercontent.com/addyosmani/agent-skills/702dac3bb2282d8c88c003acb15070e21331cd08/skills/git-workflow-and-versioning/SKILL.md"
+  "revision": "abeb209c43eb9fff62ab078d48c16d8d11d6257c",
+  "pinnedSource": "https://raw.githubusercontent.com/addyosmani/agent-skills/abeb209c43eb9fff62ab078d48c16d8d11d6257c/skills/git-workflow-and-versioning/SKILL.md"
  },
  "addyosmani/agent-skills/shipping-and-launch": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/addyosmani/agent-skills/HEAD/skills/shipping-and-launch/SKILL.md",
   "status": "current",
   "lines": 339,
@@ -491,14 +491,14 @@
   "findings": [],
   "problems": [],
   "sha256": "ba569d7e9252c3c946794fd310dff3adc5361ba16e8062a03a8ae73a9fe84b08",
-  "revision": "702dac3bb2282d8c88c003acb15070e21331cd08",
-  "pinnedSource": "https://raw.githubusercontent.com/addyosmani/agent-skills/702dac3bb2282d8c88c003acb15070e21331cd08/skills/shipping-and-launch/SKILL.md"
+  "revision": "abeb209c43eb9fff62ab078d48c16d8d11d6257c",
+  "pinnedSource": "https://raw.githubusercontent.com/addyosmani/agent-skills/abeb209c43eb9fff62ab078d48c16d8d11d6257c/skills/shipping-and-launch/SKILL.md"
  },
  "mattpocock/skills/setup-pre-commit": {
   "status": "unavailable",
   "source": "https://raw.githubusercontent.com/mattpocock/skills/HEAD/skills/misc/setup-pre-commit/SKILL.md",
   "checkedAt": null,
-  "lastAttemptAt": "2026-12-26",
+  "lastAttemptAt": "2027-01-02",
   "sha256": null,
   "lines": 0,
   "findings": [],
@@ -508,8 +508,8 @@
   "fetchError": "http-404"
  },
  "mattpocock/skills/git-guardrails-claude-code": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/mattpocock/skills/HEAD/skills/misc/git-guardrails-claude-code/SKILL.md",
   "status": "current",
   "lines": 96,
@@ -523,14 +523,14 @@
   ],
   "problems": [],
   "sha256": "69b291d655626a01602b998a1836fcb93c058ede68dfafddfd71e87f17074764",
-  "revision": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
-  "pinnedSource": "https://raw.githubusercontent.com/mattpocock/skills/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/misc/git-guardrails-claude-code/SKILL.md"
+  "revision": "03e803c058c5ce2c73de44cf0ebadb3945e136a4",
+  "pinnedSource": "https://raw.githubusercontent.com/mattpocock/skills/03e803c058c5ce2c73de44cf0ebadb3945e136a4/skills/misc/git-guardrails-claude-code/SKILL.md"
  },
  "mattpocock/skills/resolving-merge-conflicts": {
   "status": "unavailable",
   "source": "https://raw.githubusercontent.com/mattpocock/skills/HEAD/skills/engineering/resolving-merge-conflicts/SKILL.md",
   "checkedAt": null,
-  "lastAttemptAt": "2026-12-26",
+  "lastAttemptAt": "2027-01-02",
   "sha256": null,
   "lines": 0,
   "findings": [],
@@ -540,8 +540,8 @@
   "fetchError": "http-404"
  },
  "obra/superpowers/using-git-worktrees": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/obra/superpowers/HEAD/skills/using-git-worktrees/SKILL.md",
   "status": "current",
   "lines": 191,
@@ -554,8 +554,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/skills/using-git-worktrees/SKILL.md"
  },
  "warpdotdev/common-skills/diagnose-ci-failures": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/warpdotdev/common-skills/HEAD/.agents/skills/diagnose-ci-failures/SKILL.md",
   "status": "current",
   "lines": 114,
@@ -564,12 +564,12 @@
   "findings": [],
   "problems": [],
   "sha256": "eacf6cc68063d5c92e1d0a87051b4c5cdd0a18cf8931cb4def3ae541808ddfc8",
-  "revision": "9b5c6382de5459fcb7aeb9a8de4aa9bb9a821e9d",
-  "pinnedSource": "https://raw.githubusercontent.com/warpdotdev/common-skills/9b5c6382de5459fcb7aeb9a8de4aa9bb9a821e9d/.agents/skills/diagnose-ci-failures/SKILL.md"
+  "revision": "93b2f90e24e76dace6a7edcaeb6cd3d059b93f46",
+  "pinnedSource": "https://raw.githubusercontent.com/warpdotdev/common-skills/93b2f90e24e76dace6a7edcaeb6cd3d059b93f46/.agents/skills/diagnose-ci-failures/SKILL.md"
  },
  "obra/superpowers/dispatching-parallel-agents": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/obra/superpowers/HEAD/skills/dispatching-parallel-agents/SKILL.md",
   "status": "current",
   "lines": 168,
@@ -582,8 +582,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/skills/dispatching-parallel-agents/SKILL.md"
  },
  "addyosmani/agent-skills/context-engineering": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/addyosmani/agent-skills/HEAD/skills/context-engineering/SKILL.md",
   "status": "current",
   "lines": 356,
@@ -592,12 +592,12 @@
   "findings": [],
   "problems": [],
   "sha256": "aaa46e0956c9c46a303772134fde44aab75db05a36b851b0b72526fb545650a7",
-  "revision": "702dac3bb2282d8c88c003acb15070e21331cd08",
-  "pinnedSource": "https://raw.githubusercontent.com/addyosmani/agent-skills/702dac3bb2282d8c88c003acb15070e21331cd08/skills/context-engineering/SKILL.md"
+  "revision": "abeb209c43eb9fff62ab078d48c16d8d11d6257c",
+  "pinnedSource": "https://raw.githubusercontent.com/addyosmani/agent-skills/abeb209c43eb9fff62ab078d48c16d8d11d6257c/skills/context-engineering/SKILL.md"
  },
  "anthropics/skills/skill-creator": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/anthropics/skills/HEAD/skills/skill-creator/SKILL.md",
   "status": "current",
   "lines": 486,
@@ -610,8 +610,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/anthropics/skills/719bc4d770751e89b8937629f83a2f87bcdef070/skills/skill-creator/SKILL.md"
  },
  "anthropics/skills/mcp-builder": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/anthropics/skills/HEAD/skills/mcp-builder/SKILL.md",
   "status": "current",
   "lines": 253,
@@ -624,8 +624,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/anthropics/skills/719bc4d770751e89b8937629f83a2f87bcdef070/skills/mcp-builder/SKILL.md"
  },
  "supabase/agent-skills/supabase-postgres-best-practices": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/supabase/agent-skills/HEAD/skills/supabase-postgres-best-practices/SKILL.md",
   "status": "current",
   "lines": 65,
@@ -638,8 +638,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/supabase/agent-skills/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/SKILL.md"
  },
  "avdlee/swiftui-agent-skill/swiftui-expert-skill": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/AvdLee/SwiftUI-Agent-Skill/HEAD/skills/swiftui-expert-skill/SKILL.md",
   "status": "current",
   "lines": 161,
@@ -652,8 +652,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/AvdLee/SwiftUI-Agent-Skill/5d05fea14f6a570b347ff20326a874ed8e4e5c0b/skills/swiftui-expert-skill/SKILL.md"
  },
  "kotlin/kotlin-agent-skills/kotlin-backend-jpa-entity-mapping": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/Kotlin/kotlin-agent-skills/HEAD/skills/kotlin-backend-jpa-entity-mapping/SKILL.md",
   "status": "current",
   "lines": 186,
@@ -666,8 +666,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/Kotlin/kotlin-agent-skills/698af2dc51df8052a29284f14e6494805c23989d/skills/kotlin-backend-jpa-entity-mapping/SKILL.md"
  },
  "kotlin/kotlin-agent-skills/kotlin-tooling-java-to-kotlin": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/Kotlin/kotlin-agent-skills/HEAD/skills/kotlin-tooling-java-to-kotlin/SKILL.md",
   "status": "current",
   "lines": 139,
@@ -680,8 +680,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/Kotlin/kotlin-agent-skills/698af2dc51df8052a29284f14e6494805c23989d/skills/kotlin-tooling-java-to-kotlin/SKILL.md"
  },
  "kotlin/kotlin-agent-skills/kotlin-tooling-kotlin-toolchain": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/Kotlin/kotlin-agent-skills/HEAD/skills/kotlin-tooling-kotlin-toolchain/SKILL.md",
   "status": "current",
   "lines": 227,
@@ -694,8 +694,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/Kotlin/kotlin-agent-skills/698af2dc51df8052a29284f14e6494805c23989d/skills/kotlin-tooling-kotlin-toolchain/SKILL.md"
  },
  "kotlin/kotlin-agent-skills/kotlin-tooling-native-build-performance": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/Kotlin/kotlin-agent-skills/HEAD/skills/kotlin-tooling-native-build-performance/SKILL.md",
   "status": "current",
   "lines": 155,
@@ -708,8 +708,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/Kotlin/kotlin-agent-skills/698af2dc51df8052a29284f14e6494805c23989d/skills/kotlin-tooling-native-build-performance/SKILL.md"
  },
  "addyosmani/agent-skills/deprecation-and-migration": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/addyosmani/agent-skills/HEAD/skills/deprecation-and-migration/SKILL.md",
   "status": "current",
   "lines": 253,
@@ -718,8 +718,8 @@
   "findings": [],
   "problems": [],
   "sha256": "ba524b037560f03af732ee8ef3ea0bd803e9da68c6a1f22655c92bff41249f90",
-  "revision": "702dac3bb2282d8c88c003acb15070e21331cd08",
-  "pinnedSource": "https://raw.githubusercontent.com/addyosmani/agent-skills/702dac3bb2282d8c88c003acb15070e21331cd08/skills/deprecation-and-migration/SKILL.md"
+  "revision": "abeb209c43eb9fff62ab078d48c16d8d11d6257c",
+  "pinnedSource": "https://raw.githubusercontent.com/addyosmani/agent-skills/abeb209c43eb9fff62ab078d48c16d8d11d6257c/skills/deprecation-and-migration/SKILL.md"
  },
  "affaan-m/everything-claude-code/security-review": {
   "checkedAt": "2027-01-02",
@@ -811,8 +811,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/affaan-m/ECC/f6d4705220ca5c11868a56792b00c6bff67ac12a/.agents/skills/mcp-server-patterns/SKILL.md"
  },
  "alirezarezvani/claude-skills/spec-driven-workflow": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/alirezarezvani/claude-skills/HEAD/engineering/skills/spec-driven-workflow/SKILL.md",
   "status": "current",
   "lines": 334,
@@ -821,12 +821,12 @@
   "findings": [],
   "problems": [],
   "sha256": "06fa81984398d6a6d408a85bfb740b52e47558942ec88783b7bb4f11b72cf5fe",
-  "revision": "40b19f35dbeb989f87fae219f700cbc7af635a61",
-  "pinnedSource": "https://raw.githubusercontent.com/alirezarezvani/claude-skills/40b19f35dbeb989f87fae219f700cbc7af635a61/engineering/skills/spec-driven-workflow/SKILL.md"
+  "revision": "7c0ac67af0f9f4043685519f9913c84b31fc658e",
+  "pinnedSource": "https://raw.githubusercontent.com/alirezarezvani/claude-skills/7c0ac67af0f9f4043685519f9913c84b31fc658e/engineering/skills/spec-driven-workflow/SKILL.md"
  },
  "alirezarezvani/claude-skills/spec-to-repo": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/alirezarezvani/claude-skills/HEAD/product-team/skills/spec-to-repo/SKILL.md",
   "status": "current",
   "lines": 281,
@@ -835,12 +835,12 @@
   "findings": [],
   "problems": [],
   "sha256": "0a4ef6bce29703fb13284e38851236dcdcf39f7a42047715eb393dbb39040e58",
-  "revision": "40b19f35dbeb989f87fae219f700cbc7af635a61",
-  "pinnedSource": "https://raw.githubusercontent.com/alirezarezvani/claude-skills/40b19f35dbeb989f87fae219f700cbc7af635a61/product-team/skills/spec-to-repo/SKILL.md"
+  "revision": "7c0ac67af0f9f4043685519f9913c84b31fc658e",
+  "pinnedSource": "https://raw.githubusercontent.com/alirezarezvani/claude-skills/7c0ac67af0f9f4043685519f9913c84b31fc658e/product-team/skills/spec-to-repo/SKILL.md"
  },
  "alirezarezvani/claude-skills/api-test-suite-builder": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/alirezarezvani/claude-skills/HEAD/engineering/skills/api-test-suite-builder/SKILL.md",
   "status": "current",
   "lines": 178,
@@ -849,12 +849,12 @@
   "findings": [],
   "problems": [],
   "sha256": "0814dea4cb25c0237017763d9b3d5a971c2f98912c0137f8a179d1c15d6e7479",
-  "revision": "40b19f35dbeb989f87fae219f700cbc7af635a61",
-  "pinnedSource": "https://raw.githubusercontent.com/alirezarezvani/claude-skills/40b19f35dbeb989f87fae219f700cbc7af635a61/engineering/skills/api-test-suite-builder/SKILL.md"
+  "revision": "7c0ac67af0f9f4043685519f9913c84b31fc658e",
+  "pinnedSource": "https://raw.githubusercontent.com/alirezarezvani/claude-skills/7c0ac67af0f9f4043685519f9913c84b31fc658e/engineering/skills/api-test-suite-builder/SKILL.md"
  },
  "alirezarezvani/claude-skills/pr-review-expert": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/alirezarezvani/claude-skills/HEAD/engineering/skills/pr-review-expert/SKILL.md",
   "status": "current",
   "lines": 398,
@@ -863,12 +863,12 @@
   "findings": [],
   "problems": [],
   "sha256": "63ece80eaea15033d0afcbff0857b6190a5703b2812f7c53f23103b5cc4abff1",
-  "revision": "40b19f35dbeb989f87fae219f700cbc7af635a61",
-  "pinnedSource": "https://raw.githubusercontent.com/alirezarezvani/claude-skills/40b19f35dbeb989f87fae219f700cbc7af635a61/engineering/skills/pr-review-expert/SKILL.md"
+  "revision": "7c0ac67af0f9f4043685519f9913c84b31fc658e",
+  "pinnedSource": "https://raw.githubusercontent.com/alirezarezvani/claude-skills/7c0ac67af0f9f4043685519f9913c84b31fc658e/engineering/skills/pr-review-expert/SKILL.md"
  },
  "alirezarezvani/claude-skills/skill-tester": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/alirezarezvani/claude-skills/HEAD/engineering/skills/skill-tester/SKILL.md",
   "status": "current",
   "lines": 101,
@@ -877,12 +877,12 @@
   "findings": [],
   "problems": [],
   "sha256": "26781603de5aa603213b3cd452fc52928caddec86fedee3640baf1089bde94d9",
-  "revision": "40b19f35dbeb989f87fae219f700cbc7af635a61",
-  "pinnedSource": "https://raw.githubusercontent.com/alirezarezvani/claude-skills/40b19f35dbeb989f87fae219f700cbc7af635a61/engineering/skills/skill-tester/SKILL.md"
+  "revision": "7c0ac67af0f9f4043685519f9913c84b31fc658e",
+  "pinnedSource": "https://raw.githubusercontent.com/alirezarezvani/claude-skills/7c0ac67af0f9f4043685519f9913c84b31fc658e/engineering/skills/skill-tester/SKILL.md"
  },
  "antfu/skills/antfu": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/antfu/skills/HEAD/skills/antfu/SKILL.md",
   "status": "current",
   "lines": 205,
@@ -891,12 +891,12 @@
   "findings": [],
   "problems": [],
   "sha256": "2d6e33d9d0437fa8c626d875e725bf39a495501d092fb7ab62faa50088ac7dbb",
-  "revision": "33347c73b1227a4e15ee653fc4d617ac2e820b86",
-  "pinnedSource": "https://raw.githubusercontent.com/antfu/skills/33347c73b1227a4e15ee653fc4d617ac2e820b86/skills/antfu/SKILL.md"
+  "revision": "ede3e3c9619ba541bad4dd722d5d00cb492e8dff",
+  "pinnedSource": "https://raw.githubusercontent.com/antfu/skills/ede3e3c9619ba541bad4dd722d5d00cb492e8dff/skills/antfu/SKILL.md"
  },
  "antfu/skills/vue": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/antfu/skills/HEAD/skills/vue/SKILL.md",
   "status": "current",
   "lines": 85,
@@ -905,12 +905,12 @@
   "findings": [],
   "problems": [],
   "sha256": "be148f51894085055710f424f7c8a6d5e6dade7045afcfa633b84629f19cc84f",
-  "revision": "33347c73b1227a4e15ee653fc4d617ac2e820b86",
-  "pinnedSource": "https://raw.githubusercontent.com/antfu/skills/33347c73b1227a4e15ee653fc4d617ac2e820b86/skills/vue/SKILL.md"
+  "revision": "ede3e3c9619ba541bad4dd722d5d00cb492e8dff",
+  "pinnedSource": "https://raw.githubusercontent.com/antfu/skills/ede3e3c9619ba541bad4dd722d5d00cb492e8dff/skills/vue/SKILL.md"
  },
  "antfu/skills/vite": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/antfu/skills/HEAD/skills/vite/SKILL.md",
   "status": "current",
   "lines": 73,
@@ -919,12 +919,12 @@
   "findings": [],
   "problems": [],
   "sha256": "311367ff6b95605d668bd6eb6a2914356d048fd66bd02699e5fedb4332e2a191",
-  "revision": "33347c73b1227a4e15ee653fc4d617ac2e820b86",
-  "pinnedSource": "https://raw.githubusercontent.com/antfu/skills/33347c73b1227a4e15ee653fc4d617ac2e820b86/skills/vite/SKILL.md"
+  "revision": "ede3e3c9619ba541bad4dd722d5d00cb492e8dff",
+  "pinnedSource": "https://raw.githubusercontent.com/antfu/skills/ede3e3c9619ba541bad4dd722d5d00cb492e8dff/skills/vite/SKILL.md"
  },
  "antfu/skills/nuxt": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/antfu/skills/HEAD/skills/nuxt/SKILL.md",
   "status": "current",
   "lines": 60,
@@ -933,12 +933,12 @@
   "findings": [],
   "problems": [],
   "sha256": "02d2bf98ac194ace290600e25fc6135bdb405dacf257f5a147312d90d16da8c2",
-  "revision": "33347c73b1227a4e15ee653fc4d617ac2e820b86",
-  "pinnedSource": "https://raw.githubusercontent.com/antfu/skills/33347c73b1227a4e15ee653fc4d617ac2e820b86/skills/nuxt/SKILL.md"
+  "revision": "ede3e3c9619ba541bad4dd722d5d00cb492e8dff",
+  "pinnedSource": "https://raw.githubusercontent.com/antfu/skills/ede3e3c9619ba541bad4dd722d5d00cb492e8dff/skills/nuxt/SKILL.md"
  },
  "anthropics/skills/claude-api": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/anthropics/skills/HEAD/skills/claude-api/SKILL.md",
   "status": "current",
   "lines": 666,
@@ -951,8 +951,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/anthropics/skills/719bc4d770751e89b8937629f83a2f87bcdef070/skills/claude-api/SKILL.md"
  },
  "aws-samples/sample-apex-skills/ecs-build": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/aws-samples/sample-apex-skills/HEAD/skills/ecs-build/SKILL.md",
   "status": "current",
   "lines": 268,
@@ -965,8 +965,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/aws-samples/sample-apex-skills/4f9ef7a34f832a161f1fbd9efcc9ef2e70afe82a/skills/ecs-build/SKILL.md"
  },
  "aws-samples/sample-apex-skills/ecs-modernize": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/aws-samples/sample-apex-skills/HEAD/skills/ecs-modernize/SKILL.md",
   "status": "current",
   "lines": 270,
@@ -979,8 +979,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/aws-samples/sample-apex-skills/4f9ef7a34f832a161f1fbd9efcc9ef2e70afe82a/skills/ecs-modernize/SKILL.md"
  },
  "aws-samples/sample-apex-skills/ecs-observability": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/aws-samples/sample-apex-skills/HEAD/skills/ecs-observability/SKILL.md",
   "status": "current",
   "lines": 143,
@@ -993,8 +993,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/aws-samples/sample-apex-skills/4f9ef7a34f832a161f1fbd9efcc9ef2e70afe82a/skills/ecs-observability/SKILL.md"
  },
  "aws-samples/sample-apex-skills/eks-best-practices": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/aws-samples/sample-apex-skills/HEAD/skills/eks-best-practices/SKILL.md",
   "status": "current",
   "lines": 448,
@@ -1007,8 +1007,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/aws-samples/sample-apex-skills/4f9ef7a34f832a161f1fbd9efcc9ef2e70afe82a/skills/eks-best-practices/SKILL.md"
  },
  "aws-samples/sample-apex-skills/eks-build": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/aws-samples/sample-apex-skills/HEAD/skills/eks-build/SKILL.md",
   "status": "current",
   "lines": 327,
@@ -1021,8 +1021,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/aws-samples/sample-apex-skills/4f9ef7a34f832a161f1fbd9efcc9ef2e70afe82a/skills/eks-build/SKILL.md"
  },
  "aws-samples/sample-apex-skills/terraform-skill": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/aws-samples/sample-apex-skills/HEAD/skills/terraform-skill/SKILL.md",
   "status": "current",
   "lines": 309,
@@ -1035,8 +1035,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/aws-samples/sample-apex-skills/4f9ef7a34f832a161f1fbd9efcc9ef2e70afe82a/skills/terraform-skill/SKILL.md"
  },
  "cloudflare/skills/durable-objects": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/cloudflare/skills/HEAD/skills/durable-objects/SKILL.md",
   "status": "current",
   "lines": 185,
@@ -1049,8 +1049,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/cloudflare/skills/632f781b4a1f889050af7dbf70e83375135ba1ad/skills/durable-objects/SKILL.md"
  },
  "cloudflare/skills/workers-best-practices": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/cloudflare/skills/HEAD/skills/workers-best-practices/SKILL.md",
   "status": "current",
   "lines": 69,
@@ -1063,8 +1063,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/cloudflare/skills/632f781b4a1f889050af7dbf70e83375135ba1ad/skills/workers-best-practices/SKILL.md"
  },
  "cloudflare/skills/wrangler": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/cloudflare/skills/HEAD/skills/wrangler/SKILL.md",
   "status": "current",
   "lines": 78,
@@ -1077,8 +1077,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/cloudflare/skills/632f781b4a1f889050af7dbf70e83375135ba1ad/skills/wrangler/SKILL.md"
  },
  "dotnet/skills/csharp-refactoring": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/dotnet/skills/HEAD/plugins/dotnet/skills/csharp-refactoring/SKILL.md",
   "status": "current",
   "lines": 172,
@@ -1091,8 +1091,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/dotnet/skills/33c0c744b09ba5c8c0f73b0ec12cbedbc8806412/plugins/dotnet/skills/csharp-refactoring/SKILL.md"
  },
  "dotnet/skills/dotnet-webapi": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/dotnet/skills/HEAD/plugins/dotnet-aspnetcore/skills/dotnet-webapi/SKILL.md",
   "status": "current",
   "lines": 507,
@@ -1105,8 +1105,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/dotnet/skills/33c0c744b09ba5c8c0f73b0ec12cbedbc8806412/plugins/dotnet-aspnetcore/skills/dotnet-webapi/SKILL.md"
  },
  "dotnet/skills/maui-data-binding": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/dotnet/skills/HEAD/plugins/dotnet-maui/skills/maui-data-binding/SKILL.md",
   "status": "current",
   "lines": 422,
@@ -1119,22 +1119,22 @@
   "pinnedSource": "https://raw.githubusercontent.com/dotnet/skills/33c0c744b09ba5c8c0f73b0ec12cbedbc8806412/plugins/dotnet-maui/skills/maui-data-binding/SKILL.md"
  },
  "evanca/flutter-ai-rules/bloc": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/evanca/flutter-ai-rules/HEAD/skills/bloc/SKILL.md",
   "status": "current",
-  "lines": 376,
+  "lines": 377,
   "name": "bloc",
   "descriptionLength": 188,
   "findings": [],
   "problems": [],
-  "sha256": "7a375996b7d4011819194c546277962abd4cd6b2b6920658044d5d6a4b256644",
-  "revision": "3d56952f84ce436a2ae0873d69561d04bb103b87",
-  "pinnedSource": "https://raw.githubusercontent.com/evanca/flutter-ai-rules/3d56952f84ce436a2ae0873d69561d04bb103b87/skills/bloc/SKILL.md"
+  "sha256": "1609f54060ed485bbb8ea4d1939e904953b1bb9b389b8350ff694fa71bb3cb4e",
+  "revision": "c1d503820ae834096c137ee2d2ebaf3a11234dcd",
+  "pinnedSource": "https://raw.githubusercontent.com/evanca/flutter-ai-rules/c1d503820ae834096c137ee2d2ebaf3a11234dcd/skills/bloc/SKILL.md"
  },
  "expo/skills/expo-router": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/expo/skills/HEAD/plugins/expo/skills/expo-router/SKILL.md",
   "status": "current",
   "lines": 236,
@@ -1147,8 +1147,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/expo/skills/759923e0f388dbdab41d014a47fbf87a74bf6621/plugins/expo/skills/expo-router/SKILL.md"
  },
  "expo/skills/expo-ui": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/expo/skills/HEAD/plugins/expo/skills/expo-ui/SKILL.md",
   "status": "current",
   "lines": 97,
@@ -1161,8 +1161,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/expo/skills/759923e0f388dbdab41d014a47fbf87a74bf6621/plugins/expo/skills/expo-ui/SKILL.md"
  },
  "expo/skills/expo-module": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/expo/skills/HEAD/plugins/expo/skills/expo-module/SKILL.md",
   "status": "current",
   "lines": 147,
@@ -1175,22 +1175,22 @@
   "pinnedSource": "https://raw.githubusercontent.com/expo/skills/759923e0f388dbdab41d014a47fbf87a74bf6621/plugins/expo/skills/expo-module/SKILL.md"
  },
  "fastapi/fastapi/fastapi": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/fastapi/fastapi/HEAD/fastapi/.agents/skills/fastapi/SKILL.md",
   "status": "current",
-  "lines": 43,
+  "lines": 44,
   "name": "fastapi",
-  "descriptionLength": 156,
+  "descriptionLength": 169,
   "findings": [],
   "problems": [],
-  "sha256": "0fdb4e292546bea62fac0eed5383291b52fe66581dc9d36fee926f091cacf1e6",
-  "revision": "a2041abbd9a840b67d3e0567852ac548303bbdde",
-  "pinnedSource": "https://raw.githubusercontent.com/fastapi/fastapi/a2041abbd9a840b67d3e0567852ac548303bbdde/fastapi/.agents/skills/fastapi/SKILL.md"
+  "sha256": "e4dbe660fbfe5ff3a98ac479f6e348ae9605fee98dfb019f68a069a326eccc90",
+  "revision": "f36b866a78e6593d2d29ea61cf679a543ea81cb7",
+  "pinnedSource": "https://raw.githubusercontent.com/fastapi/fastapi/f36b866a78e6593d2d29ea61cf679a543ea81cb7/fastapi/.agents/skills/fastapi/SKILL.md"
  },
  "firebase/agent-skills/firebase-firestore": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/firebase/agent-skills/HEAD/skills/firebase-firestore/SKILL.md",
   "status": "current",
   "lines": 116,
@@ -1203,8 +1203,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/firebase/agent-skills/0cda37b501bfe644b95e821bbf872de4f6efe820/skills/firebase-firestore/SKILL.md"
  },
  "firebase/agent-skills/firestore-rules-creation": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/firebase/agent-skills/HEAD/skills/firestore-rules-creation/SKILL.md",
   "status": "current",
   "lines": 607,
@@ -1217,8 +1217,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/firebase/agent-skills/0cda37b501bfe644b95e821bbf872de4f6efe820/skills/firestore-rules-creation/SKILL.md"
  },
  "firebase/agent-skills/firebase-remote-config-basics": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/firebase/agent-skills/HEAD/skills/firebase-remote-config-basics/SKILL.md",
   "status": "current",
   "lines": 131,
@@ -1245,8 +1245,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/convex/templates/dfc5ad9958af8dae671bd03859e8819318cf01f6/template-bare/.agents/skills/convex/SKILL.md"
  },
  "getsentry/skills/gha-security-review": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/getsentry/skills/HEAD/skills/gha-security-review/SKILL.md",
   "status": "current",
   "lines": 193,
@@ -1259,8 +1259,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/getsentry/skills/6bc9c0e69772c3511c424a063e78f396566927dd/skills/gha-security-review/SKILL.md"
  },
  "getsentry/skills/security-review": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/getsentry/skills/HEAD/skills/security-review/SKILL.md",
   "status": "current",
   "lines": 305,
@@ -1273,8 +1273,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/getsentry/skills/6bc9c0e69772c3511c424a063e78f396566927dd/skills/security-review/SKILL.md"
  },
  "getsentry/skills/iterate-pr": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/getsentry/skills/HEAD/skills/iterate-pr/SKILL.md",
   "status": "current",
   "lines": 146,
@@ -1287,8 +1287,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/getsentry/skills/6bc9c0e69772c3511c424a063e78f396566927dd/skills/iterate-pr/SKILL.md"
  },
  "getsentry/skills/django-perf-review": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/getsentry/skills/HEAD/skills/django-perf-review/SKILL.md",
   "status": "current",
   "lines": 397,
@@ -1301,8 +1301,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/getsentry/skills/6bc9c0e69772c3511c424a063e78f396566927dd/skills/django-perf-review/SKILL.md"
  },
  "getsentry/skills/commit": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/getsentry/skills/HEAD/skills/commit/SKILL.md",
   "status": "current",
   "lines": 63,
@@ -1315,8 +1315,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/getsentry/skills/6bc9c0e69772c3511c424a063e78f396566927dd/skills/commit/SKILL.md"
  },
  "getsentry/skills/create-branch": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/getsentry/skills/HEAD/skills/create-branch/SKILL.md",
   "status": "current",
   "lines": 69,
@@ -1329,8 +1329,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/getsentry/skills/6bc9c0e69772c3511c424a063e78f396566927dd/skills/create-branch/SKILL.md"
  },
  "google/skills/gcloud": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/google/skills/HEAD/skills/cloud/gcloud/SKILL.md",
   "status": "current",
   "lines": 307,
@@ -1339,12 +1339,12 @@
   "findings": [],
   "problems": [],
   "sha256": "ac2073b917877468e4b238dec7ead07ac5ee167d8c58dbd4168db0147b6f9f22",
-  "revision": "89b3b354b947a4a19d5f729591f52c4542526eb4",
-  "pinnedSource": "https://raw.githubusercontent.com/google/skills/89b3b354b947a4a19d5f729591f52c4542526eb4/skills/cloud/gcloud/SKILL.md"
+  "revision": "6b178b3d204f26def0ba36df99090e288b3ed469",
+  "pinnedSource": "https://raw.githubusercontent.com/google/skills/6b178b3d204f26def0ba36df99090e288b3ed469/skills/cloud/gcloud/SKILL.md"
  },
  "google/skills/gke-basics": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/google/skills/HEAD/skills/cloud/gke-basics/SKILL.md",
   "status": "current",
   "lines": 85,
@@ -1353,12 +1353,12 @@
   "findings": [],
   "problems": [],
   "sha256": "b9f1f23d8454233ff3e9b0ef0e8a14ae77a5f222989c88ae228f5450a20644d3",
-  "revision": "89b3b354b947a4a19d5f729591f52c4542526eb4",
-  "pinnedSource": "https://raw.githubusercontent.com/google/skills/89b3b354b947a4a19d5f729591f52c4542526eb4/skills/cloud/gke-basics/SKILL.md"
+  "revision": "6b178b3d204f26def0ba36df99090e288b3ed469",
+  "pinnedSource": "https://raw.githubusercontent.com/google/skills/6b178b3d204f26def0ba36df99090e288b3ed469/skills/cloud/gke-basics/SKILL.md"
  },
  "hashicorp/agent-skills/azure-verified-modules": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/hashicorp/agent-skills/HEAD/plugins/terraform/skills/azure-verified-modules/SKILL.md",
   "status": "current",
   "lines": 616,
@@ -1371,8 +1371,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/hashicorp/agent-skills/5e30fa5c867ba6777c37e4206babfd08049c396f/plugins/terraform/skills/azure-verified-modules/SKILL.md"
  },
  "hashicorp/agent-skills/terraform-policy": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/hashicorp/agent-skills/HEAD/plugins/terraform/skills/terraform-policy/SKILL.md",
   "status": "current",
   "lines": 54,
@@ -1385,8 +1385,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/hashicorp/agent-skills/5e30fa5c867ba6777c37e4206babfd08049c396f/plugins/terraform/skills/terraform-policy/SKILL.md"
  },
  "hashicorp/agent-skills/terraform-stacks": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/hashicorp/agent-skills/HEAD/plugins/terraform/skills/terraform-stacks/SKILL.md",
   "status": "current",
   "lines": 482,
@@ -1491,7 +1491,7 @@
   "status": "unavailable",
   "source": "https://raw.githubusercontent.com/jezweb/claude-skills/HEAD/plugins/cloudflare/skills/d1-drizzle-schema/SKILL.md",
   "checkedAt": null,
-  "lastAttemptAt": "2026-12-26",
+  "lastAttemptAt": "2027-01-02",
   "sha256": null,
   "lines": 0,
   "findings": [],
@@ -1501,8 +1501,8 @@
   "fetchError": "http-404"
  },
  "jezweb/claude-skills/react-patterns": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/jezweb/claude-skills/HEAD/plugins/frontend/skills/react-patterns/SKILL.md",
   "status": "current",
   "lines": 141,
@@ -1511,14 +1511,14 @@
   "findings": [],
   "problems": [],
   "sha256": "248d46037c16fecf13ab780278da3a1ff08f66a3aaee76dd45dc4784d0c8e787",
-  "revision": "1260fa7439b36b18dbf16648ccc7fb44783f6c23",
-  "pinnedSource": "https://raw.githubusercontent.com/jezweb/claude-skills/1260fa7439b36b18dbf16648ccc7fb44783f6c23/plugins/frontend/skills/react-patterns/SKILL.md"
+  "revision": "93c7ab67855396225bb500f3c8c825fd396caa5e",
+  "pinnedSource": "https://raw.githubusercontent.com/jezweb/claude-skills/93c7ab67855396225bb500f3c8c825fd396caa5e/plugins/frontend/skills/react-patterns/SKILL.md"
  },
  "mblode/agent-skills/agent-ready": {
   "status": "unavailable",
   "source": "https://raw.githubusercontent.com/mblode/agent-skills/HEAD/skills/agent-ready/SKILL.md",
   "checkedAt": null,
-  "lastAttemptAt": "2026-12-26",
+  "lastAttemptAt": "2027-01-02",
   "sha256": null,
   "lines": 0,
   "findings": [],
@@ -1528,8 +1528,8 @@
   "fetchError": "http-404"
  },
  "mblode/agent-skills/scaffold-cli": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/mblode/agent-skills/HEAD/skills/scaffold-cli/SKILL.md",
   "status": "current",
   "lines": 130,
@@ -1537,13 +1537,13 @@
   "descriptionLength": 204,
   "findings": [],
   "problems": [],
-  "sha256": "105ac848cbac6ba4ee39ea79f4b52996e4cd0ee511890c7fd7469fba88f156bd",
-  "revision": "340e829872be0f85363f0e863ba966bcd5be287f",
-  "pinnedSource": "https://raw.githubusercontent.com/mblode/agent-skills/340e829872be0f85363f0e863ba966bcd5be287f/skills/scaffold-cli/SKILL.md"
+  "sha256": "0aa0dafecb4ff849b8b0ba76b4d80004eedf2164fcbad3274ac8a87b3d8147cd",
+  "revision": "c54c167f82b27d29b79748c44f4119442dd5cf45",
+  "pinnedSource": "https://raw.githubusercontent.com/mblode/agent-skills/c54c167f82b27d29b79748c44f4119442dd5cf45/skills/scaffold-cli/SKILL.md"
  },
  "mblode/agent-skills/tidy": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/mblode/agent-skills/HEAD/skills/tidy/SKILL.md",
   "status": "current",
   "lines": 146,
@@ -1551,13 +1551,13 @@
   "descriptionLength": 594,
   "findings": [],
   "problems": [],
-  "sha256": "dc633ae172fa47481568bd63a6c91eb56353157faff9f765e284c9d2f03d9af5",
-  "revision": "340e829872be0f85363f0e863ba966bcd5be287f",
-  "pinnedSource": "https://raw.githubusercontent.com/mblode/agent-skills/340e829872be0f85363f0e863ba966bcd5be287f/skills/tidy/SKILL.md"
+  "sha256": "9af1ae5c607a7861cb02a15db8a012426254b231770115c2fbf44a658ac7f91f",
+  "revision": "c54c167f82b27d29b79748c44f4119442dd5cf45",
+  "pinnedSource": "https://raw.githubusercontent.com/mblode/agent-skills/c54c167f82b27d29b79748c44f4119442dd5cf45/skills/tidy/SKILL.md"
  },
  "mblode/agent-skills/ci-speedup": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/mblode/agent-skills/HEAD/skills/ci-speedup/SKILL.md",
   "status": "current",
   "lines": 138,
@@ -1565,13 +1565,13 @@
   "descriptionLength": 407,
   "findings": [],
   "problems": [],
-  "sha256": "70a7b7047f3f98790b582f875ad1cb509d0e6b237edc1870093de05238b5ee66",
-  "revision": "340e829872be0f85363f0e863ba966bcd5be287f",
-  "pinnedSource": "https://raw.githubusercontent.com/mblode/agent-skills/340e829872be0f85363f0e863ba966bcd5be287f/skills/ci-speedup/SKILL.md"
+  "sha256": "6c9c9b362f81523dc3bc916e635f93d6ecd19f2c9adbbf10a312af04ea600a58",
+  "revision": "c54c167f82b27d29b79748c44f4119442dd5cf45",
+  "pinnedSource": "https://raw.githubusercontent.com/mblode/agent-skills/c54c167f82b27d29b79748c44f4119442dd5cf45/skills/ci-speedup/SKILL.md"
  },
  "microsoft/skills/azure-diagnostics": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/microsoft/skills/HEAD/.github/plugins/azure-skills/skills/azure-diagnostics/SKILL.md",
   "status": "current",
   "lines": 170,
@@ -1584,8 +1584,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/microsoft/skills/a50fc3f32c922763fef923d8ce4623fd5badbf73/.github/plugins/azure-skills/skills/azure-diagnostics/SKILL.md"
  },
  "microsoft/skills/azure-kubernetes": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/microsoft/skills/HEAD/.github/plugins/azure-skills/skills/azure-kubernetes/SKILL.md",
   "status": "current",
   "lines": 189,
@@ -1598,8 +1598,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/microsoft/skills/a50fc3f32c922763fef923d8ce4623fd5badbf73/.github/plugins/azure-skills/skills/azure-kubernetes/SKILL.md"
  },
  "microsoft/skills/azure-reliability": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/microsoft/skills/HEAD/.github/plugins/azure-skills/skills/azure-reliability/SKILL.md",
   "status": "current",
   "lines": 388,
@@ -1612,8 +1612,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/microsoft/skills/a50fc3f32c922763fef923d8ce4623fd5badbf73/.github/plugins/azure-skills/skills/azure-reliability/SKILL.md"
  },
  "microsoft/skills/azure-storage": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/microsoft/skills/HEAD/.github/plugins/azure-skills/skills/azure-storage/SKILL.md",
   "status": "current",
   "lines": 101,
@@ -1626,8 +1626,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/microsoft/skills/a50fc3f32c922763fef923d8ce4623fd5badbf73/.github/plugins/azure-skills/skills/azure-storage/SKILL.md"
  },
  "microsoft/skills/azure-quotas": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/microsoft/skills/HEAD/.github/plugins/azure-skills/skills/azure-quotas/SKILL.md",
   "status": "current",
   "lines": 277,
@@ -1640,8 +1640,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/microsoft/skills/a50fc3f32c922763fef923d8ce4623fd5badbf73/.github/plugins/azure-skills/skills/azure-quotas/SKILL.md"
  },
  "mongodb/agent-skills/mongodb-query-optimizer": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/mongodb/agent-skills/HEAD/skills/mongodb-query-optimizer/SKILL.md",
   "status": "current",
   "lines": 151,
@@ -1654,8 +1654,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/mongodb/agent-skills/8ac2ad547e92e29c2c4e4ceb692088a214e14967/skills/mongodb-query-optimizer/SKILL.md"
  },
  "mongodb/agent-skills/mongodb-schema-design": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/mongodb/agent-skills/HEAD/skills/mongodb-schema-design/SKILL.md",
   "status": "current",
   "lines": 183,
@@ -1668,24 +1668,24 @@
   "pinnedSource": "https://raw.githubusercontent.com/mongodb/agent-skills/8ac2ad547e92e29c2c4e4ceb692088a214e14967/skills/mongodb-schema-design/SKILL.md"
  },
  "neondatabase/agent-skills/neon-postgres": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/neondatabase/agent-skills/HEAD/skills/neon-postgres/SKILL.md",
   "status": "current",
-  "lines": 339,
+  "lines": 150,
   "name": "neon-postgres",
-  "descriptionLength": 990,
+  "descriptionLength": 1006,
   "findings": [],
   "problems": [],
-  "sha256": "46bc102ede0f5b47532b3f353cf64bd65491158dbdb7119bd599c156e90ddc01",
-  "revision": "5f2ade383126f871c904c69c166b07026709302a",
-  "pinnedSource": "https://raw.githubusercontent.com/neondatabase/agent-skills/5f2ade383126f871c904c69c166b07026709302a/skills/neon-postgres/SKILL.md"
+  "sha256": "a787461688155f28ed697c477796231eb9ced49517d297a0ffdc4a6f0986c9b2",
+  "revision": "b12c0ff610d2112cb26543952fdf2f7a41cfb082",
+  "pinnedSource": "https://raw.githubusercontent.com/neondatabase/agent-skills/b12c0ff610d2112cb26543952fdf2f7a41cfb082/skills/neon-postgres/SKILL.md"
  },
  "neondatabase/agent-skills/neon-postgres-branches": {
   "status": "unavailable",
   "source": "https://raw.githubusercontent.com/neondatabase/agent-skills/HEAD/skills/neon-postgres-branches/SKILL.md",
   "checkedAt": null,
-  "lastAttemptAt": "2026-12-26",
+  "lastAttemptAt": "2027-01-02",
   "sha256": null,
   "lines": 0,
   "findings": [],
@@ -1698,7 +1698,7 @@
   "status": "unavailable",
   "source": "https://raw.githubusercontent.com/neondatabase/agent-skills/HEAD/skills/neon-postgres-egress-optimizer/SKILL.md",
   "checkedAt": null,
-  "lastAttemptAt": "2026-12-26",
+  "lastAttemptAt": "2027-01-02",
   "sha256": null,
   "lines": 0,
   "findings": [],
@@ -1708,22 +1708,22 @@
   "fetchError": "http-404"
  },
  "neondatabase/agent-skills/neon-object-storage": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/neondatabase/agent-skills/HEAD/skills/neon-object-storage/SKILL.md",
   "status": "current",
-  "lines": 230,
+  "lines": 143,
   "name": "neon-object-storage",
-  "descriptionLength": 853,
+  "descriptionLength": 655,
   "findings": [],
   "problems": [],
-  "sha256": "b72a733cbb9974359b470b2cdf31250db27dd875dad44e7187acf8f799bf245d",
-  "revision": "5f2ade383126f871c904c69c166b07026709302a",
-  "pinnedSource": "https://raw.githubusercontent.com/neondatabase/agent-skills/5f2ade383126f871c904c69c166b07026709302a/skills/neon-object-storage/SKILL.md"
+  "sha256": "59075c839f6616a52b41456868c3633df72eb9d5811cbcf58e6e6baf94658b40",
+  "revision": "b12c0ff610d2112cb26543952fdf2f7a41cfb082",
+  "pinnedSource": "https://raw.githubusercontent.com/neondatabase/agent-skills/b12c0ff610d2112cb26543952fdf2f7a41cfb082/skills/neon-object-storage/SKILL.md"
  },
  "obra/superpowers/finishing-a-development-branch": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/obra/superpowers/HEAD/skills/finishing-a-development-branch/SKILL.md",
   "status": "current",
   "lines": 287,
@@ -1736,8 +1736,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/skills/finishing-a-development-branch/SKILL.md"
  },
  "obra/superpowers/subagent-driven-development": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/obra/superpowers/HEAD/skills/subagent-driven-development/SKILL.md",
   "status": "current",
   "lines": 345,
@@ -1750,8 +1750,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/skills/subagent-driven-development/SKILL.md"
  },
  "openai/skills/security-best-practices": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/openai/skills/HEAD/skills/.curated/security-best-practices/SKILL.md",
   "status": "current",
   "lines": 87,
@@ -1764,8 +1764,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/openai/skills/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-best-practices/SKILL.md"
  },
  "openai/skills/playwright": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/openai/skills/HEAD/skills/.curated/playwright/SKILL.md",
   "status": "current",
   "lines": 148,
@@ -1778,8 +1778,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/openai/skills/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright/SKILL.md"
  },
  "openai/skills/gh-address-comments": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/openai/skills/HEAD/skills/.curated/gh-address-comments/SKILL.md",
   "status": "current",
   "lines": 26,
@@ -1792,8 +1792,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/openai/skills/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/gh-address-comments/SKILL.md"
  },
  "openai/skills/gh-fix-ci": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/openai/skills/HEAD/skills/.curated/gh-fix-ci/SKILL.md",
   "status": "current",
   "lines": 70,
@@ -1806,8 +1806,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/openai/skills/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/gh-fix-ci/SKILL.md"
  },
  "openai/skills/yeet": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/openai/skills/HEAD/skills/.curated/yeet/SKILL.md",
   "status": "current",
   "lines": 133,
@@ -1820,8 +1820,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/openai/skills/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/yeet/SKILL.md"
  },
  "openai/skills/security-ownership-map": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/openai/skills/HEAD/skills/.curated/security-ownership-map/SKILL.md",
   "status": "current",
   "lines": 207,
@@ -1834,8 +1834,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/openai/skills/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-ownership-map/SKILL.md"
  },
  "planetscale/database-skills/mysql": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/planetscale/database-skills/HEAD/skills/mysql/SKILL.md",
   "status": "current",
   "lines": 84,
@@ -1848,8 +1848,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/planetscale/database-skills/c8f8149737c2928c67c3888dc716d98acb129c14/skills/mysql/SKILL.md"
  },
  "prisma/skills/prisma-cli": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/prisma/skills/HEAD/prisma-cli/SKILL.md",
   "status": "current",
   "lines": 270,
@@ -1858,12 +1858,12 @@
   "findings": [],
   "problems": [],
   "sha256": "ad04e9a51c7338ebd1c823848808b90d4d38b2e4a55ffc49671e7d9477cec2dd",
-  "revision": "2e495ae6e31ccd7cbca4433ef0a15b823653ca9a",
-  "pinnedSource": "https://raw.githubusercontent.com/prisma/skills/2e495ae6e31ccd7cbca4433ef0a15b823653ca9a/prisma-cli/SKILL.md"
+  "revision": "f55a9ed43bdd62cb51b6037c61618c8885151404",
+  "pinnedSource": "https://raw.githubusercontent.com/prisma/skills/f55a9ed43bdd62cb51b6037c61618c8885151404/prisma-cli/SKILL.md"
  },
  "prisma/skills/prisma-database-setup": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/prisma/skills/HEAD/prisma-database-setup/SKILL.md",
   "status": "current",
   "lines": 15,
@@ -1872,12 +1872,12 @@
   "findings": [],
   "problems": [],
   "sha256": "f1f95a5f596ad4260649a20e56cf77f1d24222b56ba6f7b12b24ec6e5ac39477",
-  "revision": "2e495ae6e31ccd7cbca4433ef0a15b823653ca9a",
-  "pinnedSource": "https://raw.githubusercontent.com/prisma/skills/2e495ae6e31ccd7cbca4433ef0a15b823653ca9a/prisma-database-setup/SKILL.md"
+  "revision": "f55a9ed43bdd62cb51b6037c61618c8885151404",
+  "pinnedSource": "https://raw.githubusercontent.com/prisma/skills/f55a9ed43bdd62cb51b6037c61618c8885151404/prisma-database-setup/SKILL.md"
  },
  "redis/agent-skills/redis-core": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/redis/agent-skills/HEAD/skills/redis-core/SKILL.md",
   "status": "current",
   "lines": 68,
@@ -1890,8 +1890,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/redis/agent-skills/74708dab4b3f81a9845803c3f642a4f7d443af69/skills/redis-core/SKILL.md"
  },
  "redis/agent-skills/redis-search": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/redis/agent-skills/HEAD/skills/redis-search/SKILL.md",
   "status": "current",
   "lines": 221,
@@ -1904,8 +1904,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/redis/agent-skills/74708dab4b3f81a9845803c3f642a4f7d443af69/skills/redis-search/SKILL.md"
  },
  "st0012/ruby-skills/ruby-test-frameworks": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/st0012/ruby-skills/HEAD/plugins/ruby-skills/skills/ruby-test-frameworks/SKILL.md",
   "status": "current",
   "lines": 178,
@@ -1918,8 +1918,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/st0012/ruby-skills/b1ea8b59bbd15bf808c46e66f08c04a8620b7470/plugins/ruby-skills/skills/ruby-test-frameworks/SKILL.md"
  },
  "sveltejs/ai-tools/svelte-code-writer": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/sveltejs/ai-tools/HEAD/tools/skills/svelte-code-writer/SKILL.md",
   "status": "current",
   "lines": 65,
@@ -1932,8 +1932,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/sveltejs/ai-tools/0b1b4fca5d3000b15ca0c05ae6528b419f3f108b/tools/skills/svelte-code-writer/SKILL.md"
  },
  "trailofbits/skills/supply-chain-risk-auditor": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/trailofbits/skills/HEAD/plugins/supply-chain-risk-auditor/skills/supply-chain-risk-auditor/SKILL.md",
   "status": "current",
   "lines": 123,
@@ -1946,8 +1946,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/trailofbits/skills/c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5/plugins/supply-chain-risk-auditor/skills/supply-chain-risk-auditor/SKILL.md"
  },
  "trailofbits/skills/code-improver": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/trailofbits/skills/HEAD/plugins/code-improver/skills/code-improver/SKILL.md",
   "status": "current",
   "lines": 122,
@@ -1960,8 +1960,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/trailofbits/skills/c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5/plugins/code-improver/skills/code-improver/SKILL.md"
  },
  "trailofbits/skills/mutation-testing": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/trailofbits/skills/HEAD/plugins/mutation-testing/skills/mutation-testing/SKILL.md",
   "status": "current",
   "lines": 110,
@@ -1974,8 +1974,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/trailofbits/skills/c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5/plugins/mutation-testing/skills/mutation-testing/SKILL.md"
  },
  "trailofbits/skills/post-patch-validation": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/trailofbits/skills/HEAD/plugins/post-patch-validation/skills/post-patch-validation/SKILL.md",
   "status": "current",
   "lines": 262,
@@ -1988,8 +1988,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/trailofbits/skills/c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5/plugins/post-patch-validation/skills/post-patch-validation/SKILL.md"
  },
  "trailofbits/skills/agentic-actions-auditor": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/trailofbits/skills/HEAD/plugins/agentic-actions-auditor/skills/agentic-actions-auditor/SKILL.md",
   "status": "current",
   "lines": 326,
@@ -2019,8 +2019,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/trailofbits/skills/c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5/plugins/agentic-actions-auditor/skills/agentic-actions-auditor/SKILL.md"
  },
  "trailofbits/skills/codeql": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/trailofbits/skills/HEAD/plugins/static-analysis/skills/codeql/SKILL.md",
   "status": "current",
   "lines": 296,
@@ -2033,8 +2033,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/trailofbits/skills/c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5/plugins/static-analysis/skills/codeql/SKILL.md"
  },
  "vercel/next.js/next-dev-loop": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/vercel/next.js/HEAD/skills/next-dev-loop/SKILL.md",
   "status": "current",
   "lines": 238,
@@ -2043,12 +2043,12 @@
   "findings": [],
   "problems": [],
   "sha256": "7063cccc91720ea0609e3ee0385840a2bfabf802b523c60e1c6f865d64bf52fd",
-  "revision": "bc742d672dece384d5b9dbbc00121f3c2b7b26e9",
-  "pinnedSource": "https://raw.githubusercontent.com/vercel/next.js/bc742d672dece384d5b9dbbc00121f3c2b7b26e9/skills/next-dev-loop/SKILL.md"
+  "revision": "0b56f76373d1f59862b4a19c720fc37fe611a267",
+  "pinnedSource": "https://raw.githubusercontent.com/vercel/next.js/0b56f76373d1f59862b4a19c720fc37fe611a267/skills/next-dev-loop/SKILL.md"
  },
  "wshobson/agents/secrets-management": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/wshobson/agents/HEAD/plugins/cicd-automation/skills/secrets-management/SKILL.md",
   "status": "current",
   "lines": 351,
@@ -2061,8 +2061,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/wshobson/agents/6bd882757248cbe78282d8625b61fec169bf3045/plugins/cicd-automation/skills/secrets-management/SKILL.md"
  },
  "wshobson/agents/go-concurrency-patterns": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/wshobson/agents/HEAD/plugins/systems-programming/skills/go-concurrency-patterns/SKILL.md",
   "status": "current",
   "lines": 108,
@@ -2075,8 +2075,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/wshobson/agents/6bd882757248cbe78282d8625b61fec169bf3045/plugins/systems-programming/skills/go-concurrency-patterns/SKILL.md"
  },
  "wshobson/agents/rust-async-patterns": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/wshobson/agents/HEAD/plugins/systems-programming/skills/rust-async-patterns/SKILL.md",
   "status": "current",
   "lines": 101,
@@ -2089,8 +2089,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/wshobson/agents/6bd882757248cbe78282d8625b61fec169bf3045/plugins/systems-programming/skills/rust-async-patterns/SKILL.md"
  },
  "wshobson/agents/sql-optimization-patterns": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/wshobson/agents/HEAD/plugins/developer-essentials/skills/sql-optimization-patterns/SKILL.md",
   "status": "current",
   "lines": 215,
@@ -2103,8 +2103,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/wshobson/agents/6bd882757248cbe78282d8625b61fec169bf3045/plugins/developer-essentials/skills/sql-optimization-patterns/SKILL.md"
  },
  "wshobson/agents/turborepo-caching": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/wshobson/agents/HEAD/plugins/developer-essentials/skills/turborepo-caching/SKILL.md",
   "status": "current",
   "lines": 372,
@@ -2117,8 +2117,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/wshobson/agents/6bd882757248cbe78282d8625b61fec169bf3045/plugins/developer-essentials/skills/turborepo-caching/SKILL.md"
  },
  "wshobson/agents/task-coordination-strategies": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/wshobson/agents/HEAD/plugins/agent-teams/skills/task-coordination-strategies/SKILL.md",
   "status": "current",
   "lines": 164,
@@ -2131,8 +2131,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/wshobson/agents/6bd882757248cbe78282d8625b61fec169bf3045/plugins/agent-teams/skills/task-coordination-strategies/SKILL.md"
  },
  "alirezarezvani/claude-skills/senior-security": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/alirezarezvani/claude-skills/HEAD/engineering-team/skills/senior-security/SKILL.md",
   "status": "current",
   "lines": 65,
@@ -2141,12 +2141,12 @@
   "findings": [],
   "problems": [],
   "sha256": "2f0164ea2ecdc25b9ad7392260c1f2baeeb746463da974c03f13e97c8c35e622",
-  "revision": "40b19f35dbeb989f87fae219f700cbc7af635a61",
-  "pinnedSource": "https://raw.githubusercontent.com/alirezarezvani/claude-skills/40b19f35dbeb989f87fae219f700cbc7af635a61/engineering-team/skills/senior-security/SKILL.md"
+  "revision": "7c0ac67af0f9f4043685519f9913c84b31fc658e",
+  "pinnedSource": "https://raw.githubusercontent.com/alirezarezvani/claude-skills/7c0ac67af0f9f4043685519f9913c84b31fc658e/engineering-team/skills/senior-security/SKILL.md"
  },
  "microsoft/skills/azure-cloud-migrate": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/microsoft/skills/HEAD/.github/plugins/azure-skills/skills/azure-cloud-migrate/SKILL.md",
   "status": "current",
   "lines": 53,
@@ -2159,8 +2159,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/microsoft/skills/a50fc3f32c922763fef923d8ce4623fd5badbf73/.github/plugins/azure-skills/skills/azure-cloud-migrate/SKILL.md"
  },
  "mblode/agent-skills/pr-creator": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/mblode/agent-skills/HEAD/skills/pr-creator/SKILL.md",
   "status": "current",
   "lines": 160,
@@ -2168,13 +2168,13 @@
   "descriptionLength": 216,
   "findings": [],
   "problems": [],
-  "sha256": "23b05abaae2596bd5978c6c454cbcbeabfd01a64a2e28f246a55b34dcd910edf",
-  "revision": "340e829872be0f85363f0e863ba966bcd5be287f",
-  "pinnedSource": "https://raw.githubusercontent.com/mblode/agent-skills/340e829872be0f85363f0e863ba966bcd5be287f/skills/pr-creator/SKILL.md"
+  "sha256": "9e9928866bb4eae969faac12b60f3b7670a05c4fdc2348424b06e3dfab7f32aa",
+  "revision": "c54c167f82b27d29b79748c44f4119442dd5cf45",
+  "pinnedSource": "https://raw.githubusercontent.com/mblode/agent-skills/c54c167f82b27d29b79748c44f4119442dd5cf45/skills/pr-creator/SKILL.md"
  },
  "dotnet/skills/author-component": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/dotnet/skills/HEAD/plugins/dotnet-blazor/skills/author-component/SKILL.md",
   "status": "current",
   "lines": 66,
@@ -2187,8 +2187,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/dotnet/skills/33c0c744b09ba5c8c0f73b0ec12cbedbc8806412/plugins/dotnet-blazor/skills/author-component/SKILL.md"
  },
  "stripe/ai/stripe-best-practices": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/stripe/ai/HEAD/skills/stripe-best-practices/SKILL.md",
   "status": "current",
   "lines": 82,
@@ -2201,8 +2201,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/stripe/ai/335fe82ee80360ef58431ed621446dcc5ecad105/skills/stripe-best-practices/SKILL.md"
  },
  "stripe/ai/stripe-docs": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/stripe/ai/HEAD/skills/stripe-docs/SKILL.md",
   "status": "current",
   "lines": 48,
@@ -2215,8 +2215,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/stripe/ai/335fe82ee80360ef58431ed621446dcc5ecad105/skills/stripe-docs/SKILL.md"
  },
  "microsoft/playwright-cli/playwright-cli": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/microsoft/playwright-cli/HEAD/skills/playwright-cli/SKILL.md",
   "status": "current",
   "lines": 530,
@@ -2225,12 +2225,12 @@
   "findings": [],
   "problems": [],
   "sha256": "5496dc89594cae778ee7b06d96a7ad494419e1d6a7cbead885737da4840f683b",
-  "revision": "e21cc1fbaaff0f57dedc4e1a07f174978f729403",
-  "pinnedSource": "https://raw.githubusercontent.com/microsoft/playwright-cli/e21cc1fbaaff0f57dedc4e1a07f174978f729403/skills/playwright-cli/SKILL.md"
+  "revision": "7fe927ae613577d322fcb086676ea563e15a58ef",
+  "pinnedSource": "https://raw.githubusercontent.com/microsoft/playwright-cli/7fe927ae613577d322fcb086676ea563e15a58ef/skills/playwright-cli/SKILL.md"
  },
  "getsentry/skills/find-bugs": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/getsentry/skills/HEAD/skills/find-bugs/SKILL.md",
   "status": "current",
   "lines": 76,
@@ -2243,8 +2243,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/getsentry/skills/6bc9c0e69772c3511c424a063e78f396566927dd/skills/find-bugs/SKILL.md"
  },
  "getsentry/skills/code-simplifier": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/getsentry/skills/HEAD/skills/code-simplifier/SKILL.md",
   "status": "current",
   "lines": 120,
@@ -2257,8 +2257,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/getsentry/skills/6bc9c0e69772c3511c424a063e78f396566927dd/skills/code-simplifier/SKILL.md"
  },
  "anthropics/skills/frontend-design": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/anthropics/skills/HEAD/skills/frontend-design/SKILL.md",
   "status": "current",
   "lines": 72,
@@ -2271,8 +2271,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/anthropics/skills/719bc4d770751e89b8937629f83a2f87bcdef070/skills/frontend-design/SKILL.md"
  },
  "github/awesome-copilot/anti-ui-slop": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/github/awesome-copilot/HEAD/skills/anti-ui-slop/SKILL.md",
   "status": "current",
   "lines": 59,
@@ -2281,12 +2281,12 @@
   "findings": [],
   "problems": [],
   "sha256": "38beaf00024589581ed70bcf97e1372e0cdca8e08bfd69ee5e8d3b8beefb3f35",
-  "revision": "72b50b3a8e3730d0d4f715cb8202740894414f74",
-  "pinnedSource": "https://raw.githubusercontent.com/github/awesome-copilot/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/anti-ui-slop/SKILL.md"
+  "revision": "a76e5d427864407dd014a49602153da65083da3e",
+  "pinnedSource": "https://raw.githubusercontent.com/github/awesome-copilot/a76e5d427864407dd014a49602153da65083da3e/skills/anti-ui-slop/SKILL.md"
  },
  "github/awesome-copilot/web-design-reviewer": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/github/awesome-copilot/HEAD/skills/web-design-reviewer/SKILL.md",
   "status": "current",
   "lines": 371,
@@ -2295,26 +2295,26 @@
   "findings": [],
   "problems": [],
   "sha256": "a08a147cfe555dabe30f2c8f2e267f287e992f74f2b802e68989884338e23b17",
-  "revision": "72b50b3a8e3730d0d4f715cb8202740894414f74",
-  "pinnedSource": "https://raw.githubusercontent.com/github/awesome-copilot/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/web-design-reviewer/SKILL.md"
+  "revision": "a76e5d427864407dd014a49602153da65083da3e",
+  "pinnedSource": "https://raw.githubusercontent.com/github/awesome-copilot/a76e5d427864407dd014a49602153da65083da3e/skills/web-design-reviewer/SKILL.md"
  },
  "addyosmani/agent-skills/frontend-ui-engineering": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/addyosmani/agent-skills/HEAD/skills/frontend-ui-engineering/SKILL.md",
   "status": "current",
-  "lines": 350,
+  "lines": 351,
   "name": "frontend-ui-engineering",
   "descriptionLength": 306,
   "findings": [],
   "problems": [],
-  "sha256": "10ba3c1d75c9decbdfa08279ba9fee6e0262750475411b0b8130e84e6f7d4736",
-  "revision": "702dac3bb2282d8c88c003acb15070e21331cd08",
-  "pinnedSource": "https://raw.githubusercontent.com/addyosmani/agent-skills/702dac3bb2282d8c88c003acb15070e21331cd08/skills/frontend-ui-engineering/SKILL.md"
+  "sha256": "61c733769a0af845fdb496bced5ee3e308d7e0491eec8d829b4a90e59b4b853c",
+  "revision": "abeb209c43eb9fff62ab078d48c16d8d11d6257c",
+  "pinnedSource": "https://raw.githubusercontent.com/addyosmani/agent-skills/abeb209c43eb9fff62ab078d48c16d8d11d6257c/skills/frontend-ui-engineering/SKILL.md"
  },
  "shadcn-ui/ui/shadcn": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/shadcn-ui/ui/HEAD/skills/shadcn/SKILL.md",
   "status": "current",
   "lines": 300,
@@ -2323,12 +2323,12 @@
   "findings": [],
   "problems": [],
   "sha256": "d14f1e8deb946bce9f139aaca6554b63eb245faa71f86b2072c189ba35ab3944",
-  "revision": "7d685c2bd1f478c9227ccf762c5724d98d15bbcd",
-  "pinnedSource": "https://raw.githubusercontent.com/shadcn-ui/ui/7d685c2bd1f478c9227ccf762c5724d98d15bbcd/skills/shadcn/SKILL.md"
+  "revision": "06490a80b5ebe516648cdc300217cca5ccf27c65",
+  "pinnedSource": "https://raw.githubusercontent.com/shadcn-ui/ui/06490a80b5ebe516648cdc300217cca5ccf27c65/skills/shadcn/SKILL.md"
  },
  "expo/skills/expo-design-system": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/expo/skills/HEAD/plugins/expo/skills/expo-design-system/SKILL.md",
   "status": "current",
   "lines": 372,
@@ -2341,18 +2341,18 @@
   "pinnedSource": "https://raw.githubusercontent.com/expo/skills/759923e0f388dbdab41d014a47fbf87a74bf6621/plugins/expo/skills/expo-design-system/SKILL.md"
  },
  "emilkowalski/skills/emil-design-eng": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/emilkowalski/skills/HEAD/skills/emil-design-eng/SKILL.md",
   "status": "current",
-  "lines": 679,
+  "lines": 227,
   "name": "emil-design-eng",
-  "descriptionLength": 375,
+  "descriptionLength": 455,
   "findings": [],
   "problems": [],
-  "sha256": "4227d85116f3aedbfaf59bead116ce21dbb7071d5134551ae8cca5dc2a52c6a8",
-  "revision": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
-  "pinnedSource": "https://raw.githubusercontent.com/emilkowalski/skills/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/emil-design-eng/SKILL.md"
+  "sha256": "68c7945ff641c9ba7a173e71bc166d7ed59d30d3e2a3745d4adb89ee66e74769",
+  "revision": "f5ea3bc7340940483154e298c5c30905bad43b94",
+  "pinnedSource": "https://raw.githubusercontent.com/emilkowalski/skills/f5ea3bc7340940483154e298c5c30905bad43b94/skills/emil-design-eng/SKILL.md"
  },
  "emilkowalski/skills/animate": {
   "status": "unavailable",
@@ -2381,27 +2381,27 @@
   "fetchError": "http-404"
  },
  "emilkowalski/skills/improve-animations": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/emilkowalski/skills/HEAD/skills/improve-animations/SKILL.md",
   "status": "current",
-  "lines": 118,
+  "lines": 67,
   "name": "improve-animations",
-  "descriptionLength": 447,
+  "descriptionLength": 431,
   "findings": [
    {
     "rule": "hidden-instruction",
-    "line": 33
+    "line": 58
    }
   ],
   "problems": [],
-  "sha256": "d85710d9046371d32fe11f7694ddea7f28d3af92bccf50dd0bb13f11626befb4",
-  "revision": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
-  "pinnedSource": "https://raw.githubusercontent.com/emilkowalski/skills/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/improve-animations/SKILL.md"
+  "sha256": "dc49512e9f200846b0581ec79e0f8c42676fcd36a2611d6ce90851e836775a8b",
+  "revision": "f5ea3bc7340940483154e298c5c30905bad43b94",
+  "pinnedSource": "https://raw.githubusercontent.com/emilkowalski/skills/f5ea3bc7340940483154e298c5c30905bad43b94/skills/improve-animations/SKILL.md"
  },
  "jakubkrehel/skills/better-ui": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/jakubkrehel/skills/HEAD/skills/better-ui/SKILL.md",
   "status": "current",
   "lines": 68,
@@ -2410,12 +2410,12 @@
   "findings": [],
   "problems": [],
   "sha256": "6e1d613ee9f8fd03cbfb9eb321252855779e88cff2c941e18f84b31f35faaff1",
-  "revision": "2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a",
-  "pinnedSource": "https://raw.githubusercontent.com/jakubkrehel/skills/2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a/skills/better-ui/SKILL.md"
+  "revision": "e52d6b0e8a73d7ada534e7db0130e9b2a3c4256c",
+  "pinnedSource": "https://raw.githubusercontent.com/jakubkrehel/skills/e52d6b0e8a73d7ada534e7db0130e9b2a3c4256c/skills/better-ui/SKILL.md"
  },
  "jakubkrehel/skills/better-typography": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/jakubkrehel/skills/HEAD/skills/better-typography/SKILL.md",
   "status": "current",
   "lines": 157,
@@ -2424,26 +2424,26 @@
   "findings": [],
   "problems": [],
   "sha256": "b3ce4facc8a774baa5b456d1f1958e91bf4b12e489789ea4308a25dcdc9bf2b4",
-  "revision": "2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a",
-  "pinnedSource": "https://raw.githubusercontent.com/jakubkrehel/skills/2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a/skills/better-typography/SKILL.md"
+  "revision": "e52d6b0e8a73d7ada534e7db0130e9b2a3c4256c",
+  "pinnedSource": "https://raw.githubusercontent.com/jakubkrehel/skills/e52d6b0e8a73d7ada534e7db0130e9b2a3c4256c/skills/better-typography/SKILL.md"
  },
  "jakubkrehel/skills/better-accessibility": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/jakubkrehel/skills/HEAD/skills/better-accessibility/SKILL.md",
   "status": "current",
-  "lines": 132,
+  "lines": 134,
   "name": "better-accessibility",
   "descriptionLength": 140,
   "findings": [],
   "problems": [],
-  "sha256": "61e2d7a619c3f9dcc8377fff0b7a4052e96e9e1307b75af0343f6da6105a2602",
-  "revision": "2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a",
-  "pinnedSource": "https://raw.githubusercontent.com/jakubkrehel/skills/2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a/skills/better-accessibility/SKILL.md"
+  "sha256": "45b6360a490d724077d475be4d8fd0ada3b778396fd591a5e7b6834a70b26cef",
+  "revision": "e52d6b0e8a73d7ada534e7db0130e9b2a3c4256c",
+  "pinnedSource": "https://raw.githubusercontent.com/jakubkrehel/skills/e52d6b0e8a73d7ada534e7db0130e9b2a3c4256c/skills/better-accessibility/SKILL.md"
  },
  "google-labs-code/stitch-skills/design-md": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/google-labs-code/stitch-skills/HEAD/plugins/stitch-utilities/skills/design-md/SKILL.md",
   "status": "current",
   "lines": 166,
@@ -2456,8 +2456,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/google-labs-code/stitch-skills/5f0a59a4b58fd4e1eac60b95447bfb8005412902/plugins/stitch-utilities/skills/design-md/SKILL.md"
  },
  "greensock/gsap-skills/gsap-core": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/greensock/gsap-skills/HEAD/skills/gsap-core/SKILL.md",
   "status": "current",
   "lines": 255,
@@ -2470,8 +2470,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/greensock/gsap-skills/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-core/SKILL.md"
  },
  "greensock/gsap-skills/gsap-scrolltrigger": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/greensock/gsap-skills/HEAD/skills/gsap-scrolltrigger/SKILL.md",
   "status": "current",
   "lines": 297,
@@ -2484,8 +2484,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/greensock/gsap-skills/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-scrolltrigger/SKILL.md"
  },
  "greensock/gsap-skills/gsap-react": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/greensock/gsap-skills/HEAD/skills/gsap-react/SKILL.md",
   "status": "current",
   "lines": 136,
@@ -2498,8 +2498,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/greensock/gsap-skills/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-react/SKILL.md"
  },
  "emilkowalski/skills/choreograph": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/emilkowalski/skills/HEAD/skills/choreograph/SKILL.md",
   "status": "current",
   "lines": 175,
@@ -2512,23 +2512,23 @@
    }
   ],
   "problems": [],
-  "sha256": "3e59090b754b2782e4a12d1f592f972b631d2c7718934e9b5ae27bb3a0276072",
-  "revision": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
-  "pinnedSource": "https://raw.githubusercontent.com/emilkowalski/skills/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/choreograph/SKILL.md"
+  "sha256": "a6aa24d7cfa40a08582fc4cbb8273754175c5a7ac6e36b2e4ccac80c4574369b",
+  "revision": "f5ea3bc7340940483154e298c5c30905bad43b94",
+  "pinnedSource": "https://raw.githubusercontent.com/emilkowalski/skills/f5ea3bc7340940483154e298c5c30905bad43b94/skills/choreograph/SKILL.md"
  },
  "emilkowalski/skills/animate-expo": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/emilkowalski/skills/HEAD/skills/animate-expo/SKILL.md",
   "status": "current",
   "lines": 268,
   "name": "animate-expo",
-  "descriptionLength": 523,
+  "descriptionLength": 531,
   "findings": [],
   "problems": [],
-  "sha256": "3abfc71f1594215e65bee5affae5838869e2bd466c9ecf605e06771ba308c1d7",
-  "revision": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
-  "pinnedSource": "https://raw.githubusercontent.com/emilkowalski/skills/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/animate-expo/SKILL.md"
+  "sha256": "01f8560334c7d21e6886873ed576006fba10d099ebba31b4cbf3707bc39e57dc",
+  "revision": "f5ea3bc7340940483154e298c5c30905bad43b94",
+  "pinnedSource": "https://raw.githubusercontent.com/emilkowalski/skills/f5ea3bc7340940483154e298c5c30905bad43b94/skills/animate-expo/SKILL.md"
  },
  "emilkowalski/skills/animation-performance": {
   "status": "unavailable",
@@ -2544,8 +2544,8 @@
   "fetchError": "http-404"
  },
  "google-labs-code/stitch-skills/remotion": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/google-labs-code/stitch-skills/HEAD/plugins/stitch-build/skills/remotion/SKILL.md",
   "status": "current",
   "lines": 389,
@@ -2558,8 +2558,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/google-labs-code/stitch-skills/5f0a59a4b58fd4e1eac60b95447bfb8005412902/plugins/stitch-build/skills/remotion/SKILL.md"
  },
  "openmontageinc/openmontage/lottie-bodymovin": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/openmontageinc/openmontage/HEAD/.agents/skills/lottie-bodymovin/SKILL.md",
   "status": "current",
   "lines": 164,
@@ -2572,8 +2572,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/openmontageinc/openmontage/cdf36a075870201b164c1d865c00dbf7243c9ac0/.agents/skills/lottie-bodymovin/SKILL.md"
  },
  "openmontageinc/openmontage/svg-character-animation": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/openmontageinc/openmontage/HEAD/.agents/skills/svg-character-animation/SKILL.md",
   "status": "current",
   "lines": 57,
@@ -2586,8 +2586,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/openmontageinc/openmontage/cdf36a075870201b164c1d865c00dbf7243c9ac0/.agents/skills/svg-character-animation/SKILL.md"
  },
  "anthropics/skills/algorithmic-art": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/anthropics/skills/HEAD/skills/algorithmic-art/SKILL.md",
   "status": "current",
   "lines": 405,
@@ -2600,8 +2600,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/anthropics/skills/719bc4d770751e89b8937629f83a2f87bcdef070/skills/algorithmic-art/SKILL.md"
  },
  "gamedev-skills/awesome-gamedev-agent-skills/game-docs": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/gamedev-skills/awesome-gamedev-agent-skills/HEAD/skills/workflows/game-docs/SKILL.md",
   "status": "current",
   "lines": 92,
@@ -2610,68 +2610,68 @@
   "findings": [],
   "problems": [],
   "sha256": "210b192c944357ca24dcc6ca8054a1138f1f60667d0d8a256d26f51fe1873294",
-  "revision": "2edd54a2af7234030770e862b155057df79988be",
-  "pinnedSource": "https://raw.githubusercontent.com/gamedev-skills/awesome-gamedev-agent-skills/2edd54a2af7234030770e862b155057df79988be/skills/workflows/game-docs/SKILL.md"
+  "revision": "1963ef1e45628f2e7ade9acf23ef5f2cb09c0c74",
+  "pinnedSource": "https://raw.githubusercontent.com/gamedev-skills/awesome-gamedev-agent-skills/1963ef1e45628f2e7ade9acf23ef5f2cb09c0c74/skills/workflows/game-docs/SKILL.md"
  },
  "gamedev-skills/awesome-gamedev-agent-skills/level-design": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/gamedev-skills/awesome-gamedev-agent-skills/HEAD/skills/disciplines/level-design/SKILL.md",
   "status": "current",
-  "lines": 240,
+  "lines": 242,
   "name": "level-design",
   "descriptionLength": 375,
   "findings": [],
   "problems": [],
-  "sha256": "c4ff58feaefbc16f07f168151299348744aa0d2e546ac7f8480063f65a838be9",
-  "revision": "2edd54a2af7234030770e862b155057df79988be",
-  "pinnedSource": "https://raw.githubusercontent.com/gamedev-skills/awesome-gamedev-agent-skills/2edd54a2af7234030770e862b155057df79988be/skills/disciplines/level-design/SKILL.md"
+  "sha256": "67fb2935a5678ff4ea035c2c8b44765e83fb86659f16123045ee866d436bde2b",
+  "revision": "1963ef1e45628f2e7ade9acf23ef5f2cb09c0c74",
+  "pinnedSource": "https://raw.githubusercontent.com/gamedev-skills/awesome-gamedev-agent-skills/1963ef1e45628f2e7ade9acf23ef5f2cb09c0c74/skills/disciplines/level-design/SKILL.md"
  },
  "gamedev-skills/awesome-gamedev-agent-skills/game-feel": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/gamedev-skills/awesome-gamedev-agent-skills/HEAD/skills/disciplines/game-feel/SKILL.md",
   "status": "current",
-  "lines": 252,
+  "lines": 253,
   "name": "game-feel",
   "descriptionLength": 366,
   "findings": [],
   "problems": [],
-  "sha256": "74a224f05f994173f2f82097b0a5fc09a16cdba165ff5bb8033bed4af86cce6b",
-  "revision": "2edd54a2af7234030770e862b155057df79988be",
-  "pinnedSource": "https://raw.githubusercontent.com/gamedev-skills/awesome-gamedev-agent-skills/2edd54a2af7234030770e862b155057df79988be/skills/disciplines/game-feel/SKILL.md"
+  "sha256": "c95f387aff35f84f7830dbd213db6d3891be636b8723ca12901440cf7b3ce03a",
+  "revision": "1963ef1e45628f2e7ade9acf23ef5f2cb09c0c74",
+  "pinnedSource": "https://raw.githubusercontent.com/gamedev-skills/awesome-gamedev-agent-skills/1963ef1e45628f2e7ade9acf23ef5f2cb09c0c74/skills/disciplines/game-feel/SKILL.md"
  },
  "gamedev-skills/awesome-gamedev-agent-skills/godot-2d-movement": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/gamedev-skills/awesome-gamedev-agent-skills/HEAD/skills/godot/godot-2d-movement/SKILL.md",
   "status": "current",
-  "lines": 160,
+  "lines": 162,
   "name": "godot-2d-movement",
   "descriptionLength": 387,
   "findings": [],
   "problems": [],
-  "sha256": "41c0376c947c0c2e210db034a5d5c8f1793ab6d53f19af9282b48c9bb3769de7",
-  "revision": "2edd54a2af7234030770e862b155057df79988be",
-  "pinnedSource": "https://raw.githubusercontent.com/gamedev-skills/awesome-gamedev-agent-skills/2edd54a2af7234030770e862b155057df79988be/skills/godot/godot-2d-movement/SKILL.md"
+  "sha256": "0c9e6ca14341ee9dbb5090165408a598819faa7388639e90a8c99ef931299cb9",
+  "revision": "1963ef1e45628f2e7ade9acf23ef5f2cb09c0c74",
+  "pinnedSource": "https://raw.githubusercontent.com/gamedev-skills/awesome-gamedev-agent-skills/1963ef1e45628f2e7ade9acf23ef5f2cb09c0c74/skills/godot/godot-2d-movement/SKILL.md"
  },
  "gamedev-skills/awesome-gamedev-agent-skills/godot-animation": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/gamedev-skills/awesome-gamedev-agent-skills/HEAD/skills/godot/godot-animation/SKILL.md",
   "status": "current",
-  "lines": 158,
+  "lines": 160,
   "name": "godot-animation",
   "descriptionLength": 362,
   "findings": [],
   "problems": [],
-  "sha256": "4fccb651a5c448163bde7fa32706079257f76dd345bcab985ff3f9d2b00805e3",
-  "revision": "2edd54a2af7234030770e862b155057df79988be",
-  "pinnedSource": "https://raw.githubusercontent.com/gamedev-skills/awesome-gamedev-agent-skills/2edd54a2af7234030770e862b155057df79988be/skills/godot/godot-animation/SKILL.md"
+  "sha256": "278954aa4414e30abec1f0a97d4702a5fc4b873f4e5dec2138a612413741d00e",
+  "revision": "1963ef1e45628f2e7ade9acf23ef5f2cb09c0c74",
+  "pinnedSource": "https://raw.githubusercontent.com/gamedev-skills/awesome-gamedev-agent-skills/1963ef1e45628f2e7ade9acf23ef5f2cb09c0c74/skills/godot/godot-animation/SKILL.md"
  },
  "gamedev-skills/awesome-gamedev-agent-skills/godot-gdscript-headless-testing": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/gamedev-skills/awesome-gamedev-agent-skills/HEAD/skills/godot/godot-gdscript-headless-testing/SKILL.md",
   "status": "current",
   "lines": 182,
@@ -2680,12 +2680,12 @@
   "findings": [],
   "problems": [],
   "sha256": "e1ec486aefeb38e9dfdf119903750f5adaab5e952601780b39b2f1467365f722",
-  "revision": "2edd54a2af7234030770e862b155057df79988be",
-  "pinnedSource": "https://raw.githubusercontent.com/gamedev-skills/awesome-gamedev-agent-skills/2edd54a2af7234030770e862b155057df79988be/skills/godot/godot-gdscript-headless-testing/SKILL.md"
+  "revision": "1963ef1e45628f2e7ade9acf23ef5f2cb09c0c74",
+  "pinnedSource": "https://raw.githubusercontent.com/gamedev-skills/awesome-gamedev-agent-skills/1963ef1e45628f2e7ade9acf23ef5f2cb09c0c74/skills/godot/godot-gdscript-headless-testing/SKILL.md"
  },
  "gamedev-skills/awesome-gamedev-agent-skills/phaser-core": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/gamedev-skills/awesome-gamedev-agent-skills/HEAD/skills/web-engines/phaser-core/SKILL.md",
   "status": "current",
   "lines": 260,
@@ -2694,12 +2694,12 @@
   "findings": [],
   "problems": [],
   "sha256": "321e5792f0c5cb7f77d3459212813a85dd2aae6b7248c1643467014c076d5e81",
-  "revision": "2edd54a2af7234030770e862b155057df79988be",
-  "pinnedSource": "https://raw.githubusercontent.com/gamedev-skills/awesome-gamedev-agent-skills/2edd54a2af7234030770e862b155057df79988be/skills/web-engines/phaser-core/SKILL.md"
+  "revision": "1963ef1e45628f2e7ade9acf23ef5f2cb09c0c74",
+  "pinnedSource": "https://raw.githubusercontent.com/gamedev-skills/awesome-gamedev-agent-skills/1963ef1e45628f2e7ade9acf23ef5f2cb09c0c74/skills/web-engines/phaser-core/SKILL.md"
  },
  "gamedev-skills/awesome-gamedev-agent-skills/unity-scriptableobjects": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/gamedev-skills/awesome-gamedev-agent-skills/HEAD/skills/unity/unity-scriptableobjects/SKILL.md",
   "status": "current",
   "lines": 188,
@@ -2708,12 +2708,12 @@
   "findings": [],
   "problems": [],
   "sha256": "dec4e1fb4b2c598e392a857077437c1cf818773339e7fd72090bfec217a67009",
-  "revision": "2edd54a2af7234030770e862b155057df79988be",
-  "pinnedSource": "https://raw.githubusercontent.com/gamedev-skills/awesome-gamedev-agent-skills/2edd54a2af7234030770e862b155057df79988be/skills/unity/unity-scriptableobjects/SKILL.md"
+  "revision": "1963ef1e45628f2e7ade9acf23ef5f2cb09c0c74",
+  "pinnedSource": "https://raw.githubusercontent.com/gamedev-skills/awesome-gamedev-agent-skills/1963ef1e45628f2e7ade9acf23ef5f2cb09c0c74/skills/unity/unity-scriptableobjects/SKILL.md"
  },
  "gamedev-skills/awesome-gamedev-agent-skills/unreal-blueprints": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/gamedev-skills/awesome-gamedev-agent-skills/HEAD/skills/unreal/unreal-blueprints/SKILL.md",
   "status": "current",
   "lines": 143,
@@ -2722,26 +2722,26 @@
   "findings": [],
   "problems": [],
   "sha256": "65b2b76d6a865b530f1806ad589531e6ab6dbf9d233005fc1b9560d2a7aeba8e",
-  "revision": "2edd54a2af7234030770e862b155057df79988be",
-  "pinnedSource": "https://raw.githubusercontent.com/gamedev-skills/awesome-gamedev-agent-skills/2edd54a2af7234030770e862b155057df79988be/skills/unreal/unreal-blueprints/SKILL.md"
+  "revision": "1963ef1e45628f2e7ade9acf23ef5f2cb09c0c74",
+  "pinnedSource": "https://raw.githubusercontent.com/gamedev-skills/awesome-gamedev-agent-skills/1963ef1e45628f2e7ade9acf23ef5f2cb09c0c74/skills/unreal/unreal-blueprints/SKILL.md"
  },
  "gamedev-skills/awesome-gamedev-agent-skills/create-game-assets": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/gamedev-skills/awesome-gamedev-agent-skills/HEAD/skills/disciplines/create-game-assets/SKILL.md",
   "status": "current",
-  "lines": 220,
+  "lines": 224,
   "name": "create-game-assets",
   "descriptionLength": 390,
   "findings": [],
   "problems": [],
-  "sha256": "8e1cb79c932e4b4ed7b858671b407c5a192dbff778fdade3de6e78348abd87f3",
-  "revision": "2edd54a2af7234030770e862b155057df79988be",
-  "pinnedSource": "https://raw.githubusercontent.com/gamedev-skills/awesome-gamedev-agent-skills/2edd54a2af7234030770e862b155057df79988be/skills/disciplines/create-game-assets/SKILL.md"
+  "sha256": "fe3fee3843b798b384806ba0e954471932e776b4eb1fb5892f1b19e5a4b2856d",
+  "revision": "1963ef1e45628f2e7ade9acf23ef5f2cb09c0c74",
+  "pinnedSource": "https://raw.githubusercontent.com/gamedev-skills/awesome-gamedev-agent-skills/1963ef1e45628f2e7ade9acf23ef5f2cb09c0c74/skills/disciplines/create-game-assets/SKILL.md"
  },
  "openmontageinc/openmontage/threejs-fundamentals": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/openmontageinc/openmontage/HEAD/.agents/skills/threejs-fundamentals/SKILL.md",
   "status": "current",
   "lines": 489,
@@ -2754,8 +2754,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/openmontageinc/openmontage/cdf36a075870201b164c1d865c00dbf7243c9ac0/.agents/skills/threejs-fundamentals/SKILL.md"
  },
  "anthropics/skills/pptx": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/anthropics/skills/HEAD/skills/pptx/SKILL.md",
   "status": "current",
   "lines": 272,
@@ -2768,8 +2768,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/anthropics/skills/719bc4d770751e89b8937629f83a2f87bcdef070/skills/pptx/SKILL.md"
  },
  "anthropics/skills/xlsx": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/anthropics/skills/HEAD/skills/xlsx/SKILL.md",
   "status": "current",
   "lines": 105,
@@ -2782,8 +2782,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/anthropics/skills/719bc4d770751e89b8937629f83a2f87bcdef070/skills/xlsx/SKILL.md"
  },
  "anthropics/skills/pdf": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/anthropics/skills/HEAD/skills/pdf/SKILL.md",
   "status": "current",
   "lines": 315,
@@ -2796,8 +2796,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/anthropics/skills/719bc4d770751e89b8937629f83a2f87bcdef070/skills/pdf/SKILL.md"
  },
  "anthropics/skills/docx": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/anthropics/skills/HEAD/skills/docx/SKILL.md",
   "status": "current",
   "lines": 93,
@@ -2810,8 +2810,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/anthropics/skills/719bc4d770751e89b8937629f83a2f87bcdef070/skills/docx/SKILL.md"
  },
  "duckdb/duckdb-skills/read-file": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/duckdb/duckdb-skills/HEAD/skills/read-file/SKILL.md",
   "status": "current",
   "lines": 82,
@@ -2824,8 +2824,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/duckdb/duckdb-skills/44dfbbb414e54187964a2212eae28495f6ae21d9/skills/read-file/SKILL.md"
  },
  "vercel-labs/agent-browser/agent-browser": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/vercel-labs/agent-browser/HEAD/skills/agent-browser/SKILL.md",
   "status": "current",
   "lines": 54,
@@ -2834,12 +2834,12 @@
   "findings": [],
   "problems": [],
   "sha256": "5cd77d86dd53dfac68c20f43c52837db19a1847643e310b8d656b4390e15d876",
-  "revision": "e461e8e92fc8b90d1952259f52b0351045ee6594",
-  "pinnedSource": "https://raw.githubusercontent.com/vercel-labs/agent-browser/e461e8e92fc8b90d1952259f52b0351045ee6594/skills/agent-browser/SKILL.md"
+  "revision": "e8d8cd2531f4b945c2d442b23cdadad7f80d3b80",
+  "pinnedSource": "https://raw.githubusercontent.com/vercel-labs/agent-browser/e8d8cd2531f4b945c2d442b23cdadad7f80d3b80/skills/agent-browser/SKILL.md"
  },
  "onewave-ai/claude-skills/design-tokens-sync": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/OneWave-AI/claude-skills/HEAD/design-tokens-sync/SKILL.md",
   "status": "current",
   "lines": 39,
@@ -2852,8 +2852,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/OneWave-AI/claude-skills/57e9c62bc97c0e941c79811f2a460bcb109bfa72/design-tokens-sync/SKILL.md"
  },
  "remotion-dev/agent-plugin/remotion-render": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/remotion-dev/agent-plugin/HEAD/skills/remotion-render/SKILL.md",
   "status": "current",
   "lines": 85,
@@ -2863,27 +2863,27 @@
   "problems": [
    "Description is too short to trigger reliably."
   ],
-  "sha256": "c73e89afba4a822f9e715a9e3a9c8a4ce5594a1580d2691199fb9e4df12a9b4b",
-  "revision": "ec5f72d2583e9550978b26e838e16c3f295d1264",
-  "pinnedSource": "https://raw.githubusercontent.com/remotion-dev/agent-plugin/ec5f72d2583e9550978b26e838e16c3f295d1264/skills/remotion-render/SKILL.md"
+  "sha256": "561e6586de3650c41abb4322d0ca53036bf94da4357d6c36e664229b872f911a",
+  "revision": "f00ad8a7487e9f517eb10ea7e3710b55ceaf5523",
+  "pinnedSource": "https://raw.githubusercontent.com/remotion-dev/agent-plugin/f00ad8a7487e9f517eb10ea7e3710b55ceaf5523/skills/remotion-render/SKILL.md"
  },
  "gamedev-skills/awesome-gamedev-agent-skills/godot-export": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/gamedev-skills/awesome-gamedev-agent-skills/HEAD/skills/godot/godot-export/SKILL.md",
   "status": "current",
-  "lines": 140,
+  "lines": 177,
   "name": "godot-export",
-  "descriptionLength": 383,
+  "descriptionLength": 463,
   "findings": [],
   "problems": [],
-  "sha256": "058d908c3245747ea54de07184fb9236f882ead52acc7ef2c5f8725fc9bcf885",
-  "revision": "2edd54a2af7234030770e862b155057df79988be",
-  "pinnedSource": "https://raw.githubusercontent.com/gamedev-skills/awesome-gamedev-agent-skills/2edd54a2af7234030770e862b155057df79988be/skills/godot/godot-export/SKILL.md"
+  "sha256": "b0a48ee8bd47e4b25877740b7a144e10b4703cdf2ddcd765585a43a5f692c840",
+  "revision": "1963ef1e45628f2e7ade9acf23ef5f2cb09c0c74",
+  "pinnedSource": "https://raw.githubusercontent.com/gamedev-skills/awesome-gamedev-agent-skills/1963ef1e45628f2e7ade9acf23ef5f2cb09c0c74/skills/godot/godot-export/SKILL.md"
  },
  "docker/skills/docker-compose-patterns": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/docker/skills/HEAD/skills/docker-compose-patterns/SKILL.md",
   "status": "current",
   "lines": 172,
@@ -2896,8 +2896,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/docker/skills/80c327c9d2303393b0604aa04a61bfe84bb0e739/skills/docker-compose-patterns/SKILL.md"
  },
  "hoangnguyen0403/agent-skills-standard/unity-testing-builds": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/HoangNguyen0403/agent-skills-standard/HEAD/skills/unity/unity-testing-builds/SKILL.md",
   "status": "current",
   "lines": 69,
@@ -2906,12 +2906,12 @@
   "findings": [],
   "problems": [],
   "sha256": "b967fba64f252487e94480dbec07b4cfa0c9b6b3fa978a233782982ac5d148bd",
-  "revision": "bdea45cff1581c1dacddf4571e9f249ef888e22e",
-  "pinnedSource": "https://raw.githubusercontent.com/HoangNguyen0403/agent-skills-standard/bdea45cff1581c1dacddf4571e9f249ef888e22e/skills/unity/unity-testing-builds/SKILL.md"
+  "revision": "6d53bb8c59243cd43f4807c17754f90d81177efa",
+  "pinnedSource": "https://raw.githubusercontent.com/HoangNguyen0403/agent-skills-standard/6d53bb8c59243cd43f4807c17754f90d81177efa/skills/unity/unity-testing-builds/SKILL.md"
  },
  "github/awesome-copilot/protobuf-grpc-api-review": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/github/awesome-copilot/HEAD/skills/protobuf-grpc-api-review/SKILL.md",
   "status": "current",
   "lines": 119,
@@ -2920,12 +2920,12 @@
   "findings": [],
   "problems": [],
   "sha256": "0897f9b79c4aaa4842e4b6b3aff48ddddee97d88fed25376eb5f9f24749c1747",
-  "revision": "72b50b3a8e3730d0d4f715cb8202740894414f74",
-  "pinnedSource": "https://raw.githubusercontent.com/github/awesome-copilot/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/protobuf-grpc-api-review/SKILL.md"
+  "revision": "a76e5d427864407dd014a49602153da65083da3e",
+  "pinnedSource": "https://raw.githubusercontent.com/github/awesome-copilot/a76e5d427864407dd014a49602153da65083da3e/skills/protobuf-grpc-api-review/SKILL.md"
  },
  "grafana/skills/frontend-session-rca": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/grafana/skills/HEAD/skills/grafana-cloud/frontend-session-rca/SKILL.md",
   "status": "current",
   "lines": 163,
@@ -2938,8 +2938,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/grafana/skills/dabe5c7b560e7db1067efd0e9a62be3204cd18e8/skills/grafana-cloud/frontend-session-rca/SKILL.md"
  },
  "dammyjay93/interface-design/interface-design": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/Dammyjay93/interface-design/HEAD/.claude/skills/interface-design/SKILL.md",
   "status": "current",
   "lines": 321,
@@ -2952,8 +2952,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/Dammyjay93/interface-design/2f9be3206855bcb2d1d0af262c8bae25cba6658d/.claude/skills/interface-design/SKILL.md"
  },
  "wshobson/agents/responsive-design": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/wshobson/agents/HEAD/plugins/ui-design/skills/responsive-design/SKILL.md",
   "status": "current",
   "lines": 45,
@@ -2966,8 +2966,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/wshobson/agents/6bd882757248cbe78282d8625b61fec169bf3045/plugins/ui-design/skills/responsive-design/SKILL.md"
  },
  "wshobson/agents/screen-reader-testing": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/wshobson/agents/HEAD/plugins/accessibility-compliance/skills/screen-reader-testing/SKILL.md",
   "status": "current",
   "lines": 221,
@@ -2980,8 +2980,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/wshobson/agents/6bd882757248cbe78282d8625b61fec169bf3045/plugins/accessibility-compliance/skills/screen-reader-testing/SKILL.md"
  },
  "wshobson/agents/design-system-patterns": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/wshobson/agents/HEAD/plugins/ui-design/skills/design-system-patterns/SKILL.md",
   "status": "current",
   "lines": 116,
@@ -2994,8 +2994,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/wshobson/agents/6bd882757248cbe78282d8625b61fec169bf3045/plugins/ui-design/skills/design-system-patterns/SKILL.md"
  },
  "wshobson/agents/web-component-design": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/wshobson/agents/HEAD/plugins/ui-design/skills/web-component-design/SKILL.md",
   "status": "current",
   "lines": 275,
@@ -3008,8 +3008,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/wshobson/agents/6bd882757248cbe78282d8625b61fec169bf3045/plugins/ui-design/skills/web-component-design/SKILL.md"
  },
  "wshobson/agents/kpi-dashboard-design": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/wshobson/agents/HEAD/plugins/business-analytics/skills/kpi-dashboard-design/SKILL.md",
   "status": "current",
   "lines": 151,
@@ -3022,8 +3022,8 @@
   "pinnedSource": "https://raw.githubusercontent.com/wshobson/agents/6bd882757248cbe78282d8625b61fec169bf3045/plugins/business-analytics/skills/kpi-dashboard-design/SKILL.md"
  },
  "jakubkrehel/skills/better-colors": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/jakubkrehel/skills/HEAD/skills/better-colors/SKILL.md",
   "status": "current",
   "lines": 87,
@@ -3032,12 +3032,12 @@
   "findings": [],
   "problems": [],
   "sha256": "2cf6ea56e3dd6acae58f4d87c738ef1c636d37cc49e74544da5995f15c9f2889",
-  "revision": "2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a",
-  "pinnedSource": "https://raw.githubusercontent.com/jakubkrehel/skills/2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a/skills/better-colors/SKILL.md"
+  "revision": "e52d6b0e8a73d7ada534e7db0130e9b2a3c4256c",
+  "pinnedSource": "https://raw.githubusercontent.com/jakubkrehel/skills/e52d6b0e8a73d7ada534e7db0130e9b2a3c4256c/skills/better-colors/SKILL.md"
  },
  "jakubkrehel/skills/viewport-audit": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/jakubkrehel/skills/HEAD/skills/viewport-audit/SKILL.md",
   "status": "current",
   "lines": 150,
@@ -3046,12 +3046,12 @@
   "findings": [],
   "problems": [],
   "sha256": "b31ec987ca4869bad79f28c530e0b8666b52af213d235f2f6f8229d3fcbedb9e",
-  "revision": "2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a",
-  "pinnedSource": "https://raw.githubusercontent.com/jakubkrehel/skills/2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a/skills/viewport-audit/SKILL.md"
+  "revision": "e52d6b0e8a73d7ada534e7db0130e9b2a3c4256c",
+  "pinnedSource": "https://raw.githubusercontent.com/jakubkrehel/skills/e52d6b0e8a73d7ada534e7db0130e9b2a3c4256c/skills/viewport-audit/SKILL.md"
  },
  "jakubkrehel/skills/state-machine": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/jakubkrehel/skills/HEAD/skills/state-machine/SKILL.md",
   "status": "current",
   "lines": 80,
@@ -3060,12 +3060,12 @@
   "findings": [],
   "problems": [],
   "sha256": "79adb1298e14a3d891b4ed0fc9ad8a857667b37986ed5c835f87e3dd60bf74ba",
-  "revision": "2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a",
-  "pinnedSource": "https://raw.githubusercontent.com/jakubkrehel/skills/2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a/skills/state-machine/SKILL.md"
+  "revision": "e52d6b0e8a73d7ada534e7db0130e9b2a3c4256c",
+  "pinnedSource": "https://raw.githubusercontent.com/jakubkrehel/skills/e52d6b0e8a73d7ada534e7db0130e9b2a3c4256c/skills/state-machine/SKILL.md"
  },
  "addyosmani/agent-skills/observability-and-instrumentation": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
   "source": "https://raw.githubusercontent.com/addyosmani/agent-skills/HEAD/skills/observability-and-instrumentation/SKILL.md",
   "status": "current",
   "lines": 239,
@@ -3074,7 +3074,7 @@
   "findings": [],
   "problems": [],
   "sha256": "34a1c3889dfd2558692fcbf1ada020e71f41116722e30c1a7dbeb6268953d4cc",
-  "revision": "702dac3bb2282d8c88c003acb15070e21331cd08",
-  "pinnedSource": "https://raw.githubusercontent.com/addyosmani/agent-skills/702dac3bb2282d8c88c003acb15070e21331cd08/skills/observability-and-instrumentation/SKILL.md"
+  "revision": "abeb209c43eb9fff62ab078d48c16d8d11d6257c",
+  "pinnedSource": "https://raw.githubusercontent.com/addyosmani/agent-skills/abeb209c43eb9fff62ab078d48c16d8d11d6257c/skills/observability-and-instrumentation/SKILL.md"
  }
 }

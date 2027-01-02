@@ -82,7 +82,7 @@ function facts(e) {
   const links = [
     external(e.sourceUrl, 'SKILL.md on GitHub', 'link'),
     external(e.repoUrl, 'Repository', 'link'),
-    st.installs != null ? external(`${SITE.skillsSh}/${e.id.toLowerCase()}`, 'On skills.sh', 'link') : '',
+    st.installs != null ? external(`${SITE.skillsSh}/${e.upstreamId}`, 'On skills.sh', 'link') : '',
     e.original && e.data.evidence ? external(e.data.evidence, 'Evaluation notes', 'link') : ''
   ].join('');
   return `<aside class="facts-aside" aria-label="Skill facts"><dl class="facts">${items.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><div class="aside-links">${links}</div></aside>`;

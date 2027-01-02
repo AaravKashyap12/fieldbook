@@ -150,8 +150,10 @@ const [target, explicitPath] = process.argv.slice(2);
 if (target) {
   const [owner, repoName, skill] = target.split('/');
   if (!owner || !repoName || !skill) throw new Error('Use owner/repo/skill');
-  const repo = `${owner}/${repoName}`;
-  const candidates = explicitPath ? [explicitPath] : [`skills/${skill}/SKILL.md`, `${skill}/SKILL.md`, `.agents/skills/${skill}/SKILL.md`, `.claude/skills/${skill}/SKILL.md`, 'SKILL.md'];
+  const listed = (await loadContent(root)).entries.find(e => e.id.toLowerCase() === target.toLowerCase());
+  const repo = listed?.repo ?? `${owner}/${repoName}`;
+  const knownPath = explicitPath || listed?.path;
+  const candidates = knownPath ? [knownPath] : [`skills/${skill}/SKILL.md`, `${skill}/SKILL.md`, `.agents/skills/${skill}/SKILL.md`, `.claude/skills/${skill}/SKILL.md`, 'SKILL.md'];
   let text = null, used = null;
   for (const p of candidates) { try { text = await fetchSkill(repo, p); used = p; break; } catch {} }
   if (!text) throw new Error(`No SKILL.md found. Pass the path: npm run review -- ${target} path/to/SKILL.md`);

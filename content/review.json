@@ -722,65 +722,70 @@
   "pinnedSource": "https://raw.githubusercontent.com/addyosmani/agent-skills/702dac3bb2282d8c88c003acb15070e21331cd08/skills/deprecation-and-migration/SKILL.md"
  },
  "affaan-m/everything-claude-code/security-review": {
-  "checkedAt": "2026-11-08",
-  "lastAttemptAt": "2026-12-26",
-  "source": "https://raw.githubusercontent.com/affaan-m/everything-claude-code/HEAD/.agents/skills/security-review/SKILL.md",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
+  "source": "https://raw.githubusercontent.com/affaan-m/ECC/HEAD/.agents/skills/security-review/SKILL.md",
   "status": "current",
-  "lines": 496,
+  "lines": 623,
   "name": "security-review",
-  "descriptionLength": 209,
+  "descriptionLength": 176,
   "findings": [],
   "problems": [],
-  "sha256": "81d7a4cbf8509963539cbe2e3d3ecbde33077d9fa63bc7c8f6d09e7eb7531743",
-  "retained": true,
-  "fetchError": "network"
+  "sha256": "14dcba1a7d2974218bdf7b3c963ccff89094e777560d6b63c5cf50b73c97d50b",
+  "revision": "f6d4705220ca5c11868a56792b00c6bff67ac12a",
+  "pinnedSource": "https://raw.githubusercontent.com/affaan-m/ECC/f6d4705220ca5c11868a56792b00c6bff67ac12a/.agents/skills/security-review/SKILL.md"
  },
  "affaan-m/everything-claude-code/tdd-workflow": {
-  "checkedAt": "2026-11-08",
-  "lastAttemptAt": "2026-12-26",
-  "source": "https://raw.githubusercontent.com/affaan-m/everything-claude-code/HEAD/.agents/skills/tdd-workflow/SKILL.md",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
+  "source": "https://raw.githubusercontent.com/affaan-m/ECC/HEAD/.agents/skills/tdd-workflow/SKILL.md",
   "status": "current",
-  "lines": 468,
+  "lines": 492,
   "name": "tdd-workflow",
   "descriptionLength": 171,
-  "findings": [],
+  "findings": [
+   {
+    "rule": "remote-code",
+    "line": 33
+   }
+  ],
   "problems": [],
-  "sha256": "e9507695657b05f26dd62127f1d6ff58e4015d624df65dd4d7e07f6470317393",
-  "retained": true,
-  "fetchError": "network"
+  "sha256": "20bd0effa17a3fa2e9f7d07e0a63fd355f68d8c723cec5ad6679629a66de3b76",
+  "revision": "f6d4705220ca5c11868a56792b00c6bff67ac12a",
+  "pinnedSource": "https://raw.githubusercontent.com/affaan-m/ECC/f6d4705220ca5c11868a56792b00c6bff67ac12a/.agents/skills/tdd-workflow/SKILL.md"
  },
  "affaan-m/everything-claude-code/verification-loop": {
-  "checkedAt": "2026-11-08",
-  "lastAttemptAt": "2026-12-26",
-  "source": "https://raw.githubusercontent.com/affaan-m/everything-claude-code/HEAD/.agents/skills/verification-loop/SKILL.md",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
+  "source": "https://raw.githubusercontent.com/affaan-m/ECC/HEAD/.agents/skills/verification-loop/SKILL.md",
   "status": "current",
-  "lines": 142,
+  "lines": 282,
   "name": "verification-loop",
-  "descriptionLength": 141,
+  "descriptionLength": 212,
   "findings": [],
   "problems": [],
-  "sha256": "f6e87522c6ca40473c005a87225344760be632ff363eb9343b675db11a584583",
-  "retained": true,
-  "fetchError": "network"
+  "sha256": "7393b25acd6ffc2397714dac27d0529be05a3d156acc274988a20099ebbd34b8",
+  "revision": "f6d4705220ca5c11868a56792b00c6bff67ac12a",
+  "pinnedSource": "https://raw.githubusercontent.com/affaan-m/ECC/f6d4705220ca5c11868a56792b00c6bff67ac12a/.agents/skills/verification-loop/SKILL.md"
  },
  "affaan-m/everything-claude-code/e2e-testing": {
-  "checkedAt": "2026-11-08",
-  "lastAttemptAt": "2026-12-26",
-  "source": "https://raw.githubusercontent.com/affaan-m/everything-claude-code/HEAD/.agents/skills/e2e-testing/SKILL.md",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
+  "source": "https://raw.githubusercontent.com/affaan-m/ECC/HEAD/.agents/skills/e2e-testing/SKILL.md",
   "status": "current",
-  "lines": 327,
+  "lines": 343,
   "name": "e2e-testing",
   "descriptionLength": 226,
   "findings": [],
   "problems": [],
-  "sha256": "8cfa22c35e5370c1f85400921d27e259cc99ba67a890625412bf2fc650a1d038",
-  "retained": true,
-  "fetchError": "network"
+  "sha256": "76f5296acc616a3826beb9aed51ecab53a3f8dc2f80171de91da2694b9855650",
+  "revision": "f6d4705220ca5c11868a56792b00c6bff67ac12a",
+  "pinnedSource": "https://raw.githubusercontent.com/affaan-m/ECC/f6d4705220ca5c11868a56792b00c6bff67ac12a/.agents/skills/e2e-testing/SKILL.md"
  },
  "affaan-m/everything-claude-code/ai-regression-testing": {
-  "checkedAt": "2026-11-08",
-  "lastAttemptAt": "2026-12-26",
-  "source": "https://raw.githubusercontent.com/affaan-m/everything-claude-code/HEAD/skills/ai-regression-testing/SKILL.md",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
+  "source": "https://raw.githubusercontent.com/affaan-m/ECC/HEAD/skills/ai-regression-testing/SKILL.md",
   "status": "current",
   "lines": 387,
   "name": "ai-regression-testing",
@@ -788,13 +793,13 @@
   "findings": [],
   "problems": [],
   "sha256": "83f2f5c4083af5762dd658f742d4a390eb3a6f969d835f69e8f47efba296c127",
-  "retained": true,
-  "fetchError": "network"
+  "revision": "f6d4705220ca5c11868a56792b00c6bff67ac12a",
+  "pinnedSource": "https://raw.githubusercontent.com/affaan-m/ECC/f6d4705220ca5c11868a56792b00c6bff67ac12a/skills/ai-regression-testing/SKILL.md"
  },
  "affaan-m/everything-claude-code/mcp-server-patterns": {
-  "checkedAt": "2026-11-08",
-  "lastAttemptAt": "2026-12-26",
-  "source": "https://raw.githubusercontent.com/affaan-m/everything-claude-code/HEAD/.agents/skills/mcp-server-patterns/SKILL.md",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
+  "source": "https://raw.githubusercontent.com/affaan-m/ECC/HEAD/.agents/skills/mcp-server-patterns/SKILL.md",
   "status": "current",
   "lines": 68,
   "name": "mcp-server-patterns",
@@ -802,8 +807,8 @@
   "findings": [],
   "problems": [],
   "sha256": "a740cb21444aec71800aafb94beedc4045c0ad33f20dee1f5f3acd567a300a8d",
-  "retained": true,
-  "fetchError": "network"
+  "revision": "f6d4705220ca5c11868a56792b00c6bff67ac12a",
+  "pinnedSource": "https://raw.githubusercontent.com/affaan-m/ECC/f6d4705220ca5c11868a56792b00c6bff67ac12a/.agents/skills/mcp-server-patterns/SKILL.md"
  },
  "alirezarezvani/claude-skills/spec-driven-workflow": {
   "checkedAt": "2026-12-26",
@@ -1226,18 +1231,18 @@
   "pinnedSource": "https://raw.githubusercontent.com/firebase/agent-skills/0cda37b501bfe644b95e821bbf872de4f6efe820/skills/firebase-remote-config-basics/SKILL.md"
  },
  "get-convex/templates/convex": {
-  "checkedAt": "2026-11-08",
-  "lastAttemptAt": "2026-12-26",
-  "source": "https://raw.githubusercontent.com/get-convex/templates/HEAD/template-bare/.agents/skills/convex/SKILL.md",
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
+  "source": "https://raw.githubusercontent.com/convex/templates/HEAD/template-bare/.agents/skills/convex/SKILL.md",
   "status": "current",
-  "lines": 70,
+  "lines": 60,
   "name": "convex",
   "descriptionLength": 945,
   "findings": [],
   "problems": [],
-  "sha256": "35608f235686f602c8aee455a168c16b8df4e857fbfee634e14deaa72dee15eb",
-  "retained": true,
-  "fetchError": "network"
+  "sha256": "34c522dc6c1cf5731af150c64aaa113f812b1723cb2eaf5aaf2e7ac6977addb4",
+  "revision": "dfc5ad9958af8dae671bd03859e8819318cf01f6",
+  "pinnedSource": "https://raw.githubusercontent.com/convex/templates/dfc5ad9958af8dae671bd03859e8819318cf01f6/template-bare/.agents/skills/convex/SKILL.md"
  },
  "getsentry/skills/gha-security-review": {
   "checkedAt": "2026-12-26",
@@ -1394,82 +1399,93 @@
   "pinnedSource": "https://raw.githubusercontent.com/hashicorp/agent-skills/5e30fa5c867ba6777c37e4206babfd08049c396f/plugins/terraform/skills/terraform-stacks/SKILL.md"
  },
  "jeffallan/claude-skills/debugging-wizard": {
-  "status": "unavailable",
-  "source": "https://raw.githubusercontent.com/jeffallan/claude-skills/HEAD/skills/debugging-wizard/SKILL.md",
-  "checkedAt": null,
-  "lastAttemptAt": "2026-12-26",
-  "sha256": null,
-  "lines": 0,
-  "findings": [],
-  "problems": [
-   "Review unavailable."
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
+  "source": "https://raw.githubusercontent.com/jeffallan/claude-skills/HEAD/plugin/skills/debugging-wizard/SKILL.md",
+  "status": "current",
+  "lines": 111,
+  "name": "debugging-wizard",
+  "descriptionLength": 396,
+  "findings": [
+   {
+    "rule": "hidden-instruction",
+    "line": 33
+   }
   ],
-  "fetchError": "http-404"
+  "problems": [],
+  "sha256": "9dc712996f743d1b48e6f57aec344872fd81f6af547d753e5348d91c5b60c56c",
+  "revision": "2a775921812cc1621a104c29adc2a72d0d243b9d",
+  "pinnedSource": "https://raw.githubusercontent.com/jeffallan/claude-skills/2a775921812cc1621a104c29adc2a72d0d243b9d/plugin/skills/debugging-wizard/SKILL.md"
  },
  "jeffallan/claude-skills/code-reviewer": {
-  "status": "unavailable",
-  "source": "https://raw.githubusercontent.com/jeffallan/claude-skills/HEAD/skills/code-reviewer/SKILL.md",
-  "checkedAt": null,
-  "lastAttemptAt": "2026-12-26",
-  "sha256": null,
-  "lines": 0,
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
+  "source": "https://raw.githubusercontent.com/jeffallan/claude-skills/HEAD/plugin/skills/code-reviewer/SKILL.md",
+  "status": "current",
+  "lines": 127,
+  "name": "code-reviewer",
+  "descriptionLength": 685,
   "findings": [],
-  "problems": [
-   "Review unavailable."
-  ],
-  "fetchError": "http-404"
+  "problems": [],
+  "sha256": "49fa4374a729473c462773988b4d87a5567685b0f1f6d958d4fc4f5bff5e1275",
+  "revision": "2a775921812cc1621a104c29adc2a72d0d243b9d",
+  "pinnedSource": "https://raw.githubusercontent.com/jeffallan/claude-skills/2a775921812cc1621a104c29adc2a72d0d243b9d/plugin/skills/code-reviewer/SKILL.md"
  },
  "jeffallan/claude-skills/chaos-engineer": {
-  "status": "unavailable",
-  "source": "https://raw.githubusercontent.com/jeffallan/claude-skills/HEAD/skills/chaos-engineer/SKILL.md",
-  "checkedAt": null,
-  "lastAttemptAt": "2026-12-26",
-  "sha256": null,
-  "lines": 0,
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
+  "source": "https://raw.githubusercontent.com/jeffallan/claude-skills/HEAD/plugin/skills/chaos-engineer/SKILL.md",
+  "status": "current",
+  "lines": 197,
+  "name": "chaos-engineer",
+  "descriptionLength": 479,
   "findings": [],
-  "problems": [
-   "Review unavailable."
-  ],
-  "fetchError": "http-404"
+  "problems": [],
+  "sha256": "49b89ce70527dd9b5d343384140e3999405c83f3c030cc2723e19a2fa8af715d",
+  "revision": "2a775921812cc1621a104c29adc2a72d0d243b9d",
+  "pinnedSource": "https://raw.githubusercontent.com/jeffallan/claude-skills/2a775921812cc1621a104c29adc2a72d0d243b9d/plugin/skills/chaos-engineer/SKILL.md"
  },
  "jeffallan/claude-skills/devops-engineer": {
-  "status": "unavailable",
-  "source": "https://raw.githubusercontent.com/jeffallan/claude-skills/HEAD/skills/devops-engineer/SKILL.md",
-  "checkedAt": null,
-  "lastAttemptAt": "2026-12-26",
-  "sha256": null,
-  "lines": 0,
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
+  "source": "https://raw.githubusercontent.com/jeffallan/claude-skills/HEAD/plugin/skills/devops-engineer/SKILL.md",
+  "status": "current",
+  "lines": 152,
+  "name": "devops-engineer",
+  "descriptionLength": 589,
   "findings": [],
-  "problems": [
-   "Review unavailable."
-  ],
-  "fetchError": "http-404"
+  "problems": [],
+  "sha256": "552f6b0f31bc5d6cad3c692034407f22319424d2cdb94ade99ec108f760e4285",
+  "revision": "2a775921812cc1621a104c29adc2a72d0d243b9d",
+  "pinnedSource": "https://raw.githubusercontent.com/jeffallan/claude-skills/2a775921812cc1621a104c29adc2a72d0d243b9d/plugin/skills/devops-engineer/SKILL.md"
  },
  "jeffallan/claude-skills/mcp-developer": {
-  "status": "unavailable",
-  "source": "https://raw.githubusercontent.com/jeffallan/claude-skills/HEAD/skills/mcp-developer/SKILL.md",
-  "checkedAt": null,
-  "lastAttemptAt": "2026-12-26",
-  "sha256": null,
-  "lines": 0,
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
+  "source": "https://raw.githubusercontent.com/jeffallan/claude-skills/HEAD/plugin/skills/mcp-developer/SKILL.md",
+  "status": "current",
+  "lines": 151,
+  "name": "mcp-developer",
+  "descriptionLength": 386,
   "findings": [],
-  "problems": [
-   "Review unavailable."
-  ],
-  "fetchError": "http-404"
+  "problems": [],
+  "sha256": "ff9322ff1b77ee1dc7259a61859292640b663b01e570a1757fc3d8dc2beff513",
+  "revision": "2a775921812cc1621a104c29adc2a72d0d243b9d",
+  "pinnedSource": "https://raw.githubusercontent.com/jeffallan/claude-skills/2a775921812cc1621a104c29adc2a72d0d243b9d/plugin/skills/mcp-developer/SKILL.md"
  },
  "jeffallan/claude-skills/secure-code-guardian": {
-  "status": "unavailable",
-  "source": "https://raw.githubusercontent.com/jeffallan/claude-skills/HEAD/skills/secure-code-guardian/SKILL.md",
-  "checkedAt": null,
-  "lastAttemptAt": "2026-12-26",
-  "sha256": null,
-  "lines": 0,
+  "checkedAt": "2027-01-02",
+  "lastAttemptAt": "2027-01-02",
+  "source": "https://raw.githubusercontent.com/jeffallan/claude-skills/HEAD/plugin/skills/secure-code-guardian/SKILL.md",
+  "status": "current",
+  "lines": 197,
+  "name": "secure-code-guardian",
+  "descriptionLength": 594,
   "findings": [],
-  "problems": [
-   "Review unavailable."
-  ],
-  "fetchError": "http-404"
+  "problems": [],
+  "sha256": "ecfdd2e38d06d1401010fd9432d71500081002dbeaa729efd576690903c7b459",
+  "revision": "2a775921812cc1621a104c29adc2a72d0d243b9d",
+  "pinnedSource": "https://raw.githubusercontent.com/jeffallan/claude-skills/2a775921812cc1621a104c29adc2a72d0d243b9d/plugin/skills/secure-code-guardian/SKILL.md"
  },
  "jezweb/claude-skills/d1-drizzle-schema": {
   "status": "unavailable",
@@ -2339,32 +2355,30 @@
   "pinnedSource": "https://raw.githubusercontent.com/emilkowalski/skills/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/emil-design-eng/SKILL.md"
  },
  "emilkowalski/skills/animate": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "status": "unavailable",
   "source": "https://raw.githubusercontent.com/emilkowalski/skills/HEAD/skills/animate/SKILL.md",
-  "status": "current",
-  "lines": 214,
-  "name": "animate",
-  "descriptionLength": 472,
+  "checkedAt": null,
+  "lastAttemptAt": "2027-01-02",
+  "sha256": null,
+  "lines": 0,
   "findings": [],
-  "problems": [],
-  "sha256": "939215f29270167564e16538112ab4c4a344427665afe4c8d30cbf5b1d7c5e79",
-  "revision": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
-  "pinnedSource": "https://raw.githubusercontent.com/emilkowalski/skills/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/animate/SKILL.md"
+  "problems": [
+   "Review unavailable."
+  ],
+  "fetchError": "http-404"
  },
  "emilkowalski/skills/review-animations": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "status": "unavailable",
   "source": "https://raw.githubusercontent.com/emilkowalski/skills/HEAD/skills/review-animations/SKILL.md",
-  "status": "current",
-  "lines": 118,
-  "name": "review-animations",
-  "descriptionLength": 159,
+  "checkedAt": null,
+  "lastAttemptAt": "2027-01-02",
+  "sha256": null,
+  "lines": 0,
   "findings": [],
-  "problems": [],
-  "sha256": "1b883627bc5b1fc7ed0b37dd5277ca37195b678e0474429af91129a179235d2f",
-  "revision": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
-  "pinnedSource": "https://raw.githubusercontent.com/emilkowalski/skills/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/review-animations/SKILL.md"
+  "problems": [
+   "Review unavailable."
+  ],
+  "fetchError": "http-404"
  },
  "emilkowalski/skills/improve-animations": {
   "checkedAt": "2026-12-26",
@@ -2517,18 +2531,17 @@
   "pinnedSource": "https://raw.githubusercontent.com/emilkowalski/skills/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/animate-expo/SKILL.md"
  },
  "emilkowalski/skills/animation-performance": {
-  "checkedAt": "2026-12-26",
-  "lastAttemptAt": "2026-12-26",
+  "status": "unavailable",
   "source": "https://raw.githubusercontent.com/emilkowalski/skills/HEAD/skills/animation-performance/SKILL.md",
-  "status": "current",
-  "lines": 227,
-  "name": "animation-performance",
-  "descriptionLength": 539,
+  "checkedAt": null,
+  "lastAttemptAt": "2027-01-02",
+  "sha256": null,
+  "lines": 0,
   "findings": [],
-  "problems": [],
-  "sha256": "dbe7b3e2291ca5aeab851f846d5de8a10792e8f191f77c64e9b2c957c529fea0",
-  "revision": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
-  "pinnedSource": "https://raw.githubusercontent.com/emilkowalski/skills/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/animation-performance/SKILL.md"
+  "problems": [
+   "Review unavailable."
+  ],
+  "fetchError": "http-404"
  },
  "google-labs-code/stitch-skills/remotion": {
   "checkedAt": "2026-12-26",
